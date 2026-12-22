@@ -19,7 +19,7 @@
 
 This is the internal admin system we use to run The Brick Dev Studios. It handles client management, invoicing, and payment tracking so we can focus on what we do best: building websites, apps, and platforms that grow businesses.
 
-After 45+ projects and 5+ years of freelancing, we needed something tailored to how we work. So we built it.
+After 50+ projects and 6+ years of building for clients, we needed something tailored to how we work. So we built it.
 
 ## What it does
 
@@ -37,7 +37,7 @@ After 45+ projects and 5+ years of freelancing, we needed something tailored to 
 
 ## The Brick Dev Studios
 
-We build websites, web apps, mobile apps, and backend systems for startups and growing businesses. Some of our recent work includes Locappoint, Hairbytimablaq, BlackTribe Fashion, and Opsyn Technologies.
+We build websites, web apps, mobile apps, and backend systems for startups and growing businesses. Our recent work is on the site, one page per project.
 
 Check out our portfolio at [thebrickdev.com](https://thebrickdev.com)
 

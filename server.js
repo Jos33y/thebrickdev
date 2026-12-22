@@ -765,6 +765,10 @@ app.get(['/cv', '/cv/'], (req, res) => {
   res.redirect(302, '/cv/Joseph-Lagbalu-CV-2026.pdf');
 });
 
+// These two have no page of their own: send them to the list on the home page.
+app.get('/services', (req, res) => res.redirect(301, '/#services'));
+app.get('/projects', (req, res) => res.redirect(301, '/#work'));
+
 // One address per page: /about/ -> /about (301), so search engines see one URL.
 app.use((req, res, next) => {
   if (req.method === 'GET' && req.path.length > 1 && req.path.endsWith('/')) {
@@ -777,7 +781,9 @@ app.use((req, res, next) => {
 // Serve Vite build output.
 // Public pages are pre-rendered at build time (scripts/prerender.mjs):
 // "/" -> dist/index.html, "/about" -> dist/about.html, and so on.
-app.use(express.static(path.join(__dirname, 'dist'), { extensions: ['html'] }));
+// redirect: false, because dist/projects/ and dist/services/ are folders and
+// the default "/projects" -> "/projects/" would loop with the rule above.
+app.use(express.static(path.join(__dirname, 'dist'), { extensions: ['html'], redirect: false }));
 
 // App shell fallback for every other route (portal, invoice links).
 // dist/app.html is the untouched shell, so these routes never show

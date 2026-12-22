@@ -7,110 +7,8 @@
 // PROJECTS
 // ==========================================================================
 
-export const projects = [
-  {
-    id: 'brickdev-portal',
-    name: 'Business Management System',
-    url: null,
-    category: 'Management Portal',
-    status: 'live',
-    tagline: 'Run your business from one dashboard.',
-    description: 'A complete business management system built for The Brick Dev Studios. Tracks prospects, clients, invoices, payments, and revenue goals all in one place. Every feature was built to solve a real operational need.',
-    outcomes: [
-      'Real-time revenue dashboard with financial goals',
-      'Full CRM with prospect pipeline and email outreach',
-      'Invoice generation with PDF export and email delivery',
-      'Payment tracking across multiple currencies'
-    ],
-    techStack: ['React 19', 'Vite', 'Supabase', 'Recharts', 'Resend'],
-    screenshot: '/projects/brickdev_portal_dashboard.png',
-  },
-  {
-    id: 'locappoint',
-    name: 'LocAppoint',
-    url: 'https://locappoint.com',
-    category: 'Web Application',
-    status: 'live',
-    tagline: 'Get Discovered. Get Booked. Grow Your Business.',
-    description: 'The all-in-one booking platform for local businesses. Accept bookings 24/7 and grow your revenue on autopilot.',
-    outcomes: [
-      'Businesses accept bookings 24/7 without manual work',
-      'Dashboard shows real-time revenue, bookings & ratings',
-      'Free to start - no technical skills needed',
-      'Built for EU market compliance (GDPR)'
-    ],
-    techStack: ['React 19', 'Vite', 'Supabase', 'Framer Motion', 'i18next'],
-    screenshot: '/projects/locappoint_hero_page.png',
-  },
-  {
-    id: 'hairbytimablaq',
-    name: 'HairByTimaBlaq',
-    url: 'https://hairbytimablaq.com',
-    category: 'E-commerce',
-    status: 'live',
-    tagline: 'Welcome, Queens!',
-    description: 'Premium luxury hair extensions e-commerce platform with full admin control.',
-    outcomes: [
-      '4.9 average rating from customers',
-      '94% 5-star reviews',
-      'Handles international orders',
-      'Owner manages everything from admin panel'
-    ],
-    techStack: ['React 19', 'Vite', 'Supabase', 'TanStack Query', 'Zustand'],
-    screenshot: '/projects/hairbytimablaq_hero_page.png',
-  },
-  {
-    id: 'blacktribe-fashion',
-    name: 'BlackTribe Fashion',
-    url: 'https://blacktribefashion.com',
-    category: 'E-commerce',
-    status: 'live',
-    tagline: 'Own Your Style And Define Your Fashion Identity!',
-    description: 'African fashion e-commerce with full admin dashboard and order management.',
-    outcomes: [
-      'Brand selling "The Beast Within" collection online',
-      'Owner manages entire business from dashboard',
-      'International customers with USD pricing',
-      'Physical store in Portugal integrated'
-    ],
-    techStack: ['React 18', 'Firebase', 'Node.js', 'Express', 'Chart.js'],
-    screenshot: '/projects/blacktribefashion_hero_page.png',
-  },
-  {
-    id: 'opsyn-tech',
-    name: 'Opsyn Technologies',
-    url: 'https://opsyn.tech',
-    category: 'Business Website',
-    status: 'live',
-    tagline: 'We install. We maintain. We deliver.',
-    description: 'Professional business website with client management and invoice generation system.',
-    outcomes: [
-      '10+ years, 100+ projects, 100% guaranteed displayed',
-      'Professional invoices generated in seconds',
-      'All clients tracked in one place',
-      'Footer credit: "Built by The Brick Dev"'
-    ],
-    techStack: ['React 19', 'Vite', 'Supabase', 'Recharts', 'jsPDF'],
-    screenshot: '/projects/opsyntechnologies_hero_page.png',
-  },
-  {
-    id: 'novapay',
-    name: 'NovaPay',
-    url: null,
-    category: 'FinTech Platform',
-    status: 'development',
-    tagline: 'Send Money Across Africa Sharp Sharp',
-    description: "Africa's open street marketplace for cross-border payments. P2P transfers across Nigeria, Ghana, and Ivory Coast with street rates and zero delays.",
-    outcomes: [
-      'P2P marketplace - no middleman',
-      'USDT escrow protection',
-      'Cross-border fiat-to-fiat transfers',
-      '2-3% better than bank rates'
-    ],
-    techStack: ['React 19', 'Vite', 'Supabase', 'USDT TRC20', 'Upstash Redis'],
-    screenshot: '/projects/nova_pay_hero.png',
-  },
-];
+// Projects have their own file: src/data/projects.js
+import { projects } from './projects';
 
 
 // ==========================================================================
@@ -118,9 +16,9 @@ export const projects = [
 // ==========================================================================
 
 export const stats = {
-  yearsExperience: '8+',
-  completedProjects: '45+',
-  happyClients: '27',
+  yearsExperience: '6+',
+  completedProjects: '50+',
+  happyClients: '31',
 };
 
 

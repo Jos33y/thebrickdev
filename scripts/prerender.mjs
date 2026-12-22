@@ -75,8 +75,16 @@ for (const route of publicRoutes) {
     `<link rel="canonical" href="${escapeAttr(url)}" />`
   );
 
+  if (route.jsonLd) {
+    // "<" is escaped so no text can close the script tag early.
+    const scripts = route.jsonLd
+      .map((data) => `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`)
+      .join('');
+    html = html.replace('</head>', () => `${scripts}</head>`);
+  }
+
   const appHtml = render(route.path);
-  html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
 
   const file = route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`;
   const outPath = path.join(distDir, file);

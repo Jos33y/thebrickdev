@@ -15,6 +15,8 @@ import {
   BlockchainIcon,
   MaintenanceIcon
 } from '../common/ServiceIcons';
+import { Link } from 'react-router-dom';
+import { services as setupServices, servicePath } from '../../data/services';
 
 const services = [
   {
@@ -146,6 +148,22 @@ const Services = () => {
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Services with their own page */}
+        <div className="setup-services">
+          <h3>Set up and secured for you</h3>
+          <p>The jobs most owners do not want to do themselves. We do them and hand you the keys.</p>
+          <ul>
+            {setupServices.map((service) => (
+              <li key={service.slug}>
+                <Link to={servicePath(service.slug)}>
+                  <strong>{service.name}</strong>
+                  <span>{service.card}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

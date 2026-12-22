@@ -18,7 +18,7 @@ export function render(url) {
       <Routes>
         {publicRoutes.map((route) => {
           const Page = route.Component;
-          return <Route key={route.path} path={route.path} element={<Page />} />;
+          return <Route key={route.path} path={route.path} element={<Page {...route.props} />} />;
         })}
       </Routes>
     </StaticRouter>

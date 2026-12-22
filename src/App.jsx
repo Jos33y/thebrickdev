@@ -40,13 +40,18 @@ const ProspectsKanban = lazy(() => import('./pages/portal/ProspectsKanban'));
 const Settings = lazy(() => import('./pages/portal/Settings'));
 const FeeCalculator = lazy(() => import('./pages/portal/FeeCalculator'));
 
-// Scroll to top on route change
+// On route change: go to the #section in the address, or to the top
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
   return null;
 };
@@ -65,7 +70,7 @@ function App() {
           {/* Public Routes (see src/routes/publicRoutes.jsx) */}
           {publicRoutes.map((route) => {
             const Page = route.Component;
-            return <Route key={route.path} path={route.path} element={<Page />} />;
+            return <Route key={route.path} path={route.path} element={<Page {...route.props} />} />;
           })}
 
           {/* Public invoice preview - shareable client-facing link */}

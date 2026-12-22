@@ -13,7 +13,8 @@
  * 7. Hero        - Hero section
  * 8. Sections    - Other page sections
  * 9. Legal       - Terms, Refund, Privacy pages
- * 10. Page Loader - Loading animation
+ * 10. Pages       - Service and project pages
+ * 11. Page Loader - Loading animation
  */
 
 /* Google Fonts */
@@ -48,7 +49,10 @@
 /* Layer 9: Legal Pages */
 @import './legal.css';
 
-/* Layer 10: Page Loader */
+/* Layer 10: Service and project pages */
+@import './pages.css';
+
+/* Layer 11: Page Loader */
 @import './pageloader.css';
 
 /* Portal styles */

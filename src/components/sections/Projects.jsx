@@ -1,11 +1,12 @@
 /**
  * Projects - Recent Work showcase
  * Magazine/Case Study hybrid layout
- * Easy to update - just add projects to portfolio.js
+ * Easy to update - just add projects to src/data/projects.js
  */
 
+import { Link } from 'react-router-dom';
 import { CheckIcon, ArrowRightIcon, ExternalLinkIcon } from '../common';
-import { projects } from '../../data/portfolio';
+import { projects, projectPath } from '../../data/projects';
 
 const Projects = () => {
   // Separate live and in-development projects
@@ -81,6 +82,10 @@ const ProjectCard = ({ project, layout, inDevelopment = false }) => {
           alt={`${project.name} screenshot`}
           loading="lazy"
         />
+
+        {project.screenshotNote && (
+          <span className="project-card__note">{project.screenshotNote}</span>
+        )}
         
         {/* Category Badge */}
         <span className="project-card__category">{project.category}</span>
@@ -129,23 +134,25 @@ const ProjectCard = ({ project, layout, inDevelopment = false }) => {
             </div>
           )}
           
-          {/* Link */}
-          {project.url ? (
-            <a
-              href={project.url}
-              className="project-card__link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Live Site
-              <ExternalLinkIcon size={14} />
-            </a>
-          ) : inDevelopment ? (
-            <span className="project-card__link project-card__link--coming">
-              Coming Soon
+          {/* Links */}
+          <div className="project-card__links">
+            <Link to={projectPath(project.id)} className="project-card__link" aria-label={`How we built it: ${project.name}`}>
+              How we built it
               <ArrowRightIcon size={14} />
-            </span>
-          ) : null}
+            </Link>
+            {project.url && (
+              <a
+                href={project.url}
+                className="project-card__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit site: ${project.name}`}
+              >
+                Visit site
+                <ExternalLinkIcon size={14} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>

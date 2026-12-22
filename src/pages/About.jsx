@@ -6,6 +6,7 @@
  */
 
 import LegalPageLayout from '../components/layout/LegalPageLayout';
+import { stats } from '../data/portfolio';
 
 const About = () => {
   return (
@@ -33,9 +34,9 @@ const About = () => {
 
       <h2>Founder</h2>
       <p>
-        The studio is founded and led by <strong>Joseph Lagbalu</strong>, who has
-        over eight years of experience building web applications and delivering
-        45+ projects across e-commerce, SaaS, fintech, and internal business
+        The studio is founded and led by <strong>Joseph Lagbalu</strong>, who has{' '}
+        {stats.yearsExperience} years of experience building web applications and has delivered{' '}
+        {stats.completedProjects} projects for {stats.happyClients} clients across e-commerce, SaaS, fintech, and internal business
         tooling. Every engagement is led personally by the founder, with clear
         communication, milestone-based delivery, and post-launch support built into
         the process.

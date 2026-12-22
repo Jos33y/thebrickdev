@@ -13,12 +13,14 @@ ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL \
     VITE_SUPABASE_PUBLISHABLE_KEY=$VITE_SUPABASE_PUBLISHABLE_KEY
 
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# --include=dev: Vite, React and the other build packages live in
+# devDependencies, and must install even if NODE_ENV=production is passed in.
+RUN npm ci --include=dev --no-audit --no-fund
 
 COPY . .
 RUN npm run build
 
-# ── Runtime stage: production dependencies, server and built files only ──
+# ── Runtime stage: only what server.js imports (express, Supabase client) ──
 FROM node:24-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production \

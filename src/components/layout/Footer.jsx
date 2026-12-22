@@ -3,7 +3,7 @@
  */
 
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   BrickMark,
   LinkedinIcon,
@@ -16,10 +16,12 @@ import {
   MailIcon
 } from '../common';
 import { contact } from '../../data/portfolio';
+import { services, servicePath } from '../../data/services';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const navigate = useNavigate();
+  const isHome = useLocation().pathname === '/';
   const [clickCount, setClickCount] = useState(0);
 
   const navLinks = [
@@ -52,7 +54,8 @@ const Footer = () => {
   ];
 
   const scrollToSection = (e, href) => {
-    if (href.startsWith('#')) {
+    // On other pages the link goes to '/#section' and the browser follows it
+    if (isHome && href.startsWith('#')) {
       e.preventDefault();
       const element = document.querySelector(href);
       if (element) {
@@ -159,12 +162,24 @@ const Footer = () => {
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={isHome ? link.href : `/${link.href}`}
                   className="footer-link"
                   onClick={(e) => scrollToSection(e, link.href)}
                 >
                   {link.label}
                 </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Services Column */}
+          <div className="footer-section">
+            <h4 className="footer-section-title">Services</h4>
+            <div className="footer-links">
+              {services.map((service) => (
+                <Link key={service.slug} to={servicePath(service.slug)} className="footer-link">
+                  {service.footerLabel}
+                </Link>
               ))}
             </div>
           </div>
