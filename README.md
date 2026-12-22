@@ -32,7 +32,8 @@ After 45+ projects and 5+ years of freelancing, we needed something tailored to 
 
 - React
 - Supabase
-- Vercel
+- Express (server.js)
+- Coolify (self-hosted)
 
 ## The Brick Dev Studios
 

@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
 /**
- * Hook: Send prospect email via Vercel API
+ * Hook: Send prospect email via the Express API in server.js
  * 
  * The API handles:
  * - Sending via Resend
@@ -30,7 +30,7 @@ export function useSendProspectEmail() {
     setError(null);
 
     try {
-      // Call Vercel serverless function - it handles everything
+      // Call the Express API (server.js) - it handles everything
       const response = await fetch('/api/send-prospect-email', { 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

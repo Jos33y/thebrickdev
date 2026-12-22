@@ -7,41 +7,38 @@
  * - /portal/* : Private admin portal
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { PageLoader } from './components/common';
 import Home from './pages/Home';
 
-// Legal & company pages
-import Terms from './pages/Terms';
-import RefundPolicy from './pages/RefundPolicy';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import About from './pages/About';
+// Public pages (home, about, legal) - also pre-rendered at build time
+import { publicRoutes } from './routes/publicRoutes';
 
-// Public invoice preview
-import PublicInvoice from './pages/PublicInvoice';
+// Public invoice preview (loaded on demand: keeps the PDF code out of public pages)
+const PublicInvoice = lazy(() => import('./pages/PublicInvoice'));
 
-// Portal pages
-import PortalLayout from './pages/portal/PortalLayout';
-import Login from './pages/portal/Login';
-import Dashboard from './pages/portal/Dashboard';
-import Clients from './pages/portal/Clients';
-import ClientDetail from './pages/portal/ClientDetail';
-import Invoices from './pages/portal/Invoices';
-import InvoiceCreate from './pages/portal/InvoiceCreate';
-import InvoiceDetail from './pages/portal/InvoiceDetail';
-import InvoiceEdit from './pages/portal/InvoiceEdit';
-import Payments from './pages/portal/Payments';
-import PaymentCreate from './pages/portal/PaymentCreate';
-import PaymentDetail from './pages/portal/PaymentDetail';
-import PaymentEdit from './pages/portal/PaymentEdit';
-import Prospects from './pages/portal/Prospects';
-import ProspectCreate from './pages/portal/ProspectCreate';
-import ProspectDetail from './pages/portal/ProspectDetail';
-import ProspectEdit from './pages/portal/ProspectEdit';
-import ProspectsKanban from './pages/portal/ProspectsKanban';
-import Settings from './pages/portal/Settings';
-import FeeCalculator from './pages/portal/FeeCalculator';
+// Portal pages (loaded on demand: visitors to public pages never download them)
+const PortalLayout = lazy(() => import('./pages/portal/PortalLayout'));
+const Login = lazy(() => import('./pages/portal/Login'));
+const Dashboard = lazy(() => import('./pages/portal/Dashboard'));
+const Clients = lazy(() => import('./pages/portal/Clients'));
+const ClientDetail = lazy(() => import('./pages/portal/ClientDetail'));
+const Invoices = lazy(() => import('./pages/portal/Invoices'));
+const InvoiceCreate = lazy(() => import('./pages/portal/InvoiceCreate'));
+const InvoiceDetail = lazy(() => import('./pages/portal/InvoiceDetail'));
+const InvoiceEdit = lazy(() => import('./pages/portal/InvoiceEdit'));
+const Payments = lazy(() => import('./pages/portal/Payments'));
+const PaymentCreate = lazy(() => import('./pages/portal/PaymentCreate'));
+const PaymentDetail = lazy(() => import('./pages/portal/PaymentDetail'));
+const PaymentEdit = lazy(() => import('./pages/portal/PaymentEdit'));
+const Prospects = lazy(() => import('./pages/portal/Prospects'));
+const ProspectCreate = lazy(() => import('./pages/portal/ProspectCreate'));
+const ProspectDetail = lazy(() => import('./pages/portal/ProspectDetail'));
+const ProspectEdit = lazy(() => import('./pages/portal/ProspectEdit'));
+const ProspectsKanban = lazy(() => import('./pages/portal/ProspectsKanban'));
+const Settings = lazy(() => import('./pages/portal/Settings'));
+const FeeCalculator = lazy(() => import('./pages/portal/FeeCalculator'));
 
 // Scroll to top on route change
 const ScrollToTop = () => {
@@ -63,15 +60,13 @@ function App() {
 
       <BrowserRouter>
         <ScrollToTop />
+        <Suspense fallback={null}>
         <Routes>
-          {/* Public Routes */}
-          <Route path="/" element={<Home />} />
-
-          {/* Legal & Company Pages */}
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/refund-policy" element={<RefundPolicy />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-          <Route path="/about" element={<About />} />
+          {/* Public Routes (see src/routes/publicRoutes.jsx) */}
+          {publicRoutes.map((route) => {
+            const Page = route.Component;
+            return <Route key={route.path} path={route.path} element={<Page />} />;
+          })}
 
           {/* Public invoice preview - shareable client-facing link */}
           <Route path="/invoice/:token" element={<PublicInvoice />} />
@@ -120,6 +115,7 @@ function App() {
           {/* Catch all - redirect to home */}
           <Route path="*" element={<Home />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </>
   );

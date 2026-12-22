@@ -1,5 +1,5 @@
 /**
- * useSendInvoice - Hook for sending invoices via Vercel Serverless Function
+ * useSendInvoice - Hook for sending invoices via the Express API in server.js
  *
  * Supports PDF attachment via:
  * - pdfBase64: base64 encoded PDF (from client-side generation)

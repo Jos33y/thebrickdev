@@ -758,12 +758,25 @@ app.get(['/cv', '/cv/'], (req, res) => {
   res.redirect(302, '/cv/Joseph-Lagbalu-CV-2026.pdf');
 });
 
-// Serve Vite build output
-app.use(express.static(path.join(__dirname, 'dist')));
+// One address per page: /about/ -> /about (301), so search engines see one URL.
+app.use((req, res, next) => {
+  if (req.method === 'GET' && req.path.length > 1 && req.path.endsWith('/')) {
+    const query = req.url.slice(req.path.length);
+    return res.redirect(301, req.path.replace(/\/+$/, '') + query);
+  }
+  next();
+});
 
-// SPA fallback — all non-API routes serve index.html
+// Serve Vite build output.
+// Public pages are pre-rendered at build time (scripts/prerender.mjs):
+// "/" -> dist/index.html, "/about" -> dist/about.html, and so on.
+app.use(express.static(path.join(__dirname, 'dist'), { extensions: ['html'] }));
+
+// App shell fallback for every other route (portal, invoice links).
+// dist/app.html is the untouched shell, so these routes never show
+// pre-rendered home page content.
 app.get('{*path}', (req, res) => {
-  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+  res.sendFile(path.join(__dirname, 'dist', 'app.html'));
 });
 
 // ─── START ────────────────────────────────────────────────────

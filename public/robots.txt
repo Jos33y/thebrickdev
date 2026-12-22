@@ -7,3 +7,5 @@ Disallow: /invoice
 
 # /cv is deliberately NOT listed here. Crawlers must be able to fetch it to see
 # the "X-Robots-Tag: noindex" header that keeps the CV out of search results.
+
+Sitemap: https://thebrickdev.com/sitemap.xml

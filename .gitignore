@@ -29,8 +29,6 @@ structure_brick_dev.txt
 *.sln
 *.sw?
 
-# Vercel
-.vercel/
 
 # Local Netlify folder
 .netlify/
@@ -41,6 +39,8 @@ coverage/
 # Misc
 *.pem
 
-.vercel
 .env*.local
 thebrickdev.txt
+
+# Build-time server bundle (removed after prerender)
+dist-ssr/
