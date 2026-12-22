@@ -4,6 +4,9 @@
  * The studio itself is described once, in index.html, under STUDIO_ID.
  */
 
+import { contact } from '../data/portfolio';
+import { certificates } from '../data/about';
+
 export const SITE_URL = 'https://thebrickdev.com';
 const STUDIO_ID = `${SITE_URL}/#studio`;
 
@@ -45,5 +48,28 @@ export function projectSchema(project, path) {
     image: `${SITE_URL}${project.screenshot}`,
     creator: { '@id': STUDIO_ID },
     ...(project.url && { about: { '@type': 'WebSite', name: project.name, url: project.url } }),
+  };
+}
+
+export function aboutSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `${SITE_URL}/about`,
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Joseph Lagbalu',
+      jobTitle: 'Founder and software engineer',
+      image: `${SITE_URL}/joseph-lagbalu.webp`,
+      worksFor: { '@id': STUDIO_ID },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Kwara State University' },
+      sameAs: [contact.social.linkedin, contact.social.github],
+      hasCredential: certificates.map((certificate) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: certificate.name,
+        url: certificate.url,
+        recognizedBy: { '@type': 'Organization', name: certificate.issuer },
+      })),
+    },
   };
 }

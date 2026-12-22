@@ -4,11 +4,14 @@
  * To add a service page: add one entry here. The route, the sitemap entry,
  * the structured data, the home page card and the footer link all come from it.
  *
+ * To hide a page: add hidden: true to its entry. It then has no route, no card,
+ * no footer link and no sitemap entry. Remove the line to bring it back.
+ *
  * Rules for this copy: known facts only, no prices until they are confirmed,
  * no promises about rankings, plain words.
  */
 
-export const services = [
+const allServices = [
   {
     slug: 'domain-and-business-email',
     name: 'Domain and business email setup',
@@ -265,12 +268,14 @@ export const services = [
         a: 'Yes. False payment and donation requests work because people trust the sender. The setup is the same for five mailboxes as for fifty.',
       },
     ],
-    related: ['domain-and-business-email', 'website-exposure-check'],
+    related: ['website-exposure-check', 'domain-and-business-email', 'google-business-profile'],
     message: 'Hello, please look at the email security of my domain: ',
     cta: { title: 'Send us your domain name', text: 'We read the public records and tell you which of the three are missing or not doing their job.' },
   },
   {
     slug: 'website-exposure-check',
+    // Hidden until the permission form is written and the check has been practised.
+    hidden: true,
     name: 'Website exposure check',
     footerLabel: 'Website exposure check',
     card: 'We look for files and pages your website should not be showing. Only with your written permission.',
@@ -360,6 +365,8 @@ export const services = [
     cta: { title: 'Ask for the permission form', text: 'Tell us which website you own. We send the form and a fixed price, and nothing is tested before you sign.' },
   },
 ];
+
+export const services = allServices.filter((service) => !service.hidden);
 
 export const serviceBySlug = Object.fromEntries(services.map((service) => [service.slug, service]));
 

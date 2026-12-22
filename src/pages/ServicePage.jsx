@@ -15,6 +15,9 @@ import { serviceBySlug, servicePath } from '../data/services';
 import { projectPath } from '../data/projects';
 
 const ServicePage = ({ service }) => {
+  // Hidden services are not in serviceBySlug, so they are never linked
+  const related = service.related.filter((slug) => serviceBySlug[slug]).slice(0, 2);
+
   useDocumentTitle(service.metaTitle);
 
   return (
@@ -155,7 +158,7 @@ const ServicePage = ({ service }) => {
         <section className="container related-links" aria-labelledby="related-title">
           <h2 id="related-title">Often done together</h2>
           <ul>
-            {service.related.map((slug) => (
+            {related.map((slug) => (
               <li key={slug}>
                 <Link to={servicePath(slug)}>
                   <strong>{serviceBySlug[slug].name}</strong>

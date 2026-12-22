@@ -26,7 +26,7 @@ import ProjectPage from '../pages/ProjectPage';
 import { stats } from '../data/portfolio';
 import { services, servicePath } from '../data/services';
 import { projects, projectPath } from '../data/projects';
-import { SITE_URL, breadcrumbs, projectSchema, serviceSchema } from '../lib/structuredData';
+import { SITE_URL, aboutSchema, breadcrumbs, projectSchema, serviceSchema } from '../lib/structuredData';
 
 export { SITE_URL };
 
@@ -45,10 +45,11 @@ export const publicRoutes = [
     path: '/about',
     Component: About,
     meta: {
-      title: 'About Us | The Brick Dev Studios',
+      title: 'About Joseph Lagbalu and the studio | The Brick Dev Studios',
       description:
-        'The Brick Dev Studios is a software studio in Lagos, Nigeria, building websites, web apps and platforms for businesses worldwide.',
+        'Meet Joseph Lagbalu, founder of The Brick Dev Studios in Lagos, Nigeria. What we build, how we work, verified certificates and company details.',
     },
+    jsonLd: [aboutSchema()],
     sitemap: { changefreq: 'monthly', priority: '0.8' },
   },
   ...services.map((service) => {

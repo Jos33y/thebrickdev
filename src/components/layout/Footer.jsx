@@ -241,7 +241,7 @@ const Footer = () => {
             </span>
             {/* Subtle CV Link */}
             <a
-              href="https://www.keepandshare.com/doc27/resume.pdf"
+              href="/cv"
               className="footer-cv-link"
               target="_blank"
               rel="noopener noreferrer"
