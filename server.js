@@ -9,6 +9,13 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Health check for Coolify and the Docker HEALTHCHECK.
+// Answers before anything else, needs no database, never cached.
+app.get('/healthz', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.status(200).json({ status: 'ok', uptime: Math.round(process.uptime()) });
+});
+
 // Parse JSON bodies
 app.use(express.json({ limit: '10mb' }));
 

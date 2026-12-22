@@ -1,0 +1,17 @@
+# Keep secrets, local builds and git history out of the image
+.env
+.env.*
+!.env.example
+node_modules
+dist
+dist-ssr
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+*.log
+*.pem
+README.md
+Dockerfile
+.dockerignore
