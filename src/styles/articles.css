@@ -81,43 +81,6 @@
   gap: var(--space-12) var(--space-8);
 }
 
-/* Phone: a small drawing beside the title, so the list stays short */
-@media (max-width: 639px) {
-  .article-grid {
-    gap: var(--space-8);
-  }
-
-  .article-grid .article-card a {
-    display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    gap: var(--space-4);
-    align-items: start;
-  }
-
-  .article-grid .drawing {
-    stroke-width: 3;
-    border-radius: var(--radius-md);
-  }
-
-  .article-grid .drawing__strong {
-    stroke-width: 4;
-  }
-
-  .article-grid .article-card__text {
-    padding-top: 0;
-  }
-
-  .article-grid .article-card :is(h2, h3) {
-    margin: var(--space-1) 0 0;
-    font-size: var(--text-lg);
-    text-wrap: pretty;
-  }
-
-  .article-grid .article-card__text > p:not(.article-card__topic) {
-    display: none;
-  }
-}
-
 @media (min-width: 640px) {
   .article-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -155,7 +118,7 @@
   font-size: var(--text-sm);
 }
 
-.article-card :is(h2, h3) {
+.article-card :is(h2, h3, h4) {
   margin: var(--space-3) 0 var(--space-2);
   font-size: var(--text-xl);
   line-height: var(--leading-snug);
@@ -163,7 +126,7 @@
   text-wrap: balance;
 }
 
-.article-card a:hover :is(h2, h3) {
+.article-card a:hover :is(h2, h3, h4) {
   text-decoration: underline;
   text-decoration-color: var(--color-primary);
   text-decoration-thickness: 2px;
@@ -182,6 +145,82 @@
   font-size: var(--text-sm);
   font-style: normal;
   color: var(--text-muted);
+}
+
+/* Rows: a small drawing beside the title, so the list stays short.
+   Always on the home page, and on a phone everywhere. */
+.article-grid--rows {
+  gap: var(--space-8);
+}
+
+.article-grid--rows .article-card a {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.article-grid--rows .drawing {
+  stroke-width: 3;
+  border-radius: var(--radius-md);
+}
+
+.article-grid--rows .drawing__strong {
+  stroke-width: 4;
+}
+
+.article-grid--rows .article-card__text {
+  padding-top: 0;
+}
+
+.article-grid--rows .article-card :is(h2, h3, h4) {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-lg);
+  text-wrap: pretty;
+}
+
+.article-grid--rows .article-card__text > p:not(.article-card__topic) {
+  display: none;
+}
+
+.article-grid--rows {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 639px) {
+  .article-grid {
+    gap: var(--space-8);
+  }
+
+  .article-grid .article-card a {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .article-grid .drawing {
+    stroke-width: 3;
+    border-radius: var(--radius-md);
+  }
+
+  .article-grid .drawing__strong {
+    stroke-width: 4;
+  }
+
+  .article-grid .article-card__text {
+    padding-top: 0;
+  }
+
+  .article-grid .article-card :is(h2, h3, h4) {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-lg);
+    text-wrap: pretty;
+  }
+
+  .article-grid .article-card__text > p:not(.article-card__topic) {
+    display: none;
+  }
 }
 
 /* The newest one leads */

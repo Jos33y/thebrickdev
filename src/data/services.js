@@ -21,6 +21,7 @@
 const allServices = [
   {
     slug: 'custom-booking-system',
+    icon: 'booking',
     group: 'build',
     name: 'Custom booking systems',
     footerLabel: 'Booking systems',
@@ -82,6 +83,7 @@ const allServices = [
   },
   {
     slug: 'custom-client-portal',
+    icon: 'portal',
     group: 'build',
     name: 'Client portals and business systems',
     footerLabel: 'Client portals',
@@ -144,6 +146,7 @@ const allServices = [
   },
   {
     slug: 'custom-ecommerce-website',
+    icon: 'store',
     group: 'build',
     name: 'Custom online stores',
     footerLabel: 'Online stores',
@@ -206,6 +209,7 @@ const allServices = [
   },
   {
     slug: 'small-business-branding-package',
+    icon: 'start',
     group: 'build',
     wide: true,
     name: 'Business launch package',
@@ -274,6 +278,7 @@ const allServices = [
   },
   {
     slug: 'domain-and-business-email',
+    icon: 'domain',
     name: 'Domain and business email setup',
     footerLabel: 'Domain and email setup',
     card: 'A domain in your own name and email at your own address, working on your phone and computer.',
@@ -354,6 +359,7 @@ const allServices = [
   },
   {
     slug: 'google-business-profile',
+    icon: 'found',
     name: 'Google Business Profile setup',
     footerLabel: 'Google Business Profile',
     card: 'Your business on Google Search and Maps, with the right address, hours and photos.',
@@ -434,6 +440,7 @@ const allServices = [
   },
   {
     slug: 'email-security',
+    icon: 'lock',
     name: 'Email security: SPF, DKIM and DMARC',
     footerLabel: 'Email security',
     card: 'SPF, DKIM and DMARC set up properly, so strangers cannot send email in your name.',

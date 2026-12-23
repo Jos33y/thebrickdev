@@ -65,6 +65,7 @@ h6 {
 p {
   color: var(--text-secondary);
   line-height: var(--leading-relaxed);
+  text-wrap: pretty;
 }
 
 strong, b {

@@ -32,57 +32,47 @@ export const pricing = [
     name: 'Starter',
     description: 'Business websites, landing pages, portfolios',
     price: '$1,500',
-    priceNote: 'Starting from',
-    timeline: '2-3 weeks',
+    timeline: '2 to 3 weeks',
     includes: [
-      'Custom design',
-      'Mobile responsive',
+      'Designed for your business',
+      'Works on every phone',
       'Contact form',
-      'Basic SEO setup',
-      'Social media links',
-      '30-day support'
+      'Basic setup for Google search',
+      'Links to your social media',
+      '30 days of support',
     ],
-    cta: 'Get started',
-    highlighted: false
   },
   {
     id: 'growth',
     name: 'Growth',
-    description: 'Management portals, e-commerce, booking systems',
+    description: 'Client portals, online stores, booking systems',
     price: '$3,500',
-    priceNote: 'Starting from',
-    timeline: '4-6 weeks',
+    timeline: '4 to 6 weeks',
     includes: [
       'Everything in Starter',
-      'Custom management dashboard',
-      'Client or inventory tracking',
-      'Payment integration',
-      'Email notifications',
-      'Reports and analytics',
-      '45-day support'
+      'A dashboard to run it from',
+      'Client or stock records',
+      'Online payments',
+      'Automatic emails',
+      'Reports',
+      '45 days of support',
     ],
-    cta: 'Get started',
-    highlighted: true
   },
   {
     id: 'scale',
     name: 'Scale',
-    description: 'Complex systems, multi-feature platforms',
+    description: 'Large systems with several parts',
     price: '$7,000',
-    priceNote: 'Starting from',
-    timeline: '6-10 weeks',
+    timeline: '6 to 10 weeks',
     includes: [
       'Everything in Growth',
-      'Complex business logic',
-      'API integrations',
-      'Role-based access control',
-      'Advanced analytics',
-      'Third-party integrations',
-      '60-day support'
+      'Rules made for the way you work',
+      'Connected to your other software',
+      'Different access for each role',
+      'Detailed reports',
+      '60 days of support',
     ],
-    cta: 'Get started',
-    highlighted: false
-  }
+  },
 ];
 
 

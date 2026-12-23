@@ -10,8 +10,7 @@
  * 4. Components  - Reusable UI (buttons, cards, badges)
  * 5. Layout      - Container, footer
  * 6. Header      - Navigation/navbar
- * 7. Hero        - Hero section
- * 8. Sections    - Other page sections
+ * 7. Home        - Hero wall, work, services, prices, steps
  * 9. Legal       - Terms, Refund, Privacy pages
  * 10. Pages       - Service and project pages
  * 11. Articles    - Drawings, guides and blog, About rows, closing wall
@@ -38,20 +37,15 @@
 /* Layer 6: Header / Navbar */
 @import './header.css';
 
-/* Layer 7: Hero Section */
-@import './hero.css';
-
-/* Layer 8: Other Page Sections */
-@import './sections.css';
-
-@import './process.css';
-
 /* Layer 9: Legal Pages */
 @import './legal.css';
 
 /* Layer 10: Service and project pages */
 @import './pages.css';
 @import './articles.css';
+
+/* Layer 7: Home page (after the shared styles it builds on) */
+@import './home.css';
 
 /* Portal styles */
 @import './portal/index.css';

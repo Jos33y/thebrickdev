@@ -32,57 +32,6 @@
 
 
 /* ----------------------------------------
-   SECTION
-   ---------------------------------------- */
-
-.section {
-  padding: var(--section-spacing-mobile) 0;
-}
-
-@media (min-width: 768px) {
-  .section {
-    padding: var(--section-spacing) 0;
-  }
-}
-
-.section-alt {
-  background-color: var(--bg-secondary);
-}
-
-/* Section Header */
-.section-header {
-  margin-bottom: var(--space-12);
-}
-
-.section-label {
-  display: inline-block;
-  font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--color-primary);
-  margin-bottom: var(--space-4);
-}
-
-.section-title {
-  font-size: var(--text-3xl);
-  margin-bottom: var(--space-4);
-}
-
-.section-description {
-  font-size: var(--text-lg);
-  color: var(--text-secondary);
-  max-width: 600px;
-}
-
-@media (min-width: 768px) {
-  .section-title {
-    font-size: var(--text-4xl);
-  }
-}
-
-
-/* ----------------------------------------
    FOOTER
    ---------------------------------------- */
 

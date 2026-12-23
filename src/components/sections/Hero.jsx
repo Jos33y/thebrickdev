@@ -1,111 +1,75 @@
 /**
- * Hero - The Brick Dev
- * Clean layout with client-focused messaging
+ * Hero - "Bring the vision. We'll build it."
+ * The wall beside the words is made of real projects. Its top course is laid
+ * when the page opens (see .hero-wall in src/styles/home.css).
  */
 
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRightIcon } from '../common';
 import { stats } from '../../data/portfolio';
+import { projectById, projectPath } from '../../data/projects';
+
+// The wall is 12 units wide: [first unit, width, project id or colour].
+// Joints never sit above each other, as in a real wall.
+const COURSES = [
+  [[4, 4, 'orange']],
+  [[2, 3, 'dark'], [5, 5, 'remvo'], [10, 2, 'dark']],
+  [[0, 3, 'dark'], [3, 5, 'cart-and-keep'], [8, 4, 'dark']],
+  [[0, 5, 'locappoint'], [5, 4, 'dark'], [9, 3, 'orange']],
+  [[0, 3, 'dark'], [3, 4, 'dark'], [7, 5, 'blacktribe-fashion']],
+];
 
 const Hero = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isBuilt, setIsBuilt] = useState(false);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 100);
+    const timer = setTimeout(() => setIsBuilt(true), 150);
     return () => clearTimeout(timer);
   }, []);
 
-  const scrollToSection = (e, href) => {
-    e.preventDefault();
-    const element = document.querySelector(href);
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section className={`hero ${isVisible ? 'is-visible' : ''}`} id="hero">
-      {/* Ambient floating bricks */}
-      <div className="hero-ambient" aria-hidden="true">
-        <div className="ambient-brick ab-1"></div>
-        <div className="ambient-brick ab-2"></div>
-        <div className="ambient-brick ab-3"></div>
-        <div className="ambient-brick ab-4"></div>
-        <div className="ambient-brick ab-5"></div>
-        <div className="ambient-brick ab-6"></div>
-      </div>
-
-      <div className="container">
-        <div className="hero-content">
-          
-          {/* Tag */}
-          <div className="hero-tag">
-            <span>Business software studio</span>
-          </div>
-
-          {/* Headline */}
-          <h1 className="hero-title">
-            <span className="title-line">Bring the vision.</span>
-            <span className="title-line title-highlight">We'll build it.</span>
+    <section className="hero" id="hero">
+      <div className="container hero__inner">
+        <div className="hero__text">
+          <h1>
+            Bring the vision. <span>We&rsquo;ll build it.</span>
           </h1>
-
-          {/* Description */}
-          <p className="hero-description">
-            We design and build the systems businesses run on: booking platforms, client
-            portals and online stores.
+          <p className="hero__intro">
+            We are a business software studio. We design and build the systems a business runs on:
+            booking platforms, client portals and online stores.
           </p>
-
-          {/* CTAs */}
-          <div className="hero-ctas">
-            <a
-              href="#work"
-              className="hero-cta hero-cta-primary"
-              onClick={(e) => scrollToSection(e, '#work')}
-            >
-              <span>See our work</span>
+          <div className="hero__actions">
+            <Link to="/#contact" className="btn btn-primary btn-lg">
+              Book a free call
+            </Link>
+            <Link to="/#work" className="btn btn-secondary btn-lg">
+              See our work
               <ArrowRightIcon size={18} />
-            </a>
-            <a
-              href="#contact"
-              className="hero-cta hero-cta-secondary"
-              onClick={(e) => scrollToSection(e, '#contact')}
-            >
-              <span>Book a free call</span>
-            </a>
+            </Link>
           </div>
-
-          {/* Stats */}
-          <div className="hero-stats">
-            <div className="hero-stat">
-              <span className="stat-value">{stats.completedProjects}</span>
-              <span className="stat-label">Projects</span>
-            </div>
-            <div className="hero-stat">
-              <span className="stat-value">{stats.happyClients}</span>
-              <span className="stat-label">Clients</span>
-            </div>
-            <div className="hero-stat">
-              <span className="stat-value">{stats.yearsExperience}</span>
-              <span className="stat-label">Years</span>
-            </div>
-          </div>
-
+          <p className="hero__facts">
+            <strong>{stats.completedProjects}</strong> projects for <strong>{stats.happyClients}</strong> clients,
+            with <strong>{stats.yearsExperience}</strong> years of experience
+          </p>
         </div>
-      </div>
 
-      {/* Bottom brick border */}
-      <div className="hero-bottom-border" aria-hidden="true">
-        <div className="border-brick"></div>
-        <div className="border-brick"></div>
-        <div className="border-brick"></div>
-        <div className="border-brick"></div>
-        <div className="border-brick"></div>
-        <div className="border-brick"></div>
-        <div className="border-brick"></div>
-        <div className="border-brick"></div>
+        <div className={isBuilt ? 'hero-wall is-built' : 'hero-wall'}>
+          {COURSES.flatMap((course, row) =>
+            course.map(([start, width, what], index) => {
+              const place = { gridRow: row + 1, gridColumn: `${start + 1} / span ${width}`, '--turn': (1 - row) * 3 + index };
+              const kind = row < 2 ? 'hero-wall__brick hero-wall__brick--new' : 'hero-wall__brick';
+              const project = projectById[what];
+              return project ? (
+                <Link key={what} to={projectPath(what)} className={kind} style={place}>
+                  <img src={`/projects/brick-${what}.webp`} alt={`${project.name}: ${project.category}`} width="640" height="246" />
+                </Link>
+              ) : (
+                <span key={`${row}-${start}`} className={`${kind} hero-wall__brick--${what}`} style={place} />
+              );
+            })
+          )}
+        </div>
       </div>
     </section>
   );

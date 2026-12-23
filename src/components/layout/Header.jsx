@@ -21,6 +21,7 @@ import { services, servicePath } from '../../data/services';
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isPastHero, setIsPastHero] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
 
@@ -28,6 +29,7 @@ const Header = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+      setIsPastHero(window.scrollY > window.innerHeight * 0.7);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -138,7 +140,7 @@ const Header = () => {
             <div className="header-actions">
               <a
                 href={scrollHref('#contact')}
-                className="btn btn-primary btn-sm header-cta"
+                className={`btn btn-sm header-cta ${isHome && !isPastHero ? 'btn-secondary' : 'btn-primary'}`}
                 onClick={(e) => handleScrollClick(e, '#contact')}
               >
                 Book a free call

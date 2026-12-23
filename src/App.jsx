@@ -59,14 +59,25 @@ const ScrollToTop = () => {
       window.scrollTo({ top: places.get(place), behavior: 'instant' });
       return;
     }
-    // A topic chosen in a list stays on the same page
-    if (samePage) return;
+    // A topic chosen in a list stays on the same page. A section link can be pressed again.
+    if (samePage && !hash) return;
     const target = hash && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView();
     else if (!firstPage) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [place, pathname, hash, goingBack]);
 
+  // While the site is open, only the code above moves the page: the browser would
+  // also try, and glide to the #section. On a reload the browser may do it.
   useEffect(() => {
+    const browser = window.history;
+    browser.scrollRestoration = 'manual';
+    const giveBack = () => (browser.scrollRestoration = 'auto');
+    window.addEventListener('pagehide', giveBack);
+    return () => window.removeEventListener('pagehide', giveBack);
+  }, []);
+
+  // A layout effect, so it stops listening before the next page moves to its top
+  useLayoutEffect(() => {
     const remember = () => places.set(place, window.scrollY);
     window.addEventListener('scroll', remember, { passive: true });
     return () => window.removeEventListener('scroll', remember);

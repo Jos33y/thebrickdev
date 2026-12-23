@@ -24,6 +24,11 @@ const icons = {
   choose: <><path d="M12 21.25v-6.5M12 14.75L5.5 9.5V8M12 14.75l6.5-5.25V8" /><rect x="2.25" y="3.25" width="6.5" height="4.5" rx="1" />{brick(15.25, 3.25, 6.5, 4.5)}</>,
   cost: <><rect x="2.75" y="16.25" width="5" height="5" rx="1" /><rect x="9.5" y="11.25" width="5" height="10" rx="1" />{brick(16.25, 4.75, 5, 16.5)}</>,
 
+  // Services (the others use the topic icons above)
+  booking: <><rect x="2.75" y="4.25" width="18.5" height="17" rx="2" /><path d="M2.75 9.25h18.5M7.75 2.25v4M16.25 2.25v4M6.5 13h3M6.5 17h3" />{brick(12, 12.5, 6.5, 5)}</>,
+  portal: <><rect x="2.75" y="3.75" width="18.5" height="16.5" rx="2" /><path d="M8.75 3.75v16.5M5 8h1.500M5 12h1.500M11.750 8h6.500M11.750 11.250h4" />{brick(11.5, 14, 7, 3.5)}</>,
+  store: <><path d="M4 11v8.250a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V11M4.750 3.250h14.500L21.750 8.500a2.450 2.450 0 0 1-4.850 0 2.450 2.450 0 0 1-4.900 0 2.450 2.450 0 0 1-4.900 0 2.450 2.450 0 0 1-4.850 0L4.750 3.250z" />{brick(8, 14.5, 8, 6.75)}</>,
+
   // Things you can do and facts
   all: <><rect x="2.75" y="4.75" width="8" height="6" rx="1" /><rect x="2.75" y="13.25" width="11" height="6" rx="1" /><rect x="16.25" y="13.25" width="5" height="6" rx="1" />{brick(13.25, 4.75, 8, 6)}</>,
   list: <><path d="M9.5 6h11.5M9.5 12h11.5M9.5 18h11.5" />{brick(2.5, 4.25, 5, 3.5)}<path d="M3.25 12h3.5M3.25 18h3.5" /></>,
