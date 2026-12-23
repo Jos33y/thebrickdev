@@ -1,0 +1,61 @@
+/**
+ * BrickIcon - the studio's own icon family.
+ *
+ * One rule for all of them: a thin outline shows what the thing is, and one
+ * solid orange brick marks the part that matters. 24 x 24, line 1.5.
+ * The outline takes the text colour around it.
+ *
+ * <BrickIcon name="mail" size={24} />
+ */
+
+const brick = (x, y, width = 6, height = 3.5) => (
+  <rect x={x} y={y} width={width} height={height} rx="1" fill="var(--color-primary)" stroke="none" />
+);
+
+const icons = {
+  // Topics of the guides and the blog
+  mail: <><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M3 7l9 6 9-6" />{brick(14, 13.5, 5, 3)}</>,
+  domain: <><circle cx="12" cy="12" r="9.25" /><path d="M12 2.75c-3 2.6-4.25 5.7-4.25 9.25s1.25 6.65 4.25 9.25M12 2.75c3 2.6 4.25 5.7 4.25 9.25s-1.25 6.65-4.25 9.25" />{brick(6, 10, 12, 4)}</>,
+  found: <><path d="M12 21.25c4.7-4.9 7-8.3 7-11.25a7 7 0 1 0-14 0c0 2.95 2.3 6.35 7 11.25z" />{brick(8.75, 8.25, 6.5, 3.5)}</>,
+  running: <><rect x="2.75" y="3.75" width="18.5" height="16.5" rx="2" /><path d="M2.75 9.25h18.5M9 3.75v16.5M2.75 14.75H9" />{brick(11, 12.5, 8, 4)}</>,
+  form: <><rect x="3.75" y="2.75" width="16.5" height="18.5" rx="2" /><path d="M7.25 7h9.5M7.25 11h9.5" />{brick(7.25, 14.5, 7, 3.5)}</>,
+  plan: <><path d="M3.75 2.75v18.5M7 6h6M10.5 18h9.5" />{brick(8.5, 10, 10, 4)}</>,
+  start: <><path d="M5 21.25V3.75M5 4.75h13.5l-3 4 3 4H5" />{brick(2, 18.5, 9, 3.5)}</>,
+  choose: <><path d="M12 21.25v-6.5M12 14.75L5.5 9.5V8M12 14.75l6.5-5.25V8" /><rect x="2.25" y="3.25" width="6.5" height="4.5" rx="1" />{brick(15.25, 3.25, 6.5, 4.5)}</>,
+  cost: <><rect x="2.75" y="16.25" width="5" height="5" rx="1" /><rect x="9.5" y="11.25" width="5" height="10" rx="1" />{brick(16.25, 4.75, 5, 16.5)}</>,
+
+  // Things you can do and facts
+  all: <><rect x="2.75" y="4.75" width="8" height="6" rx="1" /><rect x="2.75" y="13.25" width="11" height="6" rx="1" /><rect x="16.25" y="13.25" width="5" height="6" rx="1" />{brick(13.25, 4.75, 8, 6)}</>,
+  list: <><path d="M9.5 6h11.5M9.5 12h11.5M9.5 18h11.5" />{brick(3, 4.5, 4, 3)}<rect x="3.5" y="11" width="3" height="2" rx=".5" /><rect x="3.5" y="17" width="3" height="2" rx=".5" /></>,
+  note: <><path d="M4.75 2.75h14.5a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2H13l-4.5 4v-4H4.75a2 2 0 0 1-2-2V4.75a2 2 0 0 1 2-2z" />{brick(8, 8.25, 8, 3.5)}</>,
+  clock: <><circle cx="12" cy="12" r="9.25" /><path d="M12 6.75V12" />{brick(11, 10.75, 6.5, 2.75)}</>,
+  agreed: <><path d="M14 2.75H6.75a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2V8L14 2.75zM8.25 9.25h4M8.25 12.75h7.5" />{brick(8.25, 15.5, 7.5, 3)}</>,
+  yours: <><circle cx="7.75" cy="12" r="5" /><path d="M12.75 12h8.5v4M17.25 12v3" />{brick(5.25, 10.5, 5, 3)}</>,
+  support: <><path d="M3.25 15v-3a8.75 8.75 0 0 1 17.5 0v3M20.75 16.5c0 3-2 4.5-5.25 4.5" /><rect x="2.75" y="12.75" width="4" height="6" rx="1" />{brick(17.25, 12.75, 4, 6)}</>,
+  certificate: <><rect x="2.75" y="3.75" width="18.5" height="13" rx="2" /><path d="M6.25 8h7M6.25 11.5h4" /><path d="M14.75 16v5.25l2.25-1.5 2.25 1.5V16" />{brick(14, 11.5, 6, 4)}</>,
+  school: <><path d="M12 4.25L1.75 9 12 13.75 22.25 9 12 4.25zM6 11.25v5.5c1.8 1.5 3.8 2.25 6 2.25s4.2-.75 6-2.25v-5.5" />{brick(9, 7.75, 6, 2.5)}</>,
+  company: <><path d="M4.75 21.25V4.75a2 2 0 0 1 2-2h7.5a2 2 0 0 1 2 2v16.5M16.25 10.25h3a2 2 0 0 1 2 2v9M2.25 21.25h19.5M8 7h5M8 11h5" />{brick(8.25, 15.5, 4.5, 5.75)}</>,
+  phone: <><rect x="6.25" y="2.25" width="11.5" height="19.5" rx="2.5" />{brick(9, 16, 6, 3)}</>,
+  invoice: <><path d="M5.25 2.75h13.5v18.5l-2.25-1.5-2.25 1.5-2.25-1.5-2.25 1.5-2.25-1.5-2.25 1.5V2.75zM8.5 7h7M8.5 10.5h4" />{brick(11.5, 13, 4.5, 3)}</>,
+  lock: <><rect x="4.25" y="10.25" width="15.5" height="11" rx="2" /><path d="M7.75 10.25V7a4.25 4.25 0 0 1 8.5 0v3.25" />{brick(9, 14, 6, 3.5)}</>,
+  law: <><path d="M12 3v18M7 21.25h10M4.5 6.75L12 5l7.5 1.75M4.5 6.75l-2.25 6.5h4.5L4.5 6.75z" />{brick(16, 13, 6, 3)}<path d="M19.5 6.75l-2 6M19.5 6.75l2 6" /></>,
+};
+
+const BrickIcon = ({ name, size = 24, className = '' }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={`brick-icon ${className}`.trim()}
+    aria-hidden="true"
+  >
+    {icons[name]}
+  </svg>
+);
+
+export default BrickIcon;

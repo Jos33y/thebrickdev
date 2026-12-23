@@ -84,6 +84,9 @@ function buildPage(route, now) {
     html = html.replace('</head>', () => `${scripts}</head>`);
   }
 
+  // Nothing may cover a page that is already complete.
+  html = html.replace(/\s*<!-- shell-only:start[\s\S]*?<!-- shell-only:end -->/, '');
+
   const appHtml = render(route.path, now);
   html = html.replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
 

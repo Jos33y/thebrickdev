@@ -1,9 +1,9 @@
 /**
- * CTA - Call to Action section
- * Full-width banner with brick accent
+ * CTA - the last section of every public page.
+ * A wall with one brick missing: it is laid as the section comes into view.
  */
 
-import { ArrowRightIcon, MailIcon } from '../common';
+import { BrickWall, MailIcon, WhatsAppIcon } from '../common';
 import { contact } from '../../data/portfolio';
 import { freeCall, whatsappLink, mailLink } from '../../lib/contactLinks';
 
@@ -16,52 +16,35 @@ const CTA = ({
 }) => {
   return (
     <section className="cta-section" id="contact">
-      <div className="container">
-        <div className="cta-banner">
-          {/* Brick Accent */}
-          <div className="cta-brick-accent" aria-hidden="true">
-            <span className="cta-brick cta-brick--1"></span>
-            <span className="cta-brick cta-brick--2"></span>
-            <span className="cta-brick cta-brick--3"></span>
+      <div className="container cta">
+        <div className="cta__text">
+          <h2>{title}</h2>
+          <p>{description}</p>
+
+          <div className="cta__actions">
+            <a href={whatsappLink(message)} className="btn btn-primary btn-lg">
+              <WhatsAppIcon size={20} />
+              {action}
+            </a>
+            <a href={mailLink(subject)} className="btn btn-secondary btn-lg">
+              <MailIcon size={20} />
+              {contact.email}
+            </a>
           </div>
 
-          {/* Content */}
-          <div className="cta-content">
-            <h2 className="cta-title">{title}</h2>
-            <p className="cta-description">
-              {description}
-            </p>
-
-            {/* Actions */}
-            <div className="cta-actions">
-              <a href={whatsappLink(message)} className="btn btn-primary btn-lg">
-                {action}
-                <ArrowRightIcon size={18} />
-              </a>
-              
-              <span className="cta-divider">or</span>
-              
-              <a href={mailLink(subject)} className="cta-email-link">
-                <MailIcon size={18} />
-                {contact.email}
-              </a>
-            </div>
-
-            <p className="cta-call">
-              {message === freeCall.message ? (
-                `The first call is free: ${freeCall.minutes} minutes, no obligation. You leave knowing if it is worth building and roughly what it costs.`
-              ) : (
-                <>
-                  Prefer to talk first?{' '}
-                  <a href={whatsappLink(freeCall.message)}>Book a free {freeCall.minutes}-minute call</a>.
-                </>
-              )}
-            </p>
-          </div>
-
-          {/* Bottom Brick Border */}
-          <div className="cta-brick-border" aria-hidden="true"></div>
+          <p className="cta__call">
+            {message === freeCall.message ? (
+              `The first call is free: ${freeCall.minutes} minutes, no obligation. You leave knowing if it is worth building and roughly what it costs.`
+            ) : (
+              <>
+                Prefer to talk first?{' '}
+                <a href={whatsappLink(freeCall.message)}>Book a free {freeCall.minutes}-minute call</a>.
+              </>
+            )}
+          </p>
         </div>
+
+        <BrickWall />
       </div>
     </section>
   );

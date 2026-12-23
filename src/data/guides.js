@@ -400,6 +400,19 @@ export const guides = [
   },
 ];
 
+/** Icon of each topic (see src/components/common/BrickIcon.jsx). */
+export const topicIcons = {
+  'Business email': 'mail',
+  'Domains and hosting': 'domain',
+  'Being found on Google': 'found',
+  'Website forms': 'form',
+  'Running the business': 'running',
+  'Planning a project': 'plan',
+  'Getting started': 'start',
+  'Choosing what to use': 'choose',
+  'What things cost': 'cost',
+};
+
 export const sections = {
   guides: {
     path: '/guides',

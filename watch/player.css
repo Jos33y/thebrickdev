@@ -1,0 +1,100 @@
+/* Shared video page. Colours and font come from the site (src/styles/variables.css). */
+:root{--brick:#c54b1a;--brick-up:#d95a28;--ox:#5a2828;--ink:#0a0a0a;--text:#f5f0eb;--soft:rgba(245,240,235,.75);--line:rgba(245,240,235,.3);--edge:clamp(1rem,4.5vw,4rem);--in:cubic-bezier(0,0,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--ink);color:var(--text);font:400 1rem/1.5 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block;flex:none}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+
+.stage{position:relative;height:100vh;height:100dvh;min-height:30rem;overflow:hidden;background:var(--ink);isolation:isolate}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--ink)}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,10,10,.94) 0,rgba(10,10,10,.72) 28%,rgba(10,10,10,.12) 62%,rgba(10,10,10,.6) 100%);transition:opacity .4s}
+
+/* Top bar */
+.top{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:1.5rem;padding:max(1rem,env(safe-area-inset-top)) var(--edge) 1rem;transition:opacity .24s}
+.brand{display:flex;align-items:center;gap:.75rem;min-height:44px;font-weight:600}
+.now{display:none;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{margin-left:auto;display:flex;gap:.25rem}
+.tool{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-width:44px;min-height:44px;padding:0 .625rem;border-radius:8px;font-weight:600;transition:background-color .11s}
+.tool:hover{background:rgba(245,240,235,.14)}
+.only-playing{display:none}
+
+/* Cover */
+.cover{position:absolute;inset:auto 0 0;z-index:2;padding:0 var(--edge) max(clamp(1.5rem,5vw,4rem),env(safe-area-inset-bottom))}
+h1{max-width:13ch;font-size:clamp(3rem,8.5vw,8rem);font-weight:700;line-height:.98;letter-spacing:-.04em;text-wrap:balance;overflow-wrap:break-word}
+h1.long{max-width:20ch;font-size:clamp(2.25rem,5.5vw,5rem);line-height:1.03;letter-spacing:-.03em}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.25rem;min-height:1.5rem;list-style:none;color:var(--soft);font-weight:500}
+.facts li{display:flex;align-items:center;gap:.5rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:60px;padding:0 1.75rem;border-radius:10px;border:1px solid var(--line);font-size:1.125rem;font-weight:600;transition:background-color .11s,border-color .11s}
+.btn:hover{border-color:var(--text);background:rgba(10,10,10,.4)}
+.btn.main{padding:0 2rem 0 1.5rem;border-color:var(--brick);background:var(--brick);color:#fff}
+.btn.main:hover{border-color:var(--brick-up);background:var(--brick-up)}
+.btn small{font-size:1rem;font-weight:500;color:var(--soft)}
+.note,.problem{max-width:44ch;margin-top:1.25rem;font-size:1.125rem;color:var(--soft)}
+.problem{color:var(--text)}
+
+/* Controls. The position bar is one course of bricks, laid as the video plays. */
+.controls{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:center;gap:.5rem;padding:3rem calc(var(--edge) - .625rem) max(1.25rem,env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(10,10,10,.85),transparent);transition:opacity .24s}
+.course{--n:28;--gap:4px;position:relative;flex:1;height:44px;margin:0 .5rem}
+.course::before,.course__loaded,.course__played{content:'';position:absolute;left:0;top:50%;height:10px;width:100%;margin-top:-5px;background:rgba(245,240,235,.24);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - var(--gap)),transparent 0 calc(100%/var(--n)));mask:repeating-linear-gradient(90deg,#000 0 calc(100%/var(--n) - var(--gap)),transparent 0 calc(100%/var(--n)))}
+.course__loaded{background:rgba(245,240,235,.3);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.course__played{background:var(--brick-up);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.course input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.course:focus-within:has(:focus-visible){outline:2px solid var(--text);outline-offset:-8px;border-radius:6px}
+.time{min-width:6.5em;text-align:right;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.if-paused,.if-muted,.if-full{display:none}
+[data-paused] .if-paused,[data-muted] .if-muted,[data-full] .if-full{display:block}
+[data-paused] .if-playing,[data-muted] .if-sound,[data-full] .if-small{display:none}
+
+/* Waiting for the network: three bricks, one after the other */
+.wait{position:absolute;left:50%;top:50%;z-index:1;display:flex;gap:6px;transform:translate(-50%,-50%);opacity:0;visibility:hidden}
+.wait i{width:28px;height:14px;border-radius:3px;background:var(--brick);animation:lay 1.2s infinite}
+.wait i:nth-child(2){animation-delay:.15s}.wait i:nth-child(3){animation-delay:.3s}
+@keyframes lay{0%,70%,100%{opacity:.25}20%{opacity:1}}
+[data-waiting] .wait{opacity:1;visibility:visible;transition:opacity .24s .4s}
+
+/* States */
+.controls{visibility:hidden;opacity:0}
+.js [data-state=playing] .controls{visibility:visible;opacity:1}
+[data-state=playing] video{object-fit:contain}
+[data-state=playing] :is(.cover,.brand span){display:none}
+[data-state=playing] .shade{opacity:0}
+[data-state=playing] .top{background:linear-gradient(rgba(10,10,10,.8),transparent)}
+[data-state=playing] .now{display:block}
+[data-state=playing] .only-playing{display:inline-flex}
+[data-state=playing][data-idle]{cursor:none}
+[data-state=playing][data-idle] :is(.top,.controls){opacity:0;pointer-events:none}
+.js [data-state=cover] video{opacity:0;transition:opacity .7s var(--in)}
+.js [data-state=cover][data-ready] video{opacity:1}
+[data-state=ended] .shade{background:rgba(10,10,10,.78)}
+
+/* Tall phone videos on a wide screen: the video stands beside the title, uncut */
+@media (min-width:800px) and (orientation:landscape){
+  [data-tall]:not([data-state=playing]) video{object-fit:contain;object-position:right var(--edge) top 50%}
+  [data-tall]:not([data-state=playing]) .shade{background:none}
+  [data-tall] .cover{max-width:calc(100% - 60vh)}
+  [data-tall] h1{font-size:clamp(3rem,6.5vw,6.5rem)}
+}
+
+/* Not available: a wall with one brick missing */
+.gap{position:absolute;right:0;top:0;width:min(60rem,100%);height:auto;opacity:.9}
+[data-state=missing] .cover{max-width:60rem}
+
+/* Script off: the browser's own player, with the title above it */
+html:not(.js) body:not([data-state=missing]) .stage{height:auto;overflow:visible}
+html:not(.js) body:not([data-state=missing]) :is(.top,.cover){position:static}
+html:not(.js) body:not([data-state=missing]) video{position:static;height:auto;max-height:80vh;object-fit:contain}
+html:not(.js) :is(.shade,.wait,.controls,#start,#share){display:none}
+
+@media (max-width:599px){
+  .btn{flex:1 1 100%}
+  .course{--n:14}
+  .controls{flex-wrap:wrap;row-gap:0}
+  .course{order:-1;flex:1 1 100%}
+  .time{order:1;min-width:0;margin-right:auto;text-align:left}
+  #mute{order:2}#full{order:3}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}

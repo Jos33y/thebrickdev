@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { setUpWatch } from './watch.js';
+import { setUpWatch } from './watch/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -781,7 +781,7 @@ app.use((req, res, next) => {
 });
 
 // ─── SHARED VIDEOS ────────────────────────────────────────────
-// /watch/<name>, with the files in Cloudflare R2 (see watch.js).
+// /watch/<name>, with the files in Cloudflare R2 (see watch/index.js).
 setUpWatch(app);
 
 // ─── PUBLIC PAGES ─────────────────────────────────────────────

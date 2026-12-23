@@ -114,8 +114,8 @@ const Footer = () => {
                 href="tel:+2347037344408"
                 className="footer-business-line footer-business-link"
               >
-                +234 703 734 4408
-                <span className="footer-business-tag">Call · SMS</span>
+                +234 703 734 4408{' '}
+                <span className="footer-business-tag">Call or SMS</span>
               </a>
 
               <a
@@ -126,7 +126,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="footer-business-line footer-business-link"
               >
-                +234 816 243 8553
+                +234 816 243 8553{' '}
                 <span className="footer-business-tag">WhatsApp</span>
               </a>
 

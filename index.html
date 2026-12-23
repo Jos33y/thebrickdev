@@ -264,7 +264,8 @@
 </head>
 
 <body>
-  <!-- Initial loader - visible immediately, hidden when React loads -->
+  <!-- shell-only:start (scripts/prerender.mjs takes this out of the public pages: they arrive finished) -->
+  <!-- Loader for the portal and invoice links, hidden when React loads -->
   <div class="initial-loader" id="initial-loader">
     <div class="initial-loader-bricks">
       <div class="initial-loader-brick"></div>
@@ -276,6 +277,9 @@
     </div>
     <div class="initial-loader-text">Building...</div>
   </div>
+  <script>
+    if (!/^\/(portal|invoice)(\/|$)/.test(location.pathname)) document.getElementById('initial-loader').remove();
+  </script>
 
   <!-- Fallback for no-JS -->
   <noscript>
@@ -291,6 +295,7 @@
       </div>
     </div>
   </noscript>
+  <!-- shell-only:end -->
 
   <div id="root"></div>
 

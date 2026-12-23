@@ -14,7 +14,7 @@
  * 8. Sections    - Other page sections
  * 9. Legal       - Terms, Refund, Privacy pages
  * 10. Pages       - Service and project pages
- * 11. Page Loader - Loading animation
+ * 11. Articles    - Drawings, guides and blog, About rows, closing wall
  */
 
 /* Google Fonts */
@@ -51,9 +51,7 @@
 
 /* Layer 10: Service and project pages */
 @import './pages.css';
-
-/* Layer 11: Page Loader */
-@import './pageloader.css';
+@import './articles.css';
 
 /* Portal styles */
 @import './portal/index.css';

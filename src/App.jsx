@@ -7,9 +7,8 @@
  * - /portal/* : Private admin portal
  */
 
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { PageLoader } from './components/common';
 import Home from './pages/Home';
 
 // Public pages (home, about, legal) - also pre-rendered at build time
@@ -57,12 +56,8 @@ const ScrollToTop = () => {
 };
 
 function App() {
-  const [isLoaded, setIsLoaded] = useState(false);
-
   return (
     <>
-      {!isLoaded && <PageLoader onLoadComplete={() => setIsLoaded(true)} />}
-
       <BrowserRouter>
         <ScrollToTop />
         <Suspense fallback={null}>

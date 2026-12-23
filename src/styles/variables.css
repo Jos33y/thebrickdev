@@ -33,7 +33,7 @@
   --text-primary: #f5f0eb;
   --text-secondary: rgba(245, 240, 235, 0.75);
   --text-muted: rgba(245, 240, 235, 0.5);
-  --text-subtle: rgba(245, 240, 235, 0.3);
+  --text-subtle: rgba(245, 240, 235, 0.5); /* 4.8:1, the lightest text allowed */
   
   /* Borders */
   --border-color: rgba(245, 240, 235, 0.08);

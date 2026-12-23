@@ -188,6 +188,11 @@
   text-decoration: none;
 }
 
+.footer-business-tag {
+  margin-left: var(--space-1);
+  color: var(--text-secondary);
+}
+
 .footer-business-link:hover {
   color: var(--color-primary);
 }
