@@ -10,7 +10,8 @@
  * To add a public page: add one entry here. It is pre-rendered to real HTML
  * and added to sitemap.xml on the next build. Service pages come from
  * src/data/services.js, and project
- * pages from src/data/projects.js, so add those there.
+ * pages from src/data/projects.js, so add those there. Guides and blog posts
+ * come from src/data/guides.js and go live on their own date.
  *
  * props  - passed to the page component
  * jsonLd - structured data added to the page's <head>
@@ -23,10 +24,13 @@ import RefundPolicy from '../pages/RefundPolicy';
 import PrivacyPolicy from '../pages/PrivacyPolicy';
 import ServicePage from '../pages/ServicePage';
 import ProjectPage from '../pages/ProjectPage';
+import Guides from '../pages/Guides';
+import GuidePage from '../pages/GuidePage';
 import { stats } from '../data/portfolio';
 import { services, servicePath } from '../data/services';
 import { projects, projectPath } from '../data/projects';
-import { SITE_URL, aboutSchema, breadcrumbs, projectSchema, serviceSchema } from '../lib/structuredData';
+import { guides, guidePath, sectionOf, sections } from '../data/guides';
+import { SITE_URL, aboutSchema, breadcrumbs, guideSchema, projectSchema, serviceSchema } from '../lib/structuredData';
 
 export { SITE_URL };
 
@@ -84,6 +88,39 @@ export const publicRoutes = [
         breadcrumbs([
           { name: 'Home', path: '/' },
           { name: project.name, path },
+        ]),
+      ],
+      sitemap: { changefreq: 'monthly', priority: '0.7' },
+    };
+  }),
+  ...Object.values(sections).map((section) => ({
+    path: section.path,
+    Component: Guides,
+    props: { section },
+    section,
+    meta: { title: section.metaTitle, description: section.metaDescription },
+    jsonLd: [
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: section.name, path: section.path },
+      ]),
+    ],
+    sitemap: { changefreq: 'daily', priority: '0.8' },
+  })),
+  ...guides.map((guide) => {
+    const path = guidePath(guide);
+    return {
+      path,
+      Component: GuidePage,
+      props: { guide },
+      guide,
+      meta: { title: guide.metaTitle, description: guide.description, type: 'article' },
+      jsonLd: [
+        guideSchema(guide, path),
+        breadcrumbs([
+          { name: 'Home', path: '/' },
+          { name: sectionOf(guide).name, path: sectionOf(guide).path },
+          { name: guide.title, path },
         ]),
       ],
       sitemap: { changefreq: 'monthly', priority: '0.7' },

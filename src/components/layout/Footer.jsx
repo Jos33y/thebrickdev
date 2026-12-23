@@ -169,6 +169,8 @@ const Footer = () => {
                   {link.label}
                 </a>
               ))}
+              <Link to="/guides" className="footer-link">Guides</Link>
+              <Link to="/blog" className="footer-link">Blog</Link>
             </div>
           </div>
 

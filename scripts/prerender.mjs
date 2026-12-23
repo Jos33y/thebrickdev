@@ -11,7 +11,10 @@
  *   about.html, ...     one file per public route, pre-rendered
  *   app.html            untouched app shell, served for /portal, /invoice
  *                       and any other route (see server.js)
- *   sitemap.xml         every public route
+ *   .releases/          guides and blog posts, plus one guides.html,
+ *                       blog.html and sitemap.xml for each
+ *                       release time, and releases.json. server.js serves the right one, so
+ *                       guides go live on their date without a new deploy.
  */
 
 import fs from 'node:fs/promises';
@@ -22,7 +25,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.join(root, 'dist');
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js');
 
-const { render, publicRoutes, SITE_URL } = await import(pathToFileURL(ssrEntry).href);
+const { render, publicRoutes, releaseTime, SITE_URL } = await import(pathToFileURL(ssrEntry).href);
 
 const template = await fs.readFile(path.join(distDir, 'index.html'), 'utf8');
 
@@ -56,7 +59,7 @@ function pageUrl(routePath) {
   return routePath === '/' ? `${SITE_URL}/` : `${SITE_URL}${routePath}`;
 }
 
-for (const route of publicRoutes) {
+function buildPage(route, now) {
   const { title, description } = route.meta;
   const url = pageUrl(route.path);
 
@@ -64,6 +67,7 @@ for (const route of publicRoutes) {
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeText(title)}</title>`);
   html = setMeta(html, 'name', 'title', title);
   html = setMeta(html, 'name', 'description', description);
+  html = setMeta(html, 'property', 'og:type', route.meta.type ?? 'website');
   html = setMeta(html, 'property', 'og:url', url);
   html = setMeta(html, 'property', 'og:title', title);
   html = setMeta(html, 'property', 'og:description', description);
@@ -83,38 +87,86 @@ for (const route of publicRoutes) {
     html = html.replace('</head>', () => `${scripts}</head>`);
   }
 
-  const appHtml = render(route.path);
+  const appHtml = render(route.path, now);
   html = html.replace('<div id="root"></div>', () => `<div id="root">${appHtml}</div>`);
 
-  const file = route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`;
+  return html;
+}
+
+async function write(file, text) {
   const outPath = path.join(distDir, file);
   await fs.mkdir(path.dirname(outPath), { recursive: true });
-  await fs.writeFile(outPath, html);
+  await fs.writeFile(outPath, text);
+}
+
+for (const route of publicRoutes) {
+  if (route.section) continue; // one per release time, below
+  let file = route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`;
+  if (route.guide) file = `.releases${route.path}.html`; // server.js opens it on its date
+  await write(file, buildPage(route));
   console.log(`prerendered ${route.path} -> dist/${file}`);
 }
 
-// Sitemap
-const lastmod = new Date().toISOString().slice(0, 10);
-const urls = publicRoutes
-  .map(
-    (route) => `  <url>
+// Lists and sitemap: one version for each moment something goes out.
+const buildDate = new Date().toISOString().slice(0, 10);
+
+function buildSitemap(now) {
+  const guidesOut = publicRoutes.filter((route) => route.guide && releaseTime(route.guide) <= now);
+
+  const urls = publicRoutes
+    .filter((route) => !route.guide || guidesOut.includes(route))
+    .map((route) => {
+      let lastmod = buildDate;
+      if (route.guide) lastmod = route.guide.updated ?? route.guide.date;
+      if (route.section) {
+        const inSection = guidesOut.filter((other) => other.path.startsWith(`${route.path}/`));
+        lastmod = inSection.map((other) => other.guide.updated ?? other.guide.date).sort().at(-1) ?? buildDate;
+      }
+      return `  <url>
     <loc>${pageUrl(route.path)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${route.sitemap?.changefreq ?? 'monthly'}</changefreq>
     <priority>${route.sitemap?.priority ?? '0.5'}</priority>
-  </url>`
-  )
-  .join('\n');
+  </url>`;
+    })
+    .join('\n');
 
-await fs.writeFile(
-  path.join(distDir, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
 </urlset>
-`
+`;
+}
+
+const guideRoutes = publicRoutes.filter((route) => route.guide);
+const listRoutes = publicRoutes.filter((route) => route.section);
+// A text may not link to one that comes out later: readers would get a 404.
+const releaseByPath = new Map(guideRoutes.map((route) => [route.path, releaseTime(route.guide)]));
+for (const route of guideRoutes) {
+  for (const [, link] of render(route.path).matchAll(/href="(\/(?:guides|blog)\/[^"#]+)"/g)) {
+    if (!releaseByPath.has(link) || releaseByPath.get(link) > releaseByPath.get(route.path)) {
+      throw new Error(`${route.path} links to ${link}, which is missing or comes out later`);
+    }
+  }
+}
+
+const times = [...new Set([0, ...guideRoutes.map((route) => releaseTime(route.guide))])].sort((a, b) => a - b);
+
+for (const time of times) {
+  for (const route of listRoutes) {
+    await write(`.releases/${time}${route.path}.html`, buildPage(route, time));
+  }
+  await write(`.releases/${time}/sitemap.xml`, buildSitemap(time));
+}
+
+await write(
+  '.releases/releases.json',
+  JSON.stringify({
+    times,
+    guides: Object.fromEntries(guideRoutes.map((route) => [route.path, releaseTime(route.guide)])),
+  })
 );
-console.log(`sitemap.xml written with ${publicRoutes.length} URLs`);
+console.log(`guides and blog: ${guideRoutes.length} pages, ${times.length} release versions`);
 
 // The server bundle is only needed during the build.
 await fs.rm(path.join(root, 'dist-ssr'), { recursive: true, force: true });

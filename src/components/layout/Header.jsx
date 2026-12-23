@@ -52,6 +52,8 @@ const Header = () => {
     { href: '#work', label: 'Work', kind: 'scroll' },
     { href: '#services', label: 'Services', kind: 'scroll' },
     { href: '#pricing', label: 'Pricing', kind: 'scroll' },
+    { href: '/guides', label: 'Guides', kind: 'route' },
+    { href: '/blog', label: 'Blog', kind: 'route' },
     { href: '/about', label: 'About', kind: 'route' },
     { href: '#contact', label: 'Contact', kind: 'scroll' },
   ];

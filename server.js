@@ -1,5 +1,6 @@
 import express from 'express';
 import { createClient } from '@supabase/supabase-js';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -776,6 +777,36 @@ app.use((req, res, next) => {
     return res.redirect(301, req.path.replace(/\/+$/, '') + query);
   }
   next();
+});
+
+// ─── GUIDES ───────────────────────────────────────────────────
+// Guides and blog posts are written ahead and go live on their own date. The
+// build makes the lists and a sitemap for each release time. Here we serve the
+// newest ones that are due, and answer 404 for anything that is not out yet.
+// They sit in dist/.releases: express.static never serves a folder that starts
+// with a dot, so nothing there can be opened before its time.
+const distDir = path.join(__dirname, 'dist');
+const releasesDir = path.join(distDir, '.releases');
+const releasesFile = path.join(releasesDir, 'releases.json');
+const releases = fs.existsSync(releasesFile)
+  ? JSON.parse(fs.readFileSync(releasesFile, 'utf8'))
+  : { times: [], guides: {} };
+
+const sendRelease = (res, file) => res.sendFile(file, { root: releasesDir });
+
+app.get(['/guides', '/blog', '/sitemap.xml'], (req, res, next) => {
+  const current = releases.times.filter((time) => time <= Date.now()).at(-1);
+  if (current === undefined) return next();
+  const page = req.path.toLowerCase();
+  return sendRelease(res, `${current}${page === '/sitemap.xml' ? page : `${page}.html`}`);
+});
+
+app.get(['/guides/:slug', '/blog/:slug'], (req, res) => {
+  const page = req.path;
+  if (Object.hasOwn(releases.guides, page) && releases.guides[page] <= Date.now()) {
+    return sendRelease(res, `${page.slice(1)}.html`);
+  }
+  return res.status(404).sendFile(path.join(distDir, 'app.html'));
 });
 
 // Serve Vite build output.

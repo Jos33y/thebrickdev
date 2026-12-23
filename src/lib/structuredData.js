@@ -6,6 +6,7 @@
 
 import { contact } from '../data/portfolio';
 import { certificates } from '../data/about';
+import { publishedAt } from '../data/guides';
 
 export const SITE_URL = 'https://thebrickdev.com';
 const STUDIO_ID = `${SITE_URL}/#studio`;
@@ -48,6 +49,23 @@ export function projectSchema(project, path) {
     image: `${SITE_URL}${project.screenshot}`,
     creator: { '@id': STUDIO_ID },
     ...(project.url && { about: { '@type': 'WebSite', name: project.name, url: project.url } }),
+  };
+}
+
+export function guideSchema(guide, path) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: guide.title,
+    description: guide.description,
+    url: `${SITE_URL}${path}`,
+    mainEntityOfPage: `${SITE_URL}${path}`,
+    image: `${SITE_URL}/og-image.png`,
+    datePublished: publishedAt(guide),
+    dateModified: guide.updated ? `${guide.updated}T08:00:00+01:00` : publishedAt(guide),
+    inLanguage: 'en-GB',
+    author: { '@type': 'Person', name: 'Joseph Lagbalu', url: `${SITE_URL}/about` },
+    publisher: { '@id': STUDIO_ID },
   };
 }
 
