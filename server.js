@@ -779,10 +779,11 @@ app.use((req, res, next) => {
   next();
 });
 
-// ─── GUIDES ───────────────────────────────────────────────────
+// ─── PUBLIC PAGES ─────────────────────────────────────────────
 // Guides and blog posts are written ahead and go live on their own date. The
-// build makes the lists and a sitemap for each release time. Here we serve the
-// newest ones that are due, and answer 404 for anything that is not out yet.
+// build makes every public page and the sitemap once for each release time
+// (scripts/prerender.mjs). Here we serve the newest version that is due, and
+// answer 404 for a guide that is not out yet.
 // They sit in dist/.releases: express.static never serves a folder that starts
 // with a dot, so nothing there can be opened before its time.
 const distDir = path.join(__dirname, 'dist');
@@ -790,30 +791,30 @@ const releasesDir = path.join(distDir, '.releases');
 const releasesFile = path.join(releasesDir, 'releases.json');
 const releases = fs.existsSync(releasesFile)
   ? JSON.parse(fs.readFileSync(releasesFile, 'utf8'))
-  : { times: [], guides: {} };
+  : { times: [], pages: [] };
 
-const sendRelease = (res, file) => res.sendFile(file, { root: releasesDir });
-
-app.get(['/guides', '/blog', '/sitemap.xml'], (req, res, next) => {
+const sendRelease = (res, file, next) => {
   const current = releases.times.filter((time) => time <= Date.now()).at(-1);
-  if (current === undefined) return next();
-  const page = req.path.toLowerCase();
-  return sendRelease(res, `${current}${page === '/sitemap.xml' ? page : `${page}.html`}`);
-});
+  return res.sendFile(`${current}${file}`, { root: releasesDir }, (error) => error && next(error));
+};
 
-app.get(['/guides/:slug', '/blog/:slug'], (req, res) => {
-  const page = req.path;
-  if (Object.hasOwn(releases.guides, page) && releases.guides[page] <= Date.now()) {
-    return sendRelease(res, `${page.slice(1)}.html`);
-  }
-  return res.status(404).sendFile(path.join(distDir, 'app.html'));
-});
+if (releases.times.length > 0) {
+  app.get('/sitemap.xml', (req, res, next) => sendRelease(res, '/sitemap.xml', next));
+
+  app.get(releases.pages, (req, res, next) => {
+    const page = req.path.toLowerCase().replace(/\/$/, '');
+    return sendRelease(res, `${page || '/index'}.html`, next);
+  });
+
+  app.get(['/guides/:slug', '/blog/:slug'], (req, res) =>
+    sendRelease(res, `${req.path.toLowerCase().replace(/\/$/, '')}.html`, () =>
+      res.status(404).sendFile(path.join(distDir, 'app.html'))
+    )
+  );
+}
 
 // Serve Vite build output.
-// Public pages are pre-rendered at build time (scripts/prerender.mjs):
-// "/" -> dist/index.html, "/about" -> dist/about.html, and so on.
-// redirect: false, because dist/projects/ and dist/services/ are folders and
-// the default "/projects" -> "/projects/" would loop with the rule above.
+// Scripts, styles, images and other files. Public pages are served above.
 app.use(express.static(path.join(__dirname, 'dist'), { extensions: ['html'], redirect: false }));
 
 // App shell fallback for every other route (portal, invoice links).

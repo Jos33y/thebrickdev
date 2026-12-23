@@ -16,7 +16,7 @@ This is a common mistake. Some forms are set to send the message "from" the visi
 
 Set the form like this:
 
-- **From:** an address at your own domain, such as `website@yourbusiness.com`
+- **From:** an address at [your own domain](/guides/business-email-with-your-own-domain), such as `website@yourbusiness.com`
 - **Reply-To:** the visitor's email address
 - **To:** the mailbox that you read
 
@@ -35,13 +35,13 @@ Do not leave your mailbox password in a plugin if the provider offers a safer wa
 
 Your domain has a public list of who may send email for it, called SPF, and a signature called DKIM. The service that you chose in Fix 2 will give you both. Add them where your domain is managed.
 
-Keep only one SPF record. If you already have one, add the new service to the same line. Two SPF records make the check fail for all your email.
+Keep only one SPF record. If you already have one, add the new service to the same line. [Two SPF records](/guides/multiple-spf-records) make the check fail for all your email.
 
 ## Check that it worked
 
-Send the form to a Gmail address for one test. Open the message on a computer, click the three dots, then **Show original**. You want `PASS` beside SPF, DKIM and DMARC.
+Send the form to a Gmail address for one test. Open the message on a computer, click the three dots, then **Show original**. You want `PASS` beside SPF, DKIM and DMARC. If one fails, see [why business emails go to spam](/guides/why-business-emails-go-to-spam).
 
-Then test again after every big update to the site or the form plugin. A form can stop working without any warning.
+Then test again after every big update to the site or the form plugin. A form can stop working without any warning. Testing it should be part of [what you pay for in maintenance](/blog/website-maintenance-cost).
 
 ## If you only have ten minutes
 
@@ -50,5 +50,7 @@ Then test again after every big update to the site or the form plugin. A form ca
 3. Add a phone number beside the form.
 
 That will not fix everything, but you will stop losing messages today.
+
+If your site is not on WordPress, we have separate steps for [Wix](/guides/wix-form-not-sending-email) and [Squarespace](/guides/squarespace-form-submissions-not-received). If you are thinking about leaving WordPress, read [WordPress or a custom website](/blog/wordpress-vs-custom-website) first.
 
 If you would like us to do it for you, [send us your website address](/#contact). Tell us which form plugin you use, if you know it.

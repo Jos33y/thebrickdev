@@ -15,7 +15,7 @@ You want to see `PASS` on all three. If one says `FAIL`, or is missing, start th
 
 - **SPF** is a public list of the services allowed to send email for your domain.
 - **DKIM** is a signature added to each message, which proves that it was not changed on the way.
-- **DMARC** checks that SPF or DKIM matches the address people see, and says what to do with messages that fail.
+- **DMARC** checks that SPF or DKIM matches the address people see, and says what to do with messages that fail. If a report says that your [DMARC policy is not enabled](/guides/dmarc-policy-not-enabled), start with that guide.
 
 Google requires [SPF or DKIM from everyone](https://support.google.com/a/answer/81126) who sends to personal Gmail accounts, and all three from bulk senders. Google counts you as a bulk sender at [close to 5,000 messages a day](https://support.google.com/mail/answer/14229414?hl=en). It also recommends that everybody sets up all three, and so do we.
 
@@ -23,11 +23,11 @@ Google requires [SPF or DKIM from everyone](https://support.google.com/a/answer/
 
 ### 1. A service you use is not on your SPF list
 
-Your mailbox may pass while your invoices fail, because the invoices are sent by another service. List everything that sends as you: your mailbox provider, website forms, invoicing, newsletters and booking tools. Each one has a setup page with the record it needs.
+Your mailbox may pass while your invoices fail, because the invoices are sent by another service. List everything that sends as you: your mailbox provider, website forms, invoicing, newsletters and booking tools. We have steps for [QuickBooks](/guides/quickbooks-invoices-going-to-spam), [Xero](/guides/xero-invoices-going-to-spam) and [Shopify](/guides/shopify-emails-going-to-spam). Each one has a setup page with the record it needs.
 
 ### 2. You have two SPF records
 
-This happens when a new service says "add this record" and nobody merges it with the old one. A domain must have only one SPF record. With two, the check fails for everything. Put all the services in one line:
+This happens when a new service says "add this record" and nobody merges it with the old one. A domain must have only one SPF record. With two, the check fails for everything. Our guide to [multiple SPF records](/guides/multiple-spf-records) shows how to join them. Put all the services in one line:
 
 ```
 v=spf1 include:_spf.google.com include:example-newsletter.com ~all
@@ -41,7 +41,7 @@ Many providers give you the DKIM record but do not turn on signing until you go 
 
 ### 4. Your website sends mail by itself
 
-A contact form that sends straight from the web server often fails every check. Send it through your mailbox provider or a proper email service instead. Set the customer's address as **Reply-To**, never as the sender.
+A contact form that sends straight from the web server often fails every check. Send it through your mailbox provider or a proper email service instead. Set the customer's address as **Reply-To**, never as the sender. Here are the steps for [WordPress forms](/guides/wordpress-contact-form-emails-going-to-spam).
 
 ### 5. People mark your messages as spam
 
@@ -59,4 +59,4 @@ Do not expect every message to move to the inbox on the same day. If your domain
 
 Fix it yourself if you have one mailbox and one or two services. Ask for help if you have many services, more than one person editing the DNS, or messages that fail only sometimes.
 
-If you would like us to look, [send us your domain](/#contact). SPF and DMARC are public records, so we can read them without any of your passwords.
+This is what our [email security service](/services/email-security) covers. If you would like us to look, [send us your domain](/#contact). SPF and DMARC are public records, so we can read them without any of your passwords.

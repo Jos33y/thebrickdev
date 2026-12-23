@@ -10,15 +10,15 @@ import Footer from '../components/layout/Footer';
 import Breadcrumbs from '../components/layout/Breadcrumbs';
 import CTA from '../components/sections/CTA';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { getGuideBody, loadGuideBody } from '../lib/guideBodies';
-import { formatGuideDate, guidePath, isReleased, releasedGuides, releaseTime, sectionOf } from '../data/guides';
+import { getGuideBody, liveLinks, loadGuideBody } from '../lib/guideBodies';
+import { formatGuideDate, guidePath, isReleased, relatedGuides, sectionOf } from '../data/guides';
 import { projectById, projectPath } from '../data/projects';
 import { serviceBySlug, servicePath } from '../data/services';
 
-const GuidePage = ({ guide }) => {
+const GuidePage = ({ guide, now }) => {
   const section = sectionOf(guide);
   const [, setLoaded] = useState(null);
-  const html = getGuideBody(guide.slug);
+  const html = liveLinks(getGuideBody(guide.slug), now);
 
   useDocumentTitle(guide.metaTitle);
 
@@ -35,16 +35,13 @@ const GuidePage = ({ guide }) => {
   }, [guide.slug, html]);
 
   // Not out yet: the server answers 404, and the browser goes to the list.
-  if (!import.meta.env.SSR && !import.meta.env.DEV && !isReleased(guide)) {
+  if (!import.meta.env.SSR && !import.meta.env.DEV && !isReleased(guide, now)) {
     return <Navigate to={section.path} replace />;
   }
 
   const service = guide.service ? serviceBySlug[guide.service] : null;
   const project = guide.project ? projectById[guide.project] : null;
-  // Guides that were already out on this guide's day, so the page never links ahead.
-  const more = releasedGuides(releaseTime(guide), section)
-    .filter((other) => other.slug !== guide.slug)
-    .slice(0, 2);
+  const more = relatedGuides(guide, now);
 
   return (
     <>

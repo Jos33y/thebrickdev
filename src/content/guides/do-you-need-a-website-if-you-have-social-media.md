@@ -14,7 +14,7 @@ If you sell a few things to people nearby, and you can answer every message, kee
 
 **It hides your best work.** A post is gone in two days. The customer who needs it next month will never scroll that far.
 
-**It does not answer Google.** When somebody searches "birthday cakes near me", they are ready to buy. Social pages can appear there, but a page that is made for that exact question has a better chance.
+**It does not answer Google.** When somebody searches "birthday cakes near me", they are ready to buy. Social pages can appear there, but a page that is made for that exact question has a better chance. That is also why some [websites do not show up](/guides/website-not-showing-on-google).
 
 **It is not yours.** An account can be locked, copied or lost with an old phone. If all your customers are in one app, you have one door, and somebody else has the key.
 
@@ -24,8 +24,8 @@ If you sell a few things to people nearby, and you can answer every message, kee
 
 You do not have to choose between nothing and a full website. Do these first, in this order:
 
-1. **A Google Business Profile.** It is free, and it puts you on the map.
-2. **Your own domain and business email.** This costs little, and it changes how your quotes look.
+1. **A Google Business Profile.** It is free, and it [puts you on the map](/guides/put-your-business-on-google-maps).
+2. **Your own domain and [business email](/guides/business-email-with-your-own-domain).** This costs little, and it changes how your quotes look.
 3. **One good page.** What you do, what it costs or starts from, where you are, photos, and one button to contact you.
 
 Many small businesses can stop there for a year or two.
@@ -34,11 +34,11 @@ Many small businesses can stop there for a year or two.
 
 - You answer the same questions for more than an hour a day.
 - You lose orders because you replied too late.
-- Customers want to book, pay or choose a size without talking to anybody.
+- Customers want to [book](/blog/booking-app-cost), pay or choose a size without talking to anybody.
 - You want people who have never heard of you to find you.
 - You are quoting for larger jobs, and they check you first.
 
-If two or three of these are true, a website will probably pay for itself. If none are, spend the money on better photos.
+If two or three of these are true, a website will probably pay for itself. Read [what one costs](/blog/small-business-website-cost) and [how long it takes](/blog/how-long-does-it-take-to-build-a-website). If none are, spend the money on better photos.
 
 ## Do not close the page
 

@@ -7,9 +7,18 @@
  */
 
 import { markdownToHtml } from './markdown';
+import { guides, guidePath, isReleased } from '../data/guides';
 
 const bodies = new Map();
 const loaders = import.meta.glob('../content/guides/*.md', { query: '?raw', import: 'default' });
+
+const guideByPath = new Map(guides.map((guide) => [guidePath(guide), guide]));
+
+/** Links to a guide that is not out yet stay plain words until it is. */
+export const liveLinks = (html, now) =>
+  html?.replace(/<a href="(\/(?:guides|blog)\/[^"#]+)">(.*?)<\/a>/g, (link, path, label) =>
+    import.meta.env.DEV || isReleased(guideByPath.get(path), now) ? link : label
+  );
 
 export const getGuideBody = (slug) => bodies.get(slug);
 export const setGuideBody = (slug, html) => bodies.set(slug, html);

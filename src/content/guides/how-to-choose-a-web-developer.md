@@ -15,9 +15,9 @@ If they can give you the name of one client who will speak to you, call that per
 
 A good developer asks about your business before the price. Who buys from you? What do they ask? What takes up your time? What happens after an order comes in?
 
-If the first message is a price list, you are buying a product and not advice. That is fine for a simple page. It is not fine for a system that will run your business.
+If the first message is a price list, you are buying a product and not advice. That is fine for a simple page. It is not fine for a system that will run your business. Our page on [what a website costs](/blog/small-business-website-cost) shows why prices are so different.
 
-Be careful with someone who agrees with everything. You are paying for the moment when they say, "You do not need that."
+Be careful with someone who agrees with everything. You are paying for the moment when they say, "You do not need that." Sometimes the honest answer is [a ready-made tool](/blog/custom-software-vs-off-the-shelf) or [WordPress](/blog/wordpress-vs-custom-website).
 
 ## Get five things in writing
 
@@ -26,8 +26,8 @@ It does not need to be a long contract. One page can do it.
 1. **What you will get,** as a list that you can tick.
 2. **What is not included.** This is the most useful line on the page.
 3. **The price, and when you pay each part.**
-4. **What belongs to you at the end:** the domain, the hosting, the code and the logins.
-5. **What happens after launch:** how long fixes are free, and what help costs later.
+4. **What belongs to you at the end:** the domain, the hosting, the code and the logins. Use our [handover checklist](/guides/website-handover-checklist).
+5. **What happens after launch:** how long fixes are free, and [what help costs later](/blog/website-maintenance-cost).
 
 ## Pay in stages
 
@@ -37,7 +37,7 @@ Tie each payment to something that you can open and use. "50% done" is not somet
 
 ## Signs to walk away
 
-- The domain will be in their name, "because it is easier".
+- The domain will be in their name, "because it is easier". This is how people end up [trying to get their own website back](/guides/take-ownership-of-a-website).
 - They guarantee first place on Google.
 - They cannot explain a cost in plain words.
 - Every question gets the answer "no problem".
@@ -55,7 +55,7 @@ Tie each payment to something that you can open and use. "50% done" is not somet
 
 Both can work. A local developer can sit with you. Someone in another country may give you more experience for the same budget. What matters is the same in both cases: you see progress early, you share some working hours, and everything is in your name.
 
-I work from Lagos with clients in other countries, so I am not neutral here. That is why I would ask you to use this list on me as well.
+I work from Lagos with clients in other countries, so I am not neutral here. You can read [who I am](/about) and open [the systems we have built](/#work). That is why I would ask you to use this list on me as well.
 
 ## Start with something small
 

@@ -8,12 +8,14 @@ import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import Breadcrumbs from '../components/layout/Breadcrumbs';
 import CTA from '../components/sections/CTA';
+import GuideLinks from '../components/sections/GuideLinks';
+import { releasedGuides } from '../data/guides';
 import { ExternalLinkIcon } from '../components/common';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { projectById, projectPath } from '../data/projects';
 import { serviceBySlug, servicePath } from '../data/services';
 
-const ProjectPage = ({ project }) => {
+const ProjectPage = ({ project, now }) => {
   const { page } = project;
   const service = page.service ? serviceBySlug[page.service] : null;
 
@@ -112,6 +114,11 @@ const ProjectPage = ({ project }) => {
             </p>
           )}
         </section>
+
+        <GuideLinks
+          title="Read before you build something like this"
+          items={releasedGuides(now).filter((guide) => guide.project === project.id)}
+        />
 
         <section className="container related-links" aria-labelledby="related-title">
           <h2 id="related-title">More of our work</h2>

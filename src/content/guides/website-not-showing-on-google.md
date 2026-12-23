@@ -15,7 +15,7 @@ site:yourbusiness.com
 
 ### It may simply be new
 
-Google says to [allow at least a week](https://support.google.com/webmasters/answer/7474347?hl) after you submit your site before you assume that something is wrong. If you launched yesterday, there may be nothing to fix.
+Google says to [allow at least a week](https://support.google.com/webmasters/answer/7474347?hl) after you submit your site before you assume that something is wrong. If you launched yesterday, there may be nothing to fix. Allow for this when you plan [how long your website will take](/blog/how-long-does-it-take-to-build-a-website).
 
 You can still help it along:
 
@@ -52,11 +52,11 @@ Think of the last ten questions customers asked you by phone, email or message. 
 
 ### Check it on a phone
 
-Open your site on an ordinary phone, using mobile data. If it is slow, hard to read, or the call button does not work, fix that before you write anything new. There is no point in bringing people to a page they will leave.
+Open your site on an ordinary phone, using mobile data. If it is slow, hard to read, or the call button does not work, fix that before you write anything new. There is no point in bringing people to a page they will leave. If the whole site is like that, it may be [time to redesign it](/blog/when-to-redesign-a-website).
 
 ### If you serve a local area, get on the map
 
-For local searches, Google often shows the map before the websites. A Google Business Profile is free, and for many small businesses it brings calls sooner than the website does. Here is [how to put your business on Google Maps](/guides/put-your-business-on-google-maps).
+For local searches, Google often shows the map before the websites. A [Google Business Profile](/services/google-business-profile) is free, and for many small businesses it brings calls sooner than the website does. Here is [how to put your business on Google Maps](/guides/put-your-business-on-google-maps).
 
 ## What not to pay for
 
@@ -68,4 +68,4 @@ For local searches, Google often shows the map before the websites. A Google Bus
 
 Being listed can take days or weeks. Being found by strangers for a competitive search usually takes months, and it depends on who else is competing. Anyone who gives you an exact date is guessing.
 
-Start with the one-minute check today. If you are not sure what the result means, [send us your website address](/#contact) and we will tell you which of the two problems you have.
+Start with the one-minute check today. If nobody can log in to change the site, begin with [taking ownership of it](/guides/take-ownership-of-a-website). If you are not sure what the result means, [send us your website address](/#contact) and we will tell you which of the two problems you have.

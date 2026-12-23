@@ -28,11 +28,11 @@ You may not need anything new.
 
 - **Tidy the spreadsheet.** Keep one shared file online instead of copies sent around. One row for each order, one column for each fact, and a fixed list for the status.
 - **Use one shared inbox.** When every order arrives in the same place, fewer of them get lost.
-- **Use a ready-made app.** Shops, salons, clinics and restaurants all have good tools with a monthly fee. If one does most of what you need, take it. It will be cheaper than building your own, and you can start this week.
+- **Use a ready-made app.** Shops, salons, clinics and restaurants all have good tools with a monthly fee. If one does most of what you need, take it. We compare the two in [custom or off the shelf](/blog/custom-software-vs-off-the-shelf). It will be cheaper than building your own, and you can start this week.
 
 ## When a system of your own makes sense
 
-Building one is worth it when at least one of these is true:
+There are [three ways to turn a spreadsheet into an app](/guides/excel-to-web-app). Building one is worth it when at least one of these is true:
 
 - You tried the ready-made tools, and your team works around them every day.
 - The way you do things is the reason customers choose you, and no tool works that way.
@@ -45,8 +45,8 @@ Building one is worth it when at least one of these is true:
 Do not try to replace everything at once. Choose the one job that hurts the most, and build only that. For most small businesses it is one of these:
 
 - **Orders:** every order in one list, with its status, payment and delivery.
-- **Bookings:** one diary that cannot be booked twice.
-- **Customers and invoices:** who bought what, who has paid, and who has not.
+- **Bookings:** one diary that [cannot be booked twice](/guides/how-to-stop-double-bookings).
+- **Customers and invoices:** who bought what, who has paid, and who has not. Later, your customers can see it themselves in [a portal](/blog/customer-portal-cost).
 - **Stock:** what you have, what is running low, and what sold.
 
 Use it for a month. Then decide what comes next, based on what your team asks for and not on what looked good in a proposal.
@@ -61,7 +61,7 @@ You will get a better price and a better system if you prepare three things:
 2. **The spreadsheet you use now,** with private details removed.
 3. **The one problem you want gone first.**
 
-Any good developer can work from that. If the first thing they send you is a price, before they have asked how you work, be careful.
+Any good developer can work from that. If the first thing they send you is a price, before they have asked how you work, be careful. Here is [what else to look for](/blog/how-to-choose-a-web-developer).
 
 ## What does it cost?
 

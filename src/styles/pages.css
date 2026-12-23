@@ -899,3 +899,15 @@ section[id] {
 .guide-note p {
   color: var(--text-primary);
 }
+
+/* Links to guides on the home page */
+.guide-links__all {
+  margin-top: var(--space-6);
+}
+
+.guide-links__all a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: 3px;
+}

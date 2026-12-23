@@ -1,4 +1,4 @@
-When someone searches for a tailor, a clinic or a phone repairer near them, Google shows a map and a short list. The free Google Business Profile is how you get considered for that list. You do not need a website to have one. Most delays come from two places: the way the business is described, and the verification step.
+When someone searches for a tailor, a clinic or a phone repairer near them, Google shows a map and a short list. The free Google Business Profile is how you get considered for that list. You do not need a website to have one, although [some businesses are ready for both](/blog/do-you-need-a-website-if-you-have-social-media). Most delays come from two places: the way the business is described, and the verification step.
 
 ## Before you start: shop or service area?
 
@@ -19,7 +19,7 @@ You can list [up to 20 service areas](https://support.google.com/business/answer
 
 ### The name rule
 
-Use your real business name and nothing more. "Ade Tailoring" is fine if that is what your sign says. "Ade Tailoring Best Cheap Tailor Near You" is not. Google says that unnecessary information in the name [can lead to suspension](https://support.google.com/business/answer/3038177?referral=cargas).
+Use your real business name and nothing more. "Ade Tailoring" is fine if that is what your sign says. "Ade Tailoring Best Cheap Tailor Near You" is not. Google says that unnecessary information in the name [can lead to suspension](https://support.google.com/business/answer/3038177?referral=cargas). If that has already happened, read [what to do about a suspended profile](/guides/google-business-profile-suspended) before you appeal.
 
 ### The category
 
@@ -43,7 +43,7 @@ If you have no shop, show the area, your tools, and yourself doing the work.
 
 Google asks you [not to film](https://support.google.com/business/answer/14271705?hl=en) other people's faces, bank details or ID numbers. Walk the route once without recording. Check your network, and film in daylight.
 
-Reviewing can take [up to five business days](https://support.google.com/business/answer/7107242), and sometimes longer. If the video is rejected, read the reason and film a better one. Do not create a second profile.
+Reviewing can take [up to five business days](https://support.google.com/business/answer/7107242), and sometimes longer. If the video is rejected, read the reason and film a better one. We have a guide for [failed video verification](/guides/google-business-profile-video-verification-failed). Do not create a second profile.
 
 ## After you are verified
 
@@ -57,4 +57,6 @@ Reviewing can take [up to five business days](https://support.google.com/busines
 
 ## If you would like it done for you
 
-We set up profiles for businesses that do not have the time, and the profile stays in your own account. You still have to film the video, because Google needs to see you, but we will give you the exact list of what to show. [Tell us about your business](/#contact).
+If you already have a website and it does not appear in the normal results, that is a separate problem. Here is [how to find out why](/guides/website-not-showing-on-google).
+
+We [set up Google Business Profiles](/services/google-business-profile) for businesses that do not have the time, and the profile stays in your own account. You still have to film the video, because Google needs to see you, but we will give you the exact list of what to show. [Tell us about your business](/#contact).

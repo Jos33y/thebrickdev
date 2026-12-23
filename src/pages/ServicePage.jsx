@@ -8,13 +8,15 @@ import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import Breadcrumbs from '../components/layout/Breadcrumbs';
 import CTA from '../components/sections/CTA';
+import GuideLinks from '../components/sections/GuideLinks';
 import { ArrowRightIcon } from '../components/common';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { whatsappLink, mailLink } from '../lib/contactLinks';
 import { serviceBySlug, servicePath } from '../data/services';
 import { projectPath } from '../data/projects';
+import { releasedGuides } from '../data/guides';
 
-const ServicePage = ({ service }) => {
+const ServicePage = ({ service, now }) => {
   // Hidden services are not in serviceBySlug, so they are never linked
   const related = service.related.filter((slug) => serviceBySlug[slug]).slice(0, 2);
 
@@ -153,6 +155,11 @@ const ServicePage = ({ service }) => {
             </div>
           </div>
         </section>
+
+        <GuideLinks
+          title="Do it yourself: our guides"
+          items={releasedGuides(now).filter((guide) => guide.service === service.slug)}
+        />
 
         {/* Related services */}
         <section className="container related-links" aria-labelledby="related-title">

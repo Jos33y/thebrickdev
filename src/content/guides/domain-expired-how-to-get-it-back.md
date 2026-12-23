@@ -16,7 +16,7 @@ Your website and email may already be off at this stage.
 
 Once the registrar deletes the name, you have [30 days to restore it](https://www.icann.org/news/blog/do-you-have-a-domain-name-here-s-what-you-need-to-know-part-5). This is called the redemption period. The registrar must accept your request, but it can charge a restore fee, and that fee is often much higher than a renewal.
 
-Pay it if the name matters to you. It is nearly always cheaper than changing your email, cards, signs and search results.
+Pay it if the name matters to you. It is nearly always cheaper than changing your email, cards, signs and search results, or [building a new website](/blog/small-business-website-cost).
 
 ### Stage 3: gone
 
@@ -36,7 +36,7 @@ Most services return within a few hours, and some take a day or two. Check three
 
 1. The website opens.
 2. Email arrives and leaves. Send a test both ways.
-3. The DNS records are still there. If you moved registrar, they may be missing.
+3. The DNS records are still there. If you moved registrar, they may be missing. Without them, your [business email](/guides/business-email-with-your-own-domain) will not work, or your messages will [go to spam](/guides/why-business-emails-go-to-spam).
 
 Tell your customers if the email was down. Messages sent to you in that time may have gone back to the sender, and people do not always try again.
 
@@ -47,8 +47,8 @@ Registrars have to send [two reminders before the expiry date](https://www.icann
 1. Turn on auto-renew, and check that the card has not expired.
 2. Use an account email that is **not** at the same domain.
 3. Give two people access.
-4. Renew for several years at a time.
-5. Put the date in a shared calendar.
+4. Renew for several years at a time. Our [domain service](/services/domain-and-business-email) keeps the dates in one place for you.
+5. Put the date in a shared calendar, with the other items on the [handover checklist](/guides/website-handover-checklist).
 
 > Be careful with letters and emails that say "your domain is expiring". Some are from companies that want you to move to them and pay more. Always log in to your own registrar to check.
 

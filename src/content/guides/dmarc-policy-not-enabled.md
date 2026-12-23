@@ -26,7 +26,7 @@ Your mailbox, website forms, invoices, newsletters, booking tool, donation page,
 
 ### 2. Make each one pass
 
-Every service has a page called "authenticate your domain" or something similar. It gives you records to add. Do this for each service on the list, then send yourself a test and check for `PASS`. Here is [the two-minute check](/guides/why-business-emails-go-to-spam).
+Every service has a page called "authenticate your domain" or something similar. It gives you records to add. We have steps for [QuickBooks](/guides/quickbooks-invoices-going-to-spam), [Shopify](/guides/shopify-emails-going-to-spam) and [WordPress forms](/guides/wordpress-contact-form-emails-going-to-spam). Do this for each service on the list, then send yourself a test and check for `PASS`. Here is [the two-minute check](/guides/why-business-emails-go-to-spam).
 
 ### 3. Turn on reports and wait
 
@@ -58,10 +58,10 @@ Many guides tell you to add `pct=10` and increase it slowly. The standard change
 
 ## Where do I change it?
 
-In the DNS settings, at the company that manages your domain. Look for a TXT record with the name `_dmarc`. If you see two of them, delete one, because with two of them, mail services ignore both.
+In the DNS settings, at the company that manages your domain. Look for a TXT record with the name `_dmarc`. If you see two of them, delete one, because with two of them, mail services ignore both. The same kind of mistake with SPF is [worse](/guides/multiple-spf-records).
 
 ## Will this stop all fake emails?
 
 No. It stops people from using your exact address. It does not stop someone who registers a name that looks like yours. For that, see [what to do when someone sends emails as your business](/guides/someone-is-sending-emails-as-my-business).
 
-If you would like a second opinion before you change anything, [send us the domain](/#contact). The record is public, so we can read it without a password, and tell you which step you are on.
+Moving a domain to `p=reject` safely is part of our [email security service](/services/email-security). If you would like a second opinion before you change anything, [send us the domain](/#contact). The record is public, so we can read it without a password, and tell you which step you are on.

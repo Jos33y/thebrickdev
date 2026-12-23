@@ -20,7 +20,7 @@ QuickBooks Online lets you [connect one Gmail address](https://quickbooks.intuit
 3. Sign in, and allow QuickBooks to send email on your behalf. If you leave that box empty, sending can fail.
 4. Send one invoice to yourself and check the sender again.
 
-If you pay Google for email at your own domain, sign in with that address and not a personal `@gmail.com` one. Your customer should see `accounts@yourbusiness.com`. QuickBooks' help page only says "Gmail", so test it with one invoice before you rely on it.
+If you pay Google for [email at your own domain](/guides/business-email-with-your-own-domain), sign in with that address and not a personal `@gmail.com` one. Your customer should see `accounts@yourbusiness.com`. QuickBooks' help page only says "Gmail", so test it with one invoice before you rely on it.
 
 Then make sure Google is signing your email. In the Google admin console, turn on DKIM and add the record it gives you. Many businesses never finish this step.
 
@@ -46,7 +46,7 @@ Once invoices come from your address, your own domain has to prove itself.
 2. Click the three dots, then **Show original**.
 3. Look for `PASS` beside SPF, DKIM and DMARC.
 
-If one fails, fix that first. The most common causes are two SPF records on one domain, and DKIM that was never switched on.
+If one fails, fix that first. The most common causes are [two SPF records on one domain](/guides/multiple-spf-records), and DKIM that was never switched on. Our guide on [why business emails go to spam](/guides/why-business-emails-go-to-spam) goes through all of them.
 
 ## What to do for invoices you have already sent
 
@@ -58,7 +58,7 @@ When a customer marks it as "not spam", their mail service is more likely to acc
 
 ## A safer habit
 
-Fake QuickBooks invoices are a common trick, so some of your customers are right to be careful. Put one line in your email signature: "Our bank details never change by email. If you are unsure, call us." Then a customer who finds your invoice in spam has a way to check it.
+Fake QuickBooks invoices are a common trick, so some of your customers are right to be careful. If one has been sent in your name, read [what to do when someone copies your business email](/guides/someone-is-sending-emails-as-my-business). Put one line in your email signature: "Our bank details never change by email. If you are unsure, call us." Then a customer who finds your invoice in spam has a way to check it.
 
 ## Which fix should you choose?
 
@@ -66,5 +66,7 @@ Fake QuickBooks invoices are a common trick, so some of your customers are right
 - **Your email is on Google:** connect it to QuickBooks and turn on DKIM.
 - **Many invoices, and your email is on Microsoft:** use a connected app.
 - **Desktop:** check your own domain settings.
+
+If you use Xero for another company, the cause is the same and the steps are different: see [Xero invoices going to spam](/guides/xero-invoices-going-to-spam). We can also set all of this up for you as part of our [email security service](/services/email-security).
 
 If you would like someone to do it with you, [send us your domain name](/#contact) and tell us which QuickBooks you use. We can read your public email records without any password, and tell you what is missing.

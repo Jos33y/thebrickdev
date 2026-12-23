@@ -5,7 +5,7 @@ Two customers arrive at ten o'clock, and you have one chair. One of them will no
 Look at your last three double bookings, and ask where each of the two was written. The usual pairs are:
 
 - the website and the phone
-- the paper diary and somebody's memory
+- the paper diary and somebody's memory, or [a shared spreadsheet](/blog/business-outgrown-spreadsheets)
 - two staff members, each with their own calendar
 - a booking site and your own website
 
@@ -41,7 +41,7 @@ If you must use two systems, connect them both ways, and test the delay. Some li
 
 ## Choosing a booking tool
 
-Most ready-made tools stop simple double bookings well. Before you choose, test the hard cases on a free trial:
+Most ready-made tools stop simple double bookings well. Our page on [what a booking app costs](/blog/booking-app-cost) explains when one is enough. Before you choose, test the hard cases on a free trial:
 
 1. Open the booking page on two phones, and book the same slot at the same moment.
 2. Move a booking, and see if the old hour becomes free.
@@ -61,4 +61,4 @@ It will, once in a while. Decide now what you will do, so that nobody has to thi
 - Offer the other customer the next free time and something small for the trouble.
 - Write down how it happened. If you see the same reason twice, fix the cause.
 
-If you have outgrown the ready-made tools, tell us [what has to be free at the same time](/#contact). That one answer tells us most of what we need to know.
+If you have outgrown the ready-made tools, read [custom or off the shelf](/blog/custom-software-vs-off-the-shelf), then tell us [what has to be free at the same time](/#contact). That one answer tells us most of what we need to know.

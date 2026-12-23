@@ -8,13 +8,13 @@ Copy it into an email and ask for it.
 - You can log in, and two-step login is on.
 - You know the renewal date, and the card is yours.
 
-**Why:** whoever holds the domain can turn off your website and your email.
+**Why:** whoever holds the domain can turn off your website and your email. If the renewal is missed, you have [a limited time to get it back](/guides/domain-expired-how-to-get-it-back).
 
 ## 2. The hosting
 
 - The account is yours, and you pay the bill directly.
 - The developer is a user on it, not the owner.
-- You know the monthly cost and what happens if you miss a payment.
+- You know [the monthly cost](/blog/website-maintenance-cost) and what happens if you miss a payment.
 
 **Why:** if the developer pays for the hosting, your site goes down when they stop.
 
@@ -32,13 +32,13 @@ Copy it into an email and ask for it.
 - You have the administrator login for your business email.
 - You have a list of every service that sends email for you, such as forms, invoices and newsletters.
 
-**Why:** when a form stops sending in a year, this list saves you a day of searching.
+**Why:** when [a form stops sending](/guides/wordpress-contact-form-emails-going-to-spam) in a year, this list saves you a day of searching. It is also the first thing you need if your [emails go to spam](/guides/why-business-emails-go-to-spam).
 
 ## 5. Accounts that the website uses
 
 - Payment provider
 - Google Analytics and Search Console
-- Google Business Profile
+- [Google Business Profile](/guides/put-your-business-on-google-maps)
 - Maps, chat, booking and newsletter tools
 
 Each one should be opened with a business email address, with you as the owner.
@@ -74,6 +74,8 @@ On the day you receive the list, try these yourself:
 Make the final payment when all five work.
 
 ## When you change developers
+
+Choose the next one with [the questions we hope you will not ask](/blog/how-to-choose-a-web-developer).
 
 Remove the old developer's access on the day that the new one starts, and change shared passwords. If the site takes payments, replace the secret keys as well. This is normal practice, and a good developer will not be offended.
 

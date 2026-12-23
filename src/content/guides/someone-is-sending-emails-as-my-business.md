@@ -19,7 +19,7 @@ Do these in order, from a computer or phone you trust:
 3. Turn on two-step login.
 4. Check the forwarding settings and the mail rules. Intruders often leave a rule that sends them copies, or hides replies from you.
 5. Check that the recovery phone number and email address are still yours.
-6. Change the password anywhere else you used the same one, starting with your bank and your domain account.
+6. Change the password anywhere else you used the same one, starting with your bank and [your domain account](/guides/take-ownership-of-a-website).
 
 ## Warn your customers today
 
@@ -64,5 +64,7 @@ No setting on your domain can stop this, because the other domain is not yours.
 The best protection is a rule that costs nothing: **bank details are never changed by email.** Tell your customers that you will always confirm a new account by phone. Use the same rule for your suppliers, because they can be copied too.
 
 Then keep two-step login on for everyone with a business mailbox, and remove the accounts of people who have left.
+
+For the technical part, start with our guide to the [DMARC policy](/guides/dmarc-policy-not-enabled), and check that you do not have [two SPF records](/guides/multiple-spf-records). Real invoices can look fake too, especially from [QuickBooks](/guides/quickbooks-invoices-going-to-spam) and [Xero](/guides/xero-invoices-going-to-spam). If you want it done for you, see our [email security service](/services/email-security).
 
 If this is happening to you now and you would like help, [send us your domain name](/#contact). We can see from the public records whether your domain is open to copying, without needing any password.

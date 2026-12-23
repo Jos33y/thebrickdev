@@ -7,14 +7,11 @@
  *   node scripts/prerender.mjs
  *
  * Output in dist/:
- *   index.html          home page, pre-rendered
- *   about.html, ...     one file per public route, pre-rendered
  *   app.html            untouched app shell, served for /portal, /invoice
  *                       and any other route (see server.js)
- *   .releases/          guides and blog posts, plus one guides.html,
- *                       blog.html and sitemap.xml for each
- *                       release time, and releases.json. server.js serves the right one, so
- *                       guides go live on their date without a new deploy.
+ *   .releases/<time>/   every public page and sitemap.xml, as they are from
+ *                       that moment on. server.js serves the newest one that is
+ *                       due, so guides go live on their date without a deploy.
  */
 
 import fs from 'node:fs/promises';
@@ -99,14 +96,6 @@ async function write(file, text) {
   await fs.writeFile(outPath, text);
 }
 
-for (const route of publicRoutes) {
-  if (route.section) continue; // one per release time, below
-  let file = route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`;
-  if (route.guide) file = `.releases${route.path}.html`; // server.js opens it on its date
-  await write(file, buildPage(route));
-  console.log(`prerendered ${route.path} -> dist/${file}`);
-}
-
 // Lists and sitemap: one version for each moment something goes out.
 const buildDate = new Date().toISOString().slice(0, 10);
 
@@ -139,34 +128,34 @@ ${urls}
 }
 
 const guideRoutes = publicRoutes.filter((route) => route.guide);
-const listRoutes = publicRoutes.filter((route) => route.section);
-// A text may not link to one that comes out later: readers would get a 404.
-const releaseByPath = new Map(guideRoutes.map((route) => [route.path, releaseTime(route.guide)]));
+
+// A text must not link to a guide that does not exist.
+const guidePaths = new Set(guideRoutes.map((route) => route.path));
+const last = Math.max(...guideRoutes.map((route) => releaseTime(route.guide)));
 for (const route of guideRoutes) {
-  for (const [, link] of render(route.path).matchAll(/href="(\/(?:guides|blog)\/[^"#]+)"/g)) {
-    if (!releaseByPath.has(link) || releaseByPath.get(link) > releaseByPath.get(route.path)) {
-      throw new Error(`${route.path} links to ${link}, which is missing or comes out later`);
-    }
+  for (const [, link] of render(route.path, last).matchAll(/href="(\/(?:guides|blog)\/[^"#]+)"/g)) {
+    if (!guidePaths.has(link)) throw new Error(`${route.path} links to ${link}, which does not exist`);
   }
 }
 
+// Every public page is built once for each release time, because other pages
+// link to a new guide from the moment it is out.
 const times = [...new Set([0, ...guideRoutes.map((route) => releaseTime(route.guide))])].sort((a, b) => a - b);
 
 for (const time of times) {
-  for (const route of listRoutes) {
-    await write(`.releases/${time}${route.path}.html`, buildPage(route, time));
+  for (const route of publicRoutes) {
+    if (route.guide && releaseTime(route.guide) > time) continue;
+    const file = route.path === '/' ? '/index' : route.path;
+    await write(`.releases/${time}${file}.html`, buildPage(route, time));
   }
   await write(`.releases/${time}/sitemap.xml`, buildSitemap(time));
 }
 
 await write(
   '.releases/releases.json',
-  JSON.stringify({
-    times,
-    guides: Object.fromEntries(guideRoutes.map((route) => [route.path, releaseTime(route.guide)])),
-  })
+  JSON.stringify({ times, pages: publicRoutes.filter((route) => !route.guide).map((route) => route.path) })
 );
-console.log(`guides and blog: ${guideRoutes.length} pages, ${times.length} release versions`);
+console.log(`guides and blog: ${guideRoutes.length} pages, ${times.length} release versions of ${publicRoutes.length} pages`);
 
 // The server bundle is only needed during the build.
 await fs.rm(path.join(root, 'dist-ssr'), { recursive: true, force: true });

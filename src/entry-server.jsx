@@ -22,14 +22,14 @@ for (const guide of guides) {
   setGuideBody(guide.slug, markdownToHtml(source));
 }
 
-/** now - only used by /guides and /blog, to list what is out at that moment. */
+/** now - the moment the page is for: it shows and links only what is out by then. */
 export function render(url, now) {
   return renderToString(
     <StaticRouter location={url}>
       <Routes>
         {publicRoutes.map((route) => {
           const Page = route.Component;
-          return <Route key={route.path} path={route.path} element={<Page {...route.props} {...(route.section && { now })} />} />;
+          return <Route key={route.path} path={route.path} element={<Page {...route.props} now={now} />} />;
         })}
       </Routes>
     </StaticRouter>

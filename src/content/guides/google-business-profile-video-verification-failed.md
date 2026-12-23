@@ -20,7 +20,7 @@ If your last video missed one of these, that is probably your answer.
 
 ## The usual reasons for a rejection
 
-- **The name does not match.** The name on your sign must be [the same as the name on the profile](https://support.google.com/business/answer/14271705?hl=en-IN). "Smith Plumbing" on the van and "Smith Plumbing 24 Hour Emergency" on the profile is a problem. Correct the profile first.
+- **The name does not match.** The name on your sign must be [the same as the name on the profile](https://support.google.com/business/answer/14271705?hl=en-IN). "Smith Plumbing" on the van and "Smith Plumbing 24 Hour Emergency" on the profile is a problem. Correct the profile first. The [name and address rules](/guides/put-your-business-on-google-maps) are in our setup guide.
 - **There is no permanent sign.** A sheet of paper on the door is not enough for a shop.
 - **It was edited.** Record it in one go, with no cuts.
 - **The area is not clear.** A video that begins inside the shop does not prove where the shop is.
@@ -44,12 +44,12 @@ Film in daylight, move slowly, and keep talking to a minimum. One or two minutes
 
 ## What not to do
 
-- **Do not create a second profile.** Duplicates make it harder to fix.
+- **Do not create a second profile.** Duplicates make it harder to fix, and they can get you [suspended](/guides/google-business-profile-suspended).
 - **Do not change the name, address and category** while a video is in review.
 - **Do not pay anyone who "guarantees" verification.** Google [chooses the method](https://support.google.com/business/answer/7107242), and nobody outside can skip it. Never share your verification code.
 
 ## If you have no options left
 
-After several failed attempts, Google may stop offering you a way to verify. Then the next step is Google Business Profile support. Send them clear photos of the sign, the inside and your registration document, all with the same name and address.
+After several failed attempts, Google may stop offering you a way to verify. Then the next step is Google Business Profile support. Send them clear photos of the sign, the inside and your registration document, all with the same name and address. While you wait, make sure that [your website shows on Google](/guides/website-not-showing-on-google), so that people can still find you.
 
-If you would like someone to check your profile before you film again, [send us your business name](/#contact). We can tell you if the name, address or category is likely to be the problem.
+We do this as part of our [Google Business Profile service](/services/google-business-profile). If you would like someone to check your profile before you film again, [send us your business name](/#contact). We can tell you if the name, address or category is likely to be the problem.

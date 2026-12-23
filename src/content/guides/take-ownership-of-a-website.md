@@ -15,7 +15,7 @@ The offer to pay often gets a faster answer than a complaint. If there is an unp
 Search your domain on [ICANN Lookup](https://lookup.icann.org/). If your address ends in a country code, such as `.ca`, `.co.uk` or `.de`, use the lookup page of that country's domain registry. Write down three things:
 
 - **The registrar.** This is the company the domain was bought from.
-- **The expiry date.** If it is close, this is now the most urgent job you have.
+- **The expiry date.** If it is close, this is now the most urgent job you have. If it has passed, read [how to get an expired domain back](/guides/domain-expired-how-to-get-it-back).
 - **The registrant,** if it is shown. Personal details are often hidden, so an empty result does not mean you are not the owner.
 
 Then search your own email and bank records for the registrar's name. Many owners find that they paid for the domain themselves and already have an account.
@@ -34,7 +34,7 @@ Once you are recognised as the holder, you can move the domain to an account of 
 
 Your website and your email often share one set of records, called DNS. Changing the nameservers to fix the website can stop your email the same minute.
 
-Before any change, take a screenshot or an export of every DNS record. The ones that matter most for email are the MX records and the TXT records.
+Before any change, take a screenshot or an export of every DNS record. The ones that matter most for email are the MX records and the TXT records. If the domain is at Wix, we have a separate guide to [moving a domain from Wix](/guides/transfer-domain-from-wix).
 
 ## 4. Save a copy of the website today
 
@@ -59,11 +59,11 @@ If your site takes payments, replace the secret API keys too. They keep working 
 ## Can you recover it or should you rebuild?
 
 - **You have the domain, the files and the database:** recover it. This is mostly careful moving work.
-- **You have the domain only:** rebuild it, using your saved text and images. You keep your address and your email.
+- **You have the domain only:** rebuild it, using your saved text and images. Here is [what a small site costs](/blog/small-business-website-cost). You keep your address and your email.
 - **You do not have the domain:** keep working on that first. Rebuild on a new name only when the registrar has given a final answer.
 
 ## Make sure it never happens again
 
-Every account should be opened with an email address the business controls, and your developer should be added as a user. Keep one page listing the domain, hosting, email and website, with the renewal date for each. Ask for that page before you make the final payment on any project.
+Every account should be opened with an email address the business controls, and your developer should be added as a user. Keep one page listing the domain, hosting, email and website, with the renewal date for each. Ask for that page before you make the final payment on any project. Our [website handover checklist](/guides/website-handover-checklist) has the full list, and [how to choose a web developer](/blog/how-to-choose-a-web-developer) helps you to avoid this next time.
 
-If you want someone to do it with you, [send us the domain name](/#contact). We will tell you what we can see from the outside and what to do first.
+If you want someone to do it with you, look at our [domain and email service](/services/domain-and-business-email), or [send us the domain name](/#contact). We will tell you what we can see from the outside and what to do first.

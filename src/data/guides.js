@@ -19,11 +19,15 @@
  *
  * Readers are business owners in any country: prices in US dollars, no
  * developer topics, sources linked, no client names or figures that are not
- * already public. The build stops if a text links to one that comes out later.
+ * already public.
+ *
+ * Links: every text should link to the ones near it, also to ones that come
+ * out later. A link stays plain words until its page is out, then it turns
+ * into a link by itself (see liveLinks in src/lib/guideBodies.js).
  */
 
 export const guides = [
-  // ── Guides, one a day ──
+  // ── Guides: the first set, then one a day ──
   {
     slug: 'quickbooks-invoices-going-to-spam',
     date: '2026-12-23',
@@ -37,7 +41,8 @@ export const guides = [
   },
   {
     slug: 'take-ownership-of-a-website',
-    date: '2026-12-24',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Domains and hosting',
     title: 'How to take ownership of a website when someone else controls it',
     metaTitle: 'How to Take Ownership of a Website Someone Else Controls',
@@ -47,7 +52,8 @@ export const guides = [
   },
   {
     slug: 'why-business-emails-go-to-spam',
-    date: '2026-12-25',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Business email',
     title: 'Why your business emails go to spam, and how to fix it',
     metaTitle: 'Why Your Business Emails Go to Spam and How to Fix It',
@@ -57,7 +63,8 @@ export const guides = [
   },
   {
     slug: 'xero-invoices-going-to-spam',
-    date: '2026-12-26',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Business email',
     title: 'Xero invoices going to spam or junk? Four fixes that work today',
     metaTitle: 'Xero Invoices Going to Spam or Junk? Four Fixes That Work',
@@ -67,7 +74,8 @@ export const guides = [
   },
   {
     slug: 'wordpress-contact-form-emails-going-to-spam',
-    date: '2026-12-27',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Business email',
     title: 'WordPress contact form emails going to spam? Three fixes, in order',
     metaTitle: 'WordPress Contact Form Emails Going to Spam? 3 Fixes',
@@ -77,7 +85,8 @@ export const guides = [
   },
   {
     slug: 'put-your-business-on-google-maps',
-    date: '2026-12-28',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Being found on Google',
     title: 'How to put your business on Google Maps and get verified',
     metaTitle: 'How to Put Your Business on Google Maps and Get Verified',
@@ -87,7 +96,8 @@ export const guides = [
   },
   {
     slug: 'someone-is-sending-emails-as-my-business',
-    date: '2026-12-29',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Business email',
     title: 'Someone is sending emails pretending to be your business: what to do',
     metaTitle: 'Someone Is Sending Emails From My Business Address: What to Do',
@@ -97,7 +107,8 @@ export const guides = [
   },
   {
     slug: 'website-not-showing-on-google',
-    date: '2026-12-30',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Being found on Google',
     title: 'Why your website is not showing on Google, and what to do about it',
     metaTitle: 'Why Is My Website Not Showing on Google? How to Fix It',
@@ -107,7 +118,8 @@ export const guides = [
   },
   {
     slug: 'excel-to-web-app',
-    date: '2026-12-31',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Running the business',
     title: 'Excel to web app: converter, no-code tool or custom build?',
     metaTitle: 'Excel to Web App: Converter, No-Code Tool or Custom Build?',
@@ -117,7 +129,8 @@ export const guides = [
   },
   {
     slug: 'domain-expired-how-to-get-it-back',
-    date: '2027-01-01',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Domains and hosting',
     title: 'Your domain expired: how to get it back, and how long you have',
     metaTitle: 'Domain Expired? How to Get Your Domain Back in Time',
@@ -127,7 +140,8 @@ export const guides = [
   },
   {
     slug: 'website-handover-checklist',
-    date: '2027-01-02',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Domains and hosting',
     title: 'Website handover checklist: what to get from your developer before the final payment',
     metaTitle: 'Website Handover Checklist for Business Owners',
@@ -137,7 +151,8 @@ export const guides = [
   },
   {
     slug: 'google-business-profile-video-verification-failed',
-    date: '2027-01-03',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Being found on Google',
     title: 'Google Business Profile video verification failed? Fix the reason, then film once',
     metaTitle: 'Google Business Profile Video Verification Failed? Fix It',
@@ -147,7 +162,8 @@ export const guides = [
   },
   {
     slug: 'dmarc-policy-not-enabled',
-    date: '2027-01-04',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Business email',
     title: 'DMARC quarantine/reject policy not enabled: what it means and how to fix it safely',
     metaTitle: 'DMARC Quarantine/Reject Policy Not Enabled: Safe Fix',
@@ -157,7 +173,8 @@ export const guides = [
   },
   {
     slug: 'how-to-stop-double-bookings',
-    date: '2027-01-05',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Running the business',
     title: 'How to stop double bookings: five rules and a two-phone test',
     metaTitle: 'How to Stop Double Bookings in Your Business: 5 Rules',
@@ -165,8 +182,78 @@ export const guides = [
       'Why double bookings happen, five rules that prevent them without new software, and how to test a booking tool before you trust it.',
     project: 'locappoint',
   },
+  {
+    slug: 'shopify-emails-going-to-spam',
+    date: '2026-12-24',
+    topic: 'Business email',
+    title: 'Shopify emails going to spam? Fix your order confirmations in three steps',
+    metaTitle: 'Shopify Emails Going to Spam? Fix It in 3 Steps',
+    description:
+      'Why Shopify order confirmations land in spam or come from shopifyemail.com, and how to authenticate your domain without breaking your other email.',
+    service: 'email-security',
+  },
+  {
+    slug: 'wix-form-not-sending-email',
+    date: '2026-12-25',
+    topic: 'Website forms',
+    title: 'Wix form not sending email? Find your missing messages, then fix it',
+    metaTitle: 'Wix Form Not Sending Email? 6 Checks That Fix It',
+    description:
+      'Your Wix form messages are probably not lost. Where to find them, which sender addresses to allow, and the automation setting most people miss.',
+    service: 'email-security',
+  },
+  {
+    slug: 'google-business-profile-suspended',
+    date: '2026-12-26',
+    topic: 'Being found on Google',
+    title: 'Google Business Profile suspended? What to fix before you appeal',
+    metaTitle: 'Google Business Profile Suspended? Fix It Before You Appeal',
+    description:
+      'You get one appeal, so prepare it. The usual reasons for a suspension, what to correct first, the evidence Google accepts, and what to write.',
+    service: 'google-business-profile',
+  },
+  {
+    slug: 'transfer-domain-from-wix',
+    date: '2026-12-27',
+    topic: 'Domains and hosting',
+    title: 'How to transfer your domain from Wix without losing your email',
+    metaTitle: 'How to Transfer a Domain From Wix Without Losing Email',
+    description:
+      'Move a domain away from Wix step by step: the 60-day rule, the code, and the DNS records you must save first so that your email keeps working.',
+    service: 'domain-and-business-email',
+  },
+  {
+    slug: 'squarespace-form-submissions-not-received',
+    date: '2026-12-28',
+    topic: 'Website forms',
+    title: 'Squarespace form submissions going to spam or not arriving? Where to look',
+    metaTitle: 'Squarespace Form Submissions Going to Spam or Missing?',
+    description:
+      'Three places a missing Squarespace form message can be, the exact sender address to allow, and how to keep a second copy of every enquiry.',
+    service: 'email-security',
+  },
+  {
+    slug: 'multiple-spf-records',
+    date: '2026-12-29',
+    topic: 'Business email',
+    title: 'Multiple SPF records on one domain: how to join them safely',
+    metaTitle: 'Multiple SPF Records? How to Merge Them Into One',
+    description:
+      'A domain may have only one SPF record. See whether you have two, join them into one line in the right order, and stay under the ten lookup limit.',
+    service: 'email-security',
+  },
+  {
+    slug: 'business-email-with-your-own-domain',
+    date: '2026-12-30',
+    topic: 'Business email',
+    title: 'How to set up business email with your own domain',
+    metaTitle: 'Business Email With Your Own Domain: Setup and Cost',
+    description:
+      'What business email costs, how to choose between Google, Microsoft and Zoho, whether you can get it free, and the four records you must add.',
+    service: 'domain-and-business-email',
+  },
 
-  // ── Blog, every three days ──
+  // ── Blog: the first set, then one a day ──
   {
     slug: 'small-business-website-cost',
     section: 'blog',
@@ -182,7 +269,8 @@ export const guides = [
   {
     slug: 'business-outgrown-spreadsheets',
     section: 'blog',
-    date: '2026-12-26',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Running the business',
     title: 'Has your business outgrown spreadsheets? Seven signs, and what to do next',
     metaTitle: 'Has Your Business Outgrown Spreadsheets? Seven Signs',
@@ -193,7 +281,8 @@ export const guides = [
   {
     slug: 'booking-app-cost',
     section: 'blog',
-    date: '2026-12-29',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Planning a project',
     title: 'How much does a booking app cost? From a $20 tool to a system of your own',
     metaTitle: 'Booking App Development Cost: From a $20 Tool to Custom',
@@ -204,7 +293,8 @@ export const guides = [
   {
     slug: 'do-you-need-a-website-if-you-have-social-media',
     section: 'blog',
-    date: '2027-01-01',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Getting started',
     title: 'Do you need a website if you already have Instagram and Facebook?',
     metaTitle: 'Do You Need a Website if You Have Social Media?',
@@ -215,13 +305,91 @@ export const guides = [
   {
     slug: 'how-to-choose-a-web-developer',
     section: 'blog',
-    date: '2027-01-04',
+    date: '2026-12-23',
+    time: '00:00',
     topic: 'Getting started',
     title: 'How to choose a web developer: the questions we hope you will not ask',
     metaTitle: 'How to Choose a Web Developer: Questions to Ask First',
     description:
       'A developer explains how to check past work, what to get in writing, how to pay in stages, and the signs that you should walk away.',
     project: 'brickdev-portal',
+  },
+  {
+    slug: 'how-long-does-it-take-to-build-a-website',
+    section: 'blog',
+    date: '2026-12-24',
+    topic: 'Planning a project',
+    title: 'How long does it take to build a website? The honest answer',
+    metaTitle: 'How Long Does It Take to Build a Small Business Website?',
+    description:
+      'Two to three weeks for a small business site, longer for a store. Why websites are late, and what to prepare so that yours is not.',
+    project: 'opsyn-tech',
+  },
+  {
+    slug: 'wordpress-vs-custom-website',
+    section: 'blog',
+    date: '2026-12-25',
+    topic: 'Choosing what to use',
+    title: 'WordPress or a custom website? A custom developer answers',
+    metaTitle: 'WordPress vs Custom Website: Which Is Better for You?',
+    description:
+      'When WordPress is the right choice, when plugins become a problem, what each one costs over time, and how to decide in five minutes.',
+    project: 'brickdev-portal',
+  },
+  {
+    slug: 'website-maintenance-cost',
+    section: 'blog',
+    date: '2026-12-26',
+    topic: 'What things cost',
+    title: 'Website maintenance cost per month: what you are paying for',
+    metaTitle: 'Website Maintenance Cost per Month: What Is Fair?',
+    description:
+      'What a small business should pay each month for website maintenance, what the plan must include, and the warning signs in a quote.',
+    service: 'domain-and-business-email',
+  },
+  {
+    slug: 'custom-software-vs-off-the-shelf',
+    section: 'blog',
+    date: '2026-12-27',
+    topic: 'Choosing what to use',
+    title: 'Custom software vs off the shelf: buy it if you can',
+    metaTitle: 'Custom Software vs Off the Shelf: How to Decide',
+    description:
+      'A developer on when to buy software and when to build it: the signs, the real three-year cost, the risks of each, and the middle way.',
+    project: 'toolvine',
+  },
+  {
+    slug: 'shopify-vs-custom-website',
+    section: 'blog',
+    date: '2026-12-28',
+    topic: 'Choosing what to use',
+    title: 'Shopify or a custom website? Do this sum first',
+    metaTitle: 'Shopify vs Custom Website: Costs and How to Choose',
+    description:
+      'What Shopify really costs with apps and payment fees, what a custom store costs, who should stay, and what to protect if you move.',
+    project: 'hairbytimablaq',
+  },
+  {
+    slug: 'when-to-redesign-a-website',
+    section: 'blog',
+    date: '2026-12-29',
+    topic: 'Planning a project',
+    title: 'When should you redesign your website? Good reasons and bad ones',
+    metaTitle: 'When to Redesign a Website: Good and Bad Reasons',
+    description:
+      'Redesign when the site stops doing its job, not when it stops looking new. What to repair first, and how to keep the visitors you have.',
+    project: 'blacktribe-fashion',
+  },
+  {
+    slug: 'customer-portal-cost',
+    section: 'blog',
+    date: '2026-12-30',
+    topic: 'What things cost',
+    title: 'How much does a customer portal cost, and do you need one?',
+    metaTitle: 'Customer Portal Cost: Do You Really Need One?',
+    description:
+      'Count the questions customers ask first. Three ways to get a customer portal, what moves the price, and what to put in the first version.',
+    project: 'toolvine',
   },
 ];
 
@@ -262,6 +430,21 @@ export const releasedGuides = (now = Date.now(), section) =>
   guides
     .filter((guide) => isReleased(guide, now) && (!section || sectionOf(guide) === section))
     .sort((a, b) => b.date.localeCompare(a.date));
+
+/** What to read after this one: closest topic first, then the newest. */
+export function relatedGuides(guide, now = Date.now(), count = 4) {
+  const score = (other) =>
+    (other.topic === guide.topic ? 4 : 0) +
+    (guide.service && other.service === guide.service ? 2 : 0) +
+    (guide.project && other.project === guide.project ? 2 : 0) +
+    (sectionOf(other) === sectionOf(guide) ? 1 : 0);
+  return releasedGuides(now)
+    .filter((other) => other.slug !== guide.slug)
+    .map((other) => [score(other), other])
+    .sort(([a], [b]) => b - a)
+    .slice(0, count)
+    .map(([, other]) => other);
+}
 
 export const guidePath = (guide) => `${sectionOf(guide).path}/${guide.slug}`;
 

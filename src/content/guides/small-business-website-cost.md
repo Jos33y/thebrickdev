@@ -6,9 +6,9 @@ This guide explains what changes the price, what we charge, and what to ask befo
 
 **A site that tells people about you.** Pages, photos, a contact form and a phone number. Often built from a template.
 
-**A site that takes orders or bookings.** Now there are products or appointments, payments, emails, refunds and an admin area. Each part has to work when a customer pays twice, or when the network drops halfway.
+**A site that takes orders or bookings.** It may be a store or [a booking system](/blog/booking-app-cost). Now there are products or appointments, payments, emails, refunds and an admin area. Each part has to work when a customer pays twice, or when the network drops halfway.
 
-**A system that runs the business.** Staff logins, stock, customer records, reports and permissions. The public pages may be the smallest part.
+**A system that runs the business.** Staff logins, stock, customer records, reports and permissions. The public pages may be the smallest part. If you run on spreadsheets today, read [when a business has outgrown them](/blog/business-outgrown-spreadsheets).
 
 If a quote looks far too high or far too low, first check that both of you mean the same one.
 
@@ -26,7 +26,7 @@ We publish our starting prices, and we work in US dollars:
 
 Smaller projects start from $1,000. The current list is on our [pricing section](/#pricing).
 
-> If you need a few simple pages and your budget is $300, we are not the right choice. Use a website builder, and spend the time on good photos and clear words instead.
+> If you need a few simple pages and your budget is $300, we are not the right choice. [You may not need a website yet](/blog/do-you-need-a-website-if-you-have-social-media). If you do, use a website builder, and spend the time on good photos and clear words instead.
 
 ## What pushes the price up
 
@@ -46,12 +46,12 @@ This is the easiest way to lower a quote without lowering the quality.
 
 Ask for these in writing, because they are often missing from the quote:
 
-- domain renewal, every year
+- domain renewal, every year. If you miss it, [you can lose the name](/guides/domain-expired-how-to-get-it-back).
 - hosting, every month or year
-- business email, usually per mailbox
+- [business email](/guides/business-email-with-your-own-domain), usually per mailbox
 - payment provider fees, on each transaction
 - paid plugins or services
-- updates, backups and fixes
+- [updates, backups and fixes](/blog/website-maintenance-cost)
 
 ## Seven questions to ask before you pay
 
@@ -63,7 +63,7 @@ Ask for these in writing, because they are often missing from the quote:
 6. What will I pay each year after launch?
 7. What happens if something breaks in the first month?
 
-A good developer will answer all seven without getting upset. If the answer to the first question is no, stop there.
+A good developer will answer all seven without getting upset. If the answer to the first question is no, stop there. There is more in [how to choose a web developer](/blog/how-to-choose-a-web-developer), and the [handover checklist](/guides/website-handover-checklist) covers question two.
 
 ## Should you hire someone in another country?
 

@@ -18,7 +18,7 @@ Ready-made booking tools are good and cheap. Many start at [under $20 a month](h
 - one person or one room for each appointment
 - normal payments and reminders
 
-Try it for a month. If it does most of what you need, keep it and spend the money on something else.
+Our rules for [stopping double bookings](/guides/how-to-stop-double-bookings) help with any tool. Try it for a month. If it does most of what you need, keep it and spend the money on something else.
 
 ## When a system of your own is worth it
 
@@ -28,7 +28,7 @@ Try it for a month. If it does most of what you need, keep it and spend the mone
 - You pay a fee on every booking, and the fees now cost more than a system would.
 - The customer has to stay on your website, under your name, from start to finish.
 
-One of these is enough to have the conversation. If none of them is true, stay with the tool.
+One of these is enough to have the conversation. The same thinking applies to any software, and we wrote about it in [custom or off the shelf](/blog/custom-software-vs-off-the-shelf). If none of them is true, stay with the tool.
 
 ## What you are really paying for
 
@@ -52,7 +52,7 @@ These push it up:
 
 - a mobile app in the app stores, when a website that works well on a phone would do
 - several locations with different rules
-- moving years of customer data from an old system
+- moving years of customer data from an old system or [a spreadsheet](/guides/excel-to-web-app)
 - two-way sync with staff calendars
 - health records, or other data with legal rules
 
@@ -81,7 +81,7 @@ Use that for a month with real customers. Memberships, gift cards, loyalty point
 4. Can I change prices, services and opening hours without you?
 5. Can I see a booking system that you built and try to break it?
 
-Ask the last one of everybody, including us. A developer who has done it before will enjoy the question.
+There are more questions in [how to choose a web developer](/blog/how-to-choose-a-web-developer). Ask the last one of everybody, including us. A developer who has done it before will enjoy the question.
 
 ## Get a price for yours
 
