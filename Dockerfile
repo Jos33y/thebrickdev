@@ -30,7 +30,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 
 COPY --from=build /app/dist ./dist
-COPY server.js ./
+COPY server.js watch.js ./
 
 # Run as the unprivileged "node" user that ships with the image.
 USER node
