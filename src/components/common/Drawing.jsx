@@ -60,8 +60,8 @@ const drawings = {
     <>
       <Page x={36} y={42} />
       <Brick x={48} y={110} w={48} />
-      <Line d="M116 90h28c14 0 14 -34 28 -34h20" missing />
-      <Line d="M144 90c14 0 14 34 28 34h20" />
+      <Line d="M146 87c12 -4 13 -31 26 -31h20" missing />
+      <Line d="M116 90h28c14 0 14 34 28 34h20" />
       <Box x={196} y={34} w={92} h={44} missing />
       <Box x={196} y={102} w={92} h={44} />
       <Brick x={208} y={116} w={48} />
@@ -85,11 +85,11 @@ const drawings = {
   ),
   'wordpress-contact-form-emails-going-to-spam': (
     <>
-      <Browser x={36} y={34} w={128} h={112} />
-      <Box x={50} y={62} w={100} h={14} r={3} />
-      <Box x={50} y={84} w={100} h={26} r={3} />
+      <Browser x={36} y={34} w={124} h={112} />
+      <Box x={50} y={62} w={96} h={14} r={3} />
+      <Box x={50} y={84} w={96} h={26} r={3} />
       <Brick x={50} y={120} w={44} h={14} />
-      <Line d="M106 127h84" missing />
+      <Line d="M168 127h26" missing />
       <Mail x={202} y={98} w={84} h={56} />
     </>
   ),
@@ -104,19 +104,17 @@ const drawings = {
   'dmarc-policy-not-enabled': (
     <>
       {[0, 1, 2, 3].map((row) =>
-        [0, 1, 2].map((column) => (
-          <Brick
-            key={`${row}-${column}`}
-            x={150 + column * 46 - (row % 2 ? 23 : 0)}
-            y={38 + row * 26}
-            w={42}
-            h={22}
-            dark={(row + column) % 2 === 1}
-          />
-        ))
+        [0, 1, 2].map((column) => {
+          const at = { x: 150 + column * 46 - (row % 2 ? 23 : 0), y: 54 + row * 26, w: 42, h: 22 };
+          return row === 0 && column === 1 ? (
+            <Box key="gap" {...at} r={3} missing />
+          ) : (
+            <Brick key={`${row}-${column}`} {...at} dark />
+          );
+        })
       )}
-      <Mail x={28} y={62} w={78} h={52} missing />
-      <Line d="M110 88h10" missing />
+      <Brick x={196} y={20} w={42} h={22} />
+      <Mail x={30} y={78} w={78} h={52} missing />
     </>
   ),
   'shopify-emails-going-to-spam': (
@@ -138,30 +136,32 @@ const drawings = {
   ),
   'business-email-with-your-own-domain': (
     <>
-      <Mail x={92} y={40} w={136} h={90} />
-      <Brick x={60} y={118} w={84} h={24} dark />
-      <Line d="M153 126a8 8 0 1 0 0 8v4c0 6 10 5 10 -8a18 18 0 1 0 -9 15" strong />
-      <Brick x={172} y={118} w={88} h={24} />
+      <Mail x={104} y={28} w={112} h={72} />
+      <Brick x={58} y={118} w={80} h={26} dark />
+      <circle cx="160" cy="131" r="5.5" className="drawing__strong" />
+      <Line d="M165.5 125.5v7c0 5.5 8 4.5 8 -1.5a13.5 13.5 0 1 0 -5.5 10.9" strong />
+      <Brick x={182} y={118} w={80} h={26} />
     </>
   ),
 
   // ── Domains and hosting ──
   'take-ownership-of-a-website': (
     <>
-      <Browser x={130} y={34} w={154} h={112} />
-      <Brick x={146} y={66} w={60} h={34} dark />
-      <Line d="M218 72h50M218 84h50M218 96h32M146 116h122M146 128h80" />
-      <circle cx="58" cy="90" r="24" />
-      <Brick x={48} y={84} w={20} h={12} />
-      <Line d="M82 90h72v14M136 90v10" strong />
+      <Browser x={150} y={34} w={138} h={112} />
+      <Brick x={164} y={66} w={50} h={34} dark />
+      <Line d="M226 72h48M226 84h48M226 96h30M164 116h110M164 128h72" />
+      <circle cx="54" cy="90" r="22" />
+      <Brick x={44} y={84} w={20} h={12} />
+      <Line d="M76 90h58v14M120 90v10" strong />
     </>
   ),
   'domain-expired-how-to-get-it-back': (
     <>
-      <Grid x={52} y={52} w={128} h={92} columns={5} rows={4} />
-      <Line d="M80 40v20M152 40v20" />
-      <Brick x={105} y={101} w={22} h={17} />
-      <Line d="M224 116a28 28 0 1 0 -2 -46M218 58v14h14" strong />
+      <Box x={52} y={44} w={128} h={100} />
+      <Line d="M52 66h128M52 92h128M52 118h128M84 66v78M116 66v78M148 66v78" />
+      <Line d="M84 36v16M148 36v16" strong />
+      <Brick x={120} y={96} w={24} h={18} />
+      <Line d="M224 119a28 28 0 1 0 -2 -46M218 61v14h14" strong />
     </>
   ),
   'website-handover-checklist': (
@@ -169,8 +169,8 @@ const drawings = {
       <Box x={76} y={26} w={168} h={128} />
       {[0, 1, 2, 3].map((row) => (
         <g key={row}>
-          {row < 3 ? <Tick x={92} y={51 + row * 28} /> : <Box x={91} y={128} w={15} h={12} r={2} missing />}
-          <Brick x={122} y={43 + row * 28} w={[92, 68, 104, 80][row]} h={14} dark={row !== 1} />
+          {row < 3 ? <Tick x={92} y={51 + row * 28} /> : <Box x={91} y={127} w={15} h={14} r={2} missing />}
+          <Brick x={122} y={43 + row * 28} w={[92, 68, 104, 80][row]} h={14} dark={row < 3} />
         </g>
       ))}
     </>
@@ -188,11 +188,12 @@ const drawings = {
   // ── Being found on Google ──
   'put-your-business-on-google-maps': (
     <>
-      <Line d="M36 118l74 -26 80 22 94 -34M70 146l40 -54M190 114l24 38M36 62l74 30M190 114l-10 -84M284 134l-94 -20" />
-      <Brick x={44} y={74} w={36} h={12} dark />
-      <Brick x={216} y={126} w={44} h={12} dark />
-      <Pin x={150} y={112} />
-      <Brick x={134} y={55} w={32} h={14} />
+      <Line d="M36 134l124 -14 124 20M83 129l-30 -89M236 132l30 -92M112 125l14 31M204 127l-14 29" />
+      <Brick x={82} y={82} w={34} h={14} dark />
+      <Brick x={204} y={90} w={32} h={14} dark />
+      <Brick x={226} y={148} w={40} h={12} dark />
+      <Pin x={160} y={114} />
+      <Brick x={144} y={57} w={32} h={14} />
     </>
   ),
   'website-not-showing-on-google': (
@@ -239,11 +240,11 @@ const drawings = {
   ),
   'squarespace-form-submissions-not-received': (
     <>
-      <Brick x={52} y={38} w={72} h={18} />
-      <Brick x={52} y={64} w={72} h={18} />
-      <Brick x={52} y={90} w={72} h={18} />
-      <Line d="M136 47h30M136 73h30M136 99h30" missing />
-      <Line d="M184 86v48a6 6 0 0 0 6 6h84a6 6 0 0 0 6 -6V86M184 104h26l8 12h28l8 -12h26" />
+      <Brick x={48} y={56} w={72} h={18} />
+      <Brick x={48} y={81} w={72} h={18} />
+      <Brick x={48} y={106} w={72} h={18} />
+      <Line d="M130 65h36M130 90h36M130 115h36" missing />
+      <Line d="M182 58v60a6 6 0 0 0 6 6h84a6 6 0 0 0 6 -6V58M182 86h26l8 12h28l8 -12h26" />
     </>
   ),
 
@@ -260,21 +261,22 @@ const drawings = {
   ),
   'how-to-stop-double-bookings': (
     <>
-      <Grid x={52} y={36} w={216} h={108} columns={4} rows={4} />
-      <Brick x={110} y={67} w={44} h={18} dark />
-      <Brick x={164} y={94} w={44} h={18} />
-      <Box x={173} y={101} w={44} h={18} r={3} missing />
+      <Grid x={32} y={36} w={180} h={108} columns={4} rows={4} />
+      <Brick x={80} y={67} w={39} h={19} dark />
+      <Brick x={125} y={94} w={39} h={19} />
+      <Line d="M240 103h-20" missing />
+      <Box x={248} y={94} w={39} h={19} r={3} missing />
     </>
   ),
   'business-outgrown-spreadsheets': (
     <>
-      <Grid x={72} y={52} w={128} h={76} columns={4} rows={4} />
-      <Brick x={72} y={34} w={32} h={14} dark />
-      <Brick x={108} y={34} w={32} h={14} />
-      <Brick x={204} y={62} w={42} h={14} />
-      <Brick x={204} y={84} w={58} h={14} dark />
-      <Brick x={204} y={106} w={32} h={14} />
-      <Brick x={136} y={132} w={48} h={14} dark />
+      <Grid x={62} y={52} w={128} h={76} columns={4} rows={4} />
+      <Brick x={65} y={74} w={26} h={13} dark />
+      <Brick x={129} y={93} w={26} h={13} dark />
+      <Brick x={97} y={55} w={26} h={13} dark />
+      <Brick x={196} y={64} w={42} h={14} />
+      <Brick x={196} y={86} w={62} h={14} />
+      <Brick x={126} y={134} w={52} h={14} />
     </>
   ),
 
@@ -282,9 +284,11 @@ const drawings = {
   'small-business-website-cost': (
     <>
       <Line d="M40 146h240" />
-      <Brick x={56} y={126} w={52} h={16} dark />
-      {[0, 1, 2].map((row) => <Brick key={row} x={134} y={126 - row * 20} w={52} h={16} dark={row === 1} />)}
-      {[0, 1, 2, 3, 4].map((row) => <Brick key={row} x={212} y={126 - row * 20} w={52} h={16} dark={row % 2 === 1} />)}
+      {[1, 3, 5].map((height, column) =>
+        Array.from({ length: height }, (_, row) => (
+          <Brick key={`${column}-${row}`} x={56 + column * 78} y={126 - row * 20} w={52} h={16} dark={row === 0} />
+        ))
+      )}
     </>
   ),
   'booking-app-cost': (
@@ -403,6 +407,22 @@ const drawings = {
     </>
   ),
 
+  // ── Page not found ──
+  'not-found': (
+    <>
+      {[0, 1, 2, 3].map((row) =>
+        [0, 1, 2, 3].map((column) => {
+          const at = { x: 58 + column * 58 - (row % 2 ? 24 : 0), y: 40 + row * 26, w: 54, h: 22 };
+          return row === 1 && column === 2 ? (
+            <Box key="gap" {...at} r={3} missing />
+          ) : (
+            <Brick key={`${row}-${column}`} {...at} dark={row !== 2 || column !== 0} />
+          );
+        })
+      )}
+    </>
+  ),
+
   // ── About page ──
   building: (
     <>
@@ -424,7 +444,7 @@ const drawings = {
         <g key={row}>
           <Brick x={48} y={50 + row * 30} w={80} h={18} dark={row === 1} />
           <Brick x={192} y={50 + row * 30} w={80} h={18} dark={row === 1} />
-          <Line d={`M134 ${59 + row * 30}h52`} strong />
+          <Line d={`M144 ${59 + row * 30}h32`} strong />
         </g>
       ))}
     </>

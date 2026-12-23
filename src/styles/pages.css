@@ -592,15 +592,31 @@ section[id] {
   border-radius: var(--radius-lg);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 640px) {
   .about-hero {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: var(--space-16);
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     align-items: center;
   }
 
   .about-hero__portrait {
     justify-self: end;
+  }
+}
+
+@media (max-width: 899px) {
+  .about-hero .content-hero__title {
+    font-size: var(--text-4xl);
+  }
+
+  .about-hero .btn {
+    padding-inline: var(--space-6);
+  }
+}
+
+@media (min-width: 900px) {
+  .about-hero {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-16);
   }
 }
 
@@ -639,10 +655,13 @@ section[id] {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-5);
+  gap: var(--space-1) 0.4em;
   margin: var(--space-4) 0;
-  font-size: var(--text-sm);
   color: var(--text-secondary);
+}
+
+.skill-row__tools li:not(:last-child)::after {
+  content: ',';
 }
 
 /* Certificates and company details */

@@ -17,8 +17,16 @@ const slugify = (text) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-function formatText(text) {
-  return escapeHtml(text)
+/** "Straight" quotes become printed ones. afterCode: the text goes on after `code`. */
+const printQuotes = (text, afterCode) =>
+  (afterCode ? text.replace(/^"/, '\u201d').replace(/^'/, '\u2019') : text)
+    .replace(/(^|[\s(*])"/g, '$1\u201c')
+    .replace(/"/g, '\u201d')
+    .replace(/(^|[\s(*\u201c])'/g, '$1\u2018')
+    .replace(/'/g, '\u2019');
+
+function formatText(text, afterCode) {
+  return escapeHtml(printQuotes(text, afterCode))
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\(((?:https:\/\/|\/)[^)\s]*)\)/g, (_, label, url) =>
       url.startsWith('/')
@@ -31,7 +39,11 @@ function formatText(text) {
 const inline = (text) =>
   text
     .split(/(`[^`]+`)/)
-    .map((part) => (part.length > 2 && part.startsWith('`') ? `<code>${escapeHtml(part.slice(1, -1))}</code>` : formatText(part)))
+    .map((part, index) =>
+      part.length > 2 && part.startsWith('`')
+        ? `<code>${escapeHtml(part.slice(1, -1))}</code>`
+        : formatText(part, index > 0)
+    )
     .join('');
 
 export function markdownToHtml(source) {

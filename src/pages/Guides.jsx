@@ -4,7 +4,7 @@
  * now - fixed at build time, so each release day has its own page.
  */
 
-import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import Breadcrumbs from '../components/layout/Breadcrumbs';
@@ -14,10 +14,12 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { releasedGuides, topicIcons } from '../data/guides';
 
 const Guides = ({ now, section }) => {
-  const [chosen, setChosen] = useState(null);
+  // The topic is kept with the page in the browser history, so the back button returns to it.
+  const chosen = useLocation().state?.topic;
+  const navigate = useNavigate();
+  const choose = (name) => navigate('.', { replace: true, state: { topic: name } });
   const all = releasedGuides(import.meta.env.DEV ? Infinity : now, section);
   const topics = Object.keys(topicIcons).filter((topic) => all.some((guide) => guide.topic === topic));
-  // Going from the guides to the blog keeps this page open: a topic that is not here means "all".
   const topic = topics.includes(chosen) ? chosen : null;
   const shown = topic ? all.filter((guide) => guide.topic === topic) : all;
   const [lead, ...rest] = topic ? [null, ...shown] : shown;
@@ -38,13 +40,13 @@ const Guides = ({ now, section }) => {
         <section className="container library" aria-label={section.name}>
           {topics.length > 1 && (
             <div className="topic-filter" role="group" aria-label="Show one topic">
-              <button type="button" aria-pressed={!topic} onClick={() => setChosen(null)}>
+              <button type="button" aria-pressed={!topic} onClick={() => choose(null)}>
                 <BrickIcon name="all" size={20} />
                 All
                 <span>{all.length}</span>
               </button>
               {topics.map((name) => (
-                <button key={name} type="button" aria-pressed={topic === name} onClick={() => setChosen(name)}>
+                <button key={name} type="button" aria-pressed={topic === name} onClick={() => choose(name)}>
                   <BrickIcon name={topicIcons[name]} size={20} />
                   {name}
                   <span>{all.filter((guide) => guide.topic === name).length}</span>

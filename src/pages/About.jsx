@@ -53,7 +53,7 @@ const About = () => {
             </div>
             <dl className="about-stats">
               <div>
-                <dt>Years</dt>
+                <dt>Years of experience</dt>
                 <dd>{stats.yearsExperience}</dd>
               </div>
               <div>
@@ -120,7 +120,7 @@ const About = () => {
         </section>
 
         {/* Work anyone can open */}
-        <section className="content-section about-work">
+        <section className="content-section content-section--alt about-work">
           <div className="container">
             <h2 className="content-section__title">Open the work yourself</h2>
             <ul>
@@ -142,7 +142,7 @@ const About = () => {
         </section>
 
         {/* Certificates and company details */}
-        <section className="content-section content-section--alt">
+        <section className="content-section">
           <div className="container about-records">
             <div>
               <h2 className="content-section__title">Certificates and education</h2>
@@ -238,7 +238,7 @@ const About = () => {
                 <div>
                   <dt>
                     <BrickIcon name="law" size={20} />
-                    Law
+                    Governing law
                   </dt>
                   <dd>
                     Laws of the Federal Republic of Nigeria, with disputes resolved in the courts of
@@ -254,7 +254,7 @@ const About = () => {
           title="Tell me what is slowing you down"
           description="Describe it in your own words. You get an honest answer on whether software would fix it."
           message="Hello Joseph, I would like to talk about a project."
-          action="Talk to Joseph"
+          action="Write to Joseph"
         />
       </main>
 

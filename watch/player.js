@@ -39,6 +39,7 @@
     if (isFinite(video.duration)) show('length', clock(video.duration));
     if (quality) show('quality', quality);
     flag('tall', video.videoHeight > video.videoWidth);
+    body.style.setProperty('--ratio', video.videoWidth / video.videoHeight);
     if (video.poster) flag('ready', true);
     // No cover picture: a frame a little way in says more than the first one, which is often black.
     else if (body.dataset.state === 'cover') video.currentTime = Math.min(video.duration * 0.2, 12) || 0.1;
@@ -116,6 +117,7 @@
   function fail() {
     state('cover');
     flag('ready', true);
+    flag('failed', true);
     $('problem').hidden = false;
     $('start').hidden = true;
   }

@@ -7,9 +7,9 @@
  * - /portal/* : Private admin portal
  */
 
-import { useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import Home from './pages/Home';
+import { useEffect, useLayoutEffect, useRef, lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType, Navigate } from 'react-router-dom';
+import NotFound from './pages/NotFound';
 
 // Public pages (home, about, legal) - also pre-rendered at build time
 import { publicRoutes } from './routes/publicRoutes';
@@ -39,18 +39,38 @@ const ProspectsKanban = lazy(() => import('./pages/portal/ProspectsKanban'));
 const Settings = lazy(() => import('./pages/portal/Settings'));
 const FeeCalculator = lazy(() => import('./pages/portal/FeeCalculator'));
 
-// On route change: go to the #section in the address, or to the top
+// Where the visitor was on each page, for the browser's back button
+const places = new Map();
+
+// On route change: go to the #section in the address, or to the top.
+// With the back button: to where the visitor was.
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const goingBack = useNavigationType() === 'POP';
+  const last = useRef(null);
+  const place = `${key} ${pathname}${hash}`;
+
+  useLayoutEffect(() => {
+    const samePage = last.current === pathname + hash;
+    const firstPage = last.current === null;
+    last.current = pathname + hash;
+
+    if (goingBack && places.has(place)) {
+      window.scrollTo({ top: places.get(place), behavior: 'instant' });
+      return;
+    }
+    // A topic chosen in a list stays on the same page
+    if (samePage) return;
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else if (!firstPage) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [place, pathname, hash, goingBack]);
 
   useEffect(() => {
-    const target = hash && document.getElementById(hash.slice(1));
-    if (target) {
-      target.scrollIntoView();
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [pathname, hash]);
+    const remember = () => places.set(place, window.scrollY);
+    window.addEventListener('scroll', remember, { passive: true });
+    return () => window.removeEventListener('scroll', remember);
+  }, [place]);
 
   return null;
 };
@@ -112,8 +132,8 @@ function App() {
             <Route path="settings" element={<Settings />} />
           </Route>
 
-          {/* Catch all - redirect to home */}
-          <Route path="*" element={<Home />} />
+          {/* Anything else (server.js answers 404) */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
       </BrowserRouter>

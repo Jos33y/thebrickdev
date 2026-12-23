@@ -92,6 +92,7 @@ const Header = () => {
           to={link.href}
           className={className}
           tabIndex={tabIndex}
+          aria-current={`${location.pathname}/`.startsWith(`${link.href}/`) ? 'page' : undefined}
           onClick={() => setIsMenuOpen(false)}
         >
           {link.label}

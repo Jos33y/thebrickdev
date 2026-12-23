@@ -1,260 +1,190 @@
 /**
- * Footer - Site footer with links and contact info
+ * Footer - links and company details.
+ *
+ * The name, address, phone and registration number are required by the
+ * Flutterwave compliance review. Do not remove them.
  */
 
-import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
+  BrickIcon,
   BrickMark,
-  LinkedinIcon,
   GithubIcon,
   InstagramIcon,
-  TwitterIcon,
+  LinkedinIcon,
   TelegramIcon,
   UpworkIcon,
-  GlobeIcon,
-  MailIcon
+  WhatsAppIcon,
+  XIcon,
 } from '../common';
 import { contact } from '../../data/portfolio';
 import { services, servicePath } from '../../data/services';
+import { mailLink, whatsappLink } from '../../lib/contactLinks';
+
+const studioLinks = [
+  { to: '/#work', label: 'Work' },
+  { to: '/#pricing', label: 'Pricing' },
+  { to: '/#process', label: 'Process' },
+  { to: '/guides', label: 'Guides' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/about', label: 'About' },
+];
+
+const legalLinks = [
+  { to: '/terms', label: 'Terms and conditions' },
+  { to: '/refund-policy', label: 'Refund policy' },
+  { to: '/privacy-policy', label: 'Privacy policy' },
+];
+
+const socialLinks = [
+  { href: contact.social.linkedin, icon: LinkedinIcon, label: 'LinkedIn' },
+  { href: contact.social.github, icon: GithubIcon, label: 'GitHub' },
+  { href: contact.social.twitter, icon: XIcon, label: 'X' },
+  { href: contact.social.instagram, icon: InstagramIcon, label: 'Instagram' },
+  { href: contact.social.telegram, icon: TelegramIcon, label: 'Telegram' },
+  { href: contact.social.upwork, icon: UpworkIcon, label: 'Upwork' },
+];
+
+// Secret portal access: five clicks on the logo, each within 2 seconds of the
+// one before. Kept outside the component, because the first click can open the
+// home page, which has its own footer.
+let logoClicks = 0;
+let logoTimer;
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
   const navigate = useNavigate();
   const isHome = useLocation().pathname === '/';
-  const [clickCount, setClickCount] = useState(0);
 
-  const navLinks = [
-    { href: '#work', label: 'Work' },
-    { href: '#services', label: 'Services' },
-    { href: '#pricing', label: 'Pricing' },
-    { href: '#process', label: 'Process' },
-  ];
-
-  const contactLinks = [
-    { href: `mailto:${contact.email}`, label: contact.email },
-    { href: `https://wa.me/${contact.whatsapp.replace('+', '')}?text=${encodeURIComponent("Hi, I'm interested in discussing a project with The Brick Dev.")}`, label: 'WhatsApp' },
-    { href: contact.social.telegram, label: 'Telegram' },
-  ];
-
-  const legalLinks = [
-    { to: '/about', label: 'About Us' },
-    { to: '/terms', label: 'Terms and Conditions' },
-    { to: '/refund-policy', label: 'Refund Policy' },
-    { to: '/privacy-policy', label: 'Privacy Policy' },
-  ];
-
-  const socialLinks = [
-    { href: contact.social.linkedin, icon: LinkedinIcon, label: 'LinkedIn' },
-    { href: contact.social.github, icon: GithubIcon, label: 'GitHub' },
-    { href: contact.social.twitter, icon: TwitterIcon, label: 'Twitter' },
-    { href: contact.social.instagram, icon: InstagramIcon, label: 'Instagram' },
-    { href: contact.social.telegram, icon: TelegramIcon, label: 'Telegram' },
-    { href: contact.social.upwork, icon: UpworkIcon, label: 'Upwork' },
-  ];
-
-  const scrollToSection = (e, href) => {
-    // On other pages the link goes to '/#section' and the browser follows it
-    if (isHome && href.startsWith('#')) {
-      e.preventDefault();
-      const element = document.querySelector(href);
-      if (element) {
-        const headerOffset = 80;
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-      }
-    }
-  };
-
-  // Secret portal access - click logo 5 times
-  const handleLogoClick = (e) => {
+  const onLogoClick = (e) => {
+    clearTimeout(logoTimer);
+    logoTimer = setTimeout(() => (logoClicks = 0), 2000);
+    logoClicks += 1;
+    if (logoClicks === 1) return;
+    // From the second click on: stay here and count
     e.preventDefault();
-    const newCount = clickCount + 1;
-    setClickCount(newCount);
-
-    if (newCount >= 5) {
-      setClickCount(0);
+    if (logoClicks >= 5) {
+      logoClicks = 0;
       navigate('/portal');
     }
-
-    // Reset count after 2 seconds of no clicks
-    setTimeout(() => setClickCount(0), 2000);
   };
+
+  // Sections of the home page: glide to them there, open the home page from anywhere else
+  const onSectionClick = (e, to) => {
+    const section = isHome && to.startsWith('/#') && document.querySelector(to.slice(1));
+    if (!section) return;
+    e.preventDefault();
+    section.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const column = (title, links) => (
+    <nav className="footer-column" aria-label={title}>
+      <h2 className="footer-title">{title}</h2>
+      <ul>
+        {links.map(({ to, label }) => (
+          <li key={to}>
+            <Link to={to} className="footer-link" onClick={(e) => onSectionClick(e, to)}>
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-inner">
-          {/* Brand Column */}
           <div className="footer-brand">
-            <div className="footer-logo" onClick={handleLogoClick} style={{ cursor: 'pointer' }}>
+            <Link to="/" className="footer-logo" aria-label="The Brick Dev Studios, home page" onClick={onLogoClick}>
               <BrickMark className="footer-logo-mark" size={40} />
-              <div>
-                <div className="footer-logo-text">THE BRICK DEV</div>
-                <div className="footer-logo-studios">STUDIOS</div>
-              </div>
-            </div>
+              <span>
+                <span className="footer-logo-text">THE BRICK DEV</span>
+                <span className="footer-logo-studios">STUDIOS</span>
+              </span>
+            </Link>
             <p className="footer-tagline">
-              We build custom systems that run your business, and websites that bring customers.
+              We build the systems a business runs on, and websites that bring customers.
             </p>
+            <ul className="footer-social">
+              {socialLinks.map((social) => (
+                <li key={social.label}>
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
+                    <social.icon size={20} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            {/* Business Info Block (Flutterwave compliance) */}
-            <address className="footer-business">
-              <div className="footer-business-name">The Brick Dev Studios</div>
-              <div className="footer-business-line">6 Funmilayo Awodiya Close</div>
-              <div className="footer-business-line">Ige Estate, Ajasa/Amikanle</div>
-              <div className="footer-business-line">Lagos, Nigeria</div>
+          {column('Studio', studioLinks)}
+          {column(
+            'Services',
+            services.map((service) => ({ to: servicePath(service.slug), label: service.footerLabel }))
+          )}
 
-              <a
-                href="tel:+2347037344408"
-                className="footer-business-line footer-business-link"
-              >
-                +234 703 734 4408{' '}
-                <span className="footer-business-tag">Call or SMS</span>
-              </a>
-
-              <a
-                href={`https://wa.me/2348162438553?text=${encodeURIComponent(
-                  "Hi, I'm interested in discussing a project with The Brick Dev."
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-business-line footer-business-link"
-              >
-                +234 816 243 8553{' '}
-                <span className="footer-business-tag">WhatsApp</span>
-              </a>
-
-              <a
-                href={`mailto:${contact.email}`}
-                className="footer-business-line footer-business-link"
-              >
+          <div className="footer-contact">
+            <h2 className="footer-title">Contact</h2>
+            <address>
+              <a href={mailLink()} className="footer-link">
+                <BrickIcon name="mail" size={20} />
                 {contact.email}
               </a>
+              <a
+                href={whatsappLink('Hello, I would like to talk about a project with The Brick Dev Studios.')}
+                className="footer-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon size={20} />
+                <span>
+                  +234 816 243 8553 <small>WhatsApp</small>
+                </span>
+              </a>
+              <a href="tel:+2347037344408" className="footer-link">
+                <BrickIcon name="phone" size={20} />
+                <span>
+                  +234 703 734 4408 <small>Call or SMS</small>
+                </span>
+              </a>
+              <p>
+                <BrickIcon name="found" size={20} />
+                <span>
+                  6 Funmilayo Awodiya Close
+                  <br />
+                  Ige Estate, Ajasa/Amikanle
+                  <br />
+                  Lagos, Nigeria
+                </span>
+              </p>
             </address>
-
-            {/* Social Links */}
-            <div className="footer-social">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  className="footer-social-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                >
-                  <social.icon size={18} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Navigation Column */}
-          <div className="footer-section">
-            <h4 className="footer-section-title">Navigation</h4>
-            <div className="footer-links">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={isHome ? link.href : `/${link.href}`}
-                  className="footer-link"
-                  onClick={(e) => scrollToSection(e, link.href)}
-                >
-                  {link.label}
-                </a>
-              ))}
-              <Link to="/guides" className="footer-link">Guides</Link>
-              <Link to="/blog" className="footer-link">Blog</Link>
-            </div>
-          </div>
-
-          {/* Services Column */}
-          <div className="footer-section">
-            <h4 className="footer-section-title">Services</h4>
-            <div className="footer-links">
-              {services.map((service) => (
-                <Link key={service.slug} to={servicePath(service.slug)} className="footer-link">
-                  {service.footerLabel}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Contact Column */}
-          <div className="footer-section">
-            <h4 className="footer-section-title">Contact</h4>
-            <div className="footer-links">
-              {contactLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  className="footer-link"
-                  target={link.href.startsWith('http') ? '_blank' : undefined}
-                  rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Legal Column */}
-          <div className="footer-section">
-            <h4 className="footer-section-title">Legal</h4>
-            <div className="footer-links">
-              {legalLinks.map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className="footer-link"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
 
-        {/* Footer Bottom */}
         <div className="footer-bottom">
-          <div className="footer-bottom-left">
-            <p className="footer-copyright">
-              © {currentYear} The Brick Dev Studios. All rights reserved.
-            </p>
-            <p className="footer-registration">
-              Registered in Nigeria · BN 8617842
-            </p>
-          </div>
-
-          <div className="footer-meta">
-            <span className="footer-meta-item">
-              <GlobeIcon size={14} />
-              {contact.timezone}
-            </span>
-            <span className="footer-meta-item">
-              <MailIcon size={14} />
-              {contact.email}
-            </span>
-            {/* Subtle CV Link */}
-            <a
-              href="/cv"
-              className="footer-cv-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Resume/CV
-            </a>
-            {/* Secret Portal Link - looks like version number */}
-            <Link to="/portal" className="footer-version">
-              v1.0
-            </Link>
-          </div>
+          <p>
+            © {new Date().getFullYear()} The Brick Dev Studios, registered in Nigeria, BN&nbsp;8617842
+          </p>
+          <ul>
+            {legalLinks.map(({ to, label }) => (
+              <li key={to}>
+                <Link to={to} className="footer-link">
+                  {label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href="/cv" className="footer-link" target="_blank" rel="noopener noreferrer">
+                CV
+              </a>
+            </li>
+            {/* Secret portal link: looks like a version number */}
+            <li>
+              <Link to="/portal" className="footer-link">
+                v1.0
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

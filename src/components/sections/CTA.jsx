@@ -37,7 +37,7 @@ const CTA = ({
               `The first call is free: ${freeCall.minutes} minutes, no obligation. You leave knowing if it is worth building and roughly what it costs.`
             ) : (
               <>
-                Prefer to talk first?{' '}
+                Would you rather speak than type?{' '}
                 <a href={whatsappLink(freeCall.message)}>Book a free {freeCall.minutes}-minute call</a>.
               </>
             )}

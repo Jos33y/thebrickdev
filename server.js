@@ -822,11 +822,12 @@ if (releases.times.length > 0) {
 // Scripts, styles, images and other files. Public pages are served above.
 app.use(express.static(path.join(__dirname, 'dist'), { extensions: ['html'], redirect: false }));
 
-// App shell fallback for every other route (portal, invoice links).
-// dist/app.html is the untouched shell, so these routes never show
-// pre-rendered home page content.
+// App shell fallback for the portal and invoice links, which are not
+// pre-rendered. Any other address does not exist: same shell, but with a 404,
+// and the app shows its "not here" page.
 app.get('{*path}', (req, res) => {
-  res.sendFile(path.join(__dirname, 'dist', 'app.html'));
+  const known = /^\/(portal|invoice)(\/|$)/i.test(req.path);
+  res.status(known ? 200 : 404).sendFile(path.join(__dirname, 'dist', 'app.html'));
 });
 
 // ─── START ────────────────────────────────────────────────────

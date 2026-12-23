@@ -8,9 +8,9 @@ a{color:inherit;text-decoration:none}
 svg{display:block;flex:none}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px}
 
-.stage{position:relative;height:100vh;height:100dvh;min-height:30rem;overflow:hidden;background:var(--ink);isolation:isolate}
+.stage{position:relative;height:100vh;height:100dvh;min-height:20rem;overflow:hidden;background:var(--ink);isolation:isolate}
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--ink)}
-.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,10,10,.94) 0,rgba(10,10,10,.72) 28%,rgba(10,10,10,.12) 62%,rgba(10,10,10,.6) 100%);transition:opacity .4s}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,10,10,.94) 0,rgba(10,10,10,.72) 28%,rgba(10,10,10,.12) 62%,rgba(10,10,10,.12) 78%,rgba(10,10,10,.75) 100%);transition:opacity .4s}
 
 /* Top bar */
 .top{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:1.5rem;padding:max(1rem,env(safe-area-inset-top)) var(--edge) 1rem;transition:opacity .24s}
@@ -20,6 +20,9 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;backgrou
 .tool{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-width:44px;min-height:44px;padding:0 .625rem;border-radius:8px;font-weight:600;transition:background-color .11s}
 .tool:hover{background:rgba(245,240,235,.14)}
 .only-playing{display:none}
+/* On the cover, the button has to be readable over any picture */
+body:not([data-state=playing]) #share{padding:0 .875rem;background:rgba(10,10,10,.72)}
+body:not([data-state=playing]) #share:hover{background:var(--ink)}
 
 /* Cover */
 .cover{position:absolute;inset:auto 0 0;z-index:2;padding:0 var(--edge) max(clamp(1.5rem,5vw,4rem),env(safe-area-inset-bottom))}
@@ -35,6 +38,7 @@ h1.long{max-width:20ch;font-size:clamp(2.25rem,5.5vw,5rem);line-height:1.03;lett
 .btn small{font-size:1rem;font-weight:500;color:var(--soft)}
 .note,.problem{max-width:44ch;margin-top:1.25rem;font-size:1.125rem;color:var(--soft)}
 .problem{color:var(--text)}
+[data-failed] .facts{display:none}
 
 /* Controls. The position bar is one course of bricks, laid as the video plays. */
 .controls{position:absolute;inset:auto 0 0;z-index:2;display:flex;align-items:center;gap:.5rem;padding:3rem calc(var(--edge) - .625rem) max(1.25rem,env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(10,10,10,.85),transparent);transition:opacity .24s}
@@ -59,6 +63,7 @@ h1.long{max-width:20ch;font-size:clamp(2.25rem,5.5vw,5rem);line-height:1.03;lett
 /* States */
 .controls{visibility:hidden;opacity:0}
 .js [data-state=playing] .controls{visibility:visible;opacity:1}
+[data-state=playing] .stage{min-height:0}
 [data-state=playing] video{object-fit:contain}
 [data-state=playing] :is(.cover,.brand span){display:none}
 [data-state=playing] .shade{opacity:0}
@@ -75,12 +80,13 @@ h1.long{max-width:20ch;font-size:clamp(2.25rem,5.5vw,5rem);line-height:1.03;lett
 @media (min-width:800px) and (orientation:landscape){
   [data-tall]:not([data-state=playing]) video{object-fit:contain;object-position:right var(--edge) top 50%}
   [data-tall]:not([data-state=playing]) .shade{background:none}
-  [data-tall] .cover{max-width:calc(100% - 60vh)}
-  [data-tall] h1{font-size:clamp(3rem,6.5vw,6.5rem)}
+  /* --ratio comes from the video, so the title never runs into it */
+  [data-tall] .cover{max-width:calc(100% - 100vh*var(--ratio,.5625) - var(--edge))}
+  [data-tall] h1{font-size:clamp(2.25rem,5.5vw,6.5rem)}
 }
 
 /* Not available: a wall with one brick missing */
-.gap{position:absolute;right:0;top:0;width:min(60rem,100%);height:auto;opacity:.9}
+.gap{position:absolute;right:0;top:0;width:min(60rem,60%);height:auto;overflow:visible;opacity:.9}
 [data-state=missing] .cover{max-width:60rem}
 
 /* Script off: the browser's own player, with the title above it */
@@ -89,7 +95,21 @@ html:not(.js) body:not([data-state=missing]) :is(.top,.cover){position:static}
 html:not(.js) body:not([data-state=missing]) video{position:static;height:auto;max-height:80vh;object-fit:contain}
 html:not(.js) :is(.shade,.wait,.controls,#start,#share){display:none}
 
+@media (max-width:1023px){
+  .gap{top:6rem;width:100%}
+}
+/* A phone held sideways */
+@media (max-height:479px){
+  .cover h1,[data-tall] .cover h1{font-size:2.25rem;line-height:1.05}
+  .facts{margin-top:.5rem}
+  .actions{margin-top:1rem}
+  .btn{min-height:48px;font-size:1rem}
+  .note{margin-top:.5rem;font-size:1rem}
+  .controls{padding-top:1.5rem;padding-bottom:max(.5rem,env(safe-area-inset-bottom))}
+  .gap{top:0;width:45%}
+}
 @media (max-width:599px){
+  [data-state=playing] #share span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .btn{flex:1 1 100%}
   .course{--n:14}
   .controls{flex-wrap:wrap;row-gap:0}

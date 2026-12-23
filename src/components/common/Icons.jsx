@@ -19,7 +19,6 @@ import {
   Github,
   Linkedin,
   Instagram,
-  Twitter,
   Send,
   FileText,
   ShoppingCart,
@@ -48,7 +47,6 @@ export {
   Github as GithubIcon,
   Linkedin as LinkedinIcon,
   Instagram as InstagramIcon,
-  Twitter as TwitterIcon,
   Send as TelegramIcon,
   FileText as FileTextIcon,
   ShoppingCart as ShoppingCartIcon,
@@ -58,6 +56,13 @@ export {
   Layers as LayersIcon,
   Rocket as RocketIcon
 };
+
+// X, formerly Twitter (Lucide only has the old bird)
+export const XIcon = ({ size = 24, ...props }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
 
 // Custom Upwork Icon (not in Lucide)
 export const UpworkIcon = ({ size = 24, ...props }) => (

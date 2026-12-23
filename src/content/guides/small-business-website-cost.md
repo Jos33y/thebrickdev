@@ -1,6 +1,6 @@
 Ask three developers for a price and you may hear $500, $3,000 and $15,000. All three can be honest. They are pricing different things and calling all of them "a website".
 
-This guide explains what changes the price, what we charge, and what to ask before you pay anyone, including us.
+This post explains what changes the price, what we charge, and what to ask before you pay anyone, including us.
 
 ## The three things people call a website
 

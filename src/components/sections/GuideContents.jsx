@@ -31,8 +31,8 @@ const GuideContents = ({ html }) => {
 
   if (headings.length < 3) return null;
 
-  const list = (
-    <ol>
+  const list = (onChoose) => (
+    <ol onClick={onChoose}>
       {headings.map(({ id, label }) => (
         <li key={id}>
           {/* The label comes from our own text and is already escaped */}
@@ -53,14 +53,15 @@ const GuideContents = ({ html }) => {
           <BrickIcon name="list" size={20} />
           In this article
         </h2>
-        {list}
+        {list()}
       </nav>
       <details className="guide-contents guide-contents--small">
         <summary>
           <BrickIcon name="list" size={20} />
           In this article
         </summary>
-        {list}
+        {/* It closes first, so the page does not move under the reader */}
+        {list((e) => e.target.closest('a') && e.currentTarget.closest('details').removeAttribute('open'))}
       </details>
     </>
   );

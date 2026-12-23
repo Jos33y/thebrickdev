@@ -50,7 +50,7 @@ ${body}
 
 const SMALL_WORDS = new Set(['a', 'an', 'and', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
 
-/** good-morning-jesus--h2v6 -> Good Morning Jesus. Names of people and places keep their capital. */
+/** summer-in-lagos--x7k2 -> Summer in Lagos. Small words stay small, except the first one. */
 export function titleOf(name) {
   return name
     .split('--')[0]
@@ -98,11 +98,11 @@ ${brand}
 <li id="length" hidden>${icon(icons.clock, 20)}<span></span></li>
 <li id="quality" hidden>${icon(icons.screen, 20)}<span></span></li>
 </ul>
+<p class="problem" id="problem" role="status" hidden>This browser cannot play the video. Download it and open it on your device.</p>
 <div class="actions">
 <button class="btn main" id="start" type="button">${icon(icons.play)}<span>Play video</span></button>
 <a class="btn" href="/watch/${name}/download" data-download>${icon(icons.download)}<span>Download</span>${megabytes ? `<small>${megabytes}</small>` : ''}</a>
 </div>
-<p class="problem" id="problem" role="status" hidden>This browser cannot play the video. Download it and open it on your device.</p>
 </section>
 
 <div class="wait" role="status" aria-label="Loading the video"><i></i><i></i><i></i></div>
@@ -120,18 +120,18 @@ ${brand}
 </div>
 </main>
 <template id="again-icon">${icon(icons.again)}</template>
-<template id="play-icon">${icon(icons.play)}</template>
 <template id="done-icon">${icon(icons.done)}</template>
 <template id="share-icon">${icon(icons.share)}</template>
 <script>${player}</script>`,
   });
 }
 
-// Four courses of a wall. The gap is the video.
+// Four courses of a wall, open on the left and running out of the page on the right. The gap is the video.
 const wall = `<svg class="gap" viewBox="0 0 960 320" aria-hidden="true">${[0, 1, 2, 3]
   .map((row) =>
-    [0, 1, 2, 3, 4]
+    [0, 1, 2, 3, 4, 5]
       .map((column) => {
+        if (row % 2 && column === 0) return '';
         const at = `x="${column * 208 - (row % 2 ? 104 : 0)}" y="${row * 80}" width="200" height="72" rx="8"`;
         if (row === 2 && column === 3) return `<rect ${at} fill="none" stroke="#f5f0eb" stroke-opacity=".3" stroke-width="2" stroke-dasharray="8 8"/>`;
         return `<rect ${at} fill="${(row + column) % 3 === 0 ? '#c54b1a' : '#3d1a1a'}"/>`;
@@ -150,6 +150,7 @@ ${wall}
 <section class="cover">
 <h1 class="long">This video is not here any more</h1>
 <p class="note">The link may have a typing mistake, or the video is no longer shared. Ask the person who sent it to you for a new link.</p>
+<div class="actions"><a class="btn" href="${SITE_URL}/">Go to The Brick Dev Studios</a></div>
 </section>
 </main>`,
   });
