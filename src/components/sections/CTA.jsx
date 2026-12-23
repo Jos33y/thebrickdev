@@ -8,11 +8,11 @@ import { contact } from '../../data/portfolio';
 import { whatsappLink, mailLink } from '../../lib/contactLinks';
 
 const CTA = ({
-  title = 'Ready to build something that works?',
-  description = "Tell us about your business and we'll show you what's possible.",
+  title = 'What should your business stop doing by hand?',
+  description = 'Tell us in a few lines. We reply with what we would build, what it costs and how long it takes.',
   message = "Hi, I'm interested in discussing a project with The Brick Dev.",
   subject,
-  action = 'Start a Project',
+  action = 'Start a project',
 }) => {
   return (
     <section className="cta-section" id="contact">

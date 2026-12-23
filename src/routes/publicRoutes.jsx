@@ -39,9 +39,9 @@ export const publicRoutes = [
     path: '/',
     Component: Home,
     meta: {
-      title: 'The Brick Dev Studios | We Build Websites, Apps & Platforms That Grow Your Business',
+      title: 'Custom Booking Systems, Portals and Online Stores | The Brick Dev Studios',
       description:
-        `Custom websites, web apps, online stores and business systems, built and supported by one studio. ${stats.yearsExperience} years of experience, ${stats.completedProjects} projects, ${stats.happyClients} clients.`,
+        `The Brick Dev Studios designs and builds the software businesses run on: booking systems, client portals and online stores. ${stats.completedProjects} projects for ${stats.happyClients} clients.`,
     },
     sitemap: { changefreq: 'weekly', priority: '1.0' },
   },

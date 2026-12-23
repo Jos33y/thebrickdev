@@ -14,58 +14,6 @@
 
 export const projects = [
   {
-    id: 'trovarcis',
-    name: 'Trovarcis',
-    url: 'https://trovarci.sh',
-    category: 'Email software',
-    status: 'live',
-    tagline: 'Email tools on the web, on Windows and in Chrome.',
-    description:
-      'Our own product. Six web tools that check domains, addresses and messages before you send, and Trovarcis Sender, a Windows app that sends bulk email through accounts you already have.',
-    outcomes: [
-      'Six web tools, a Windows app and a Chrome extension',
-      'Live and taking payments by card and crypto',
-      'Lists and email passwords stay on the user\u2019s computer',
-    ],
-    techStack: ['React Router 7', 'Node.js', 'PostgreSQL', 'Electron', 'Chrome extension'],
-    screenshot: '/projects/trovarcis_home.webp',
-    page: {
-      metaTitle: 'Trovarcis: email software for web and Windows | The Brick Dev Studios',
-      metaDescription:
-        'How we built Trovarcis: six email checking tools, a Windows bulk email app and a Chrome extension, with one credit system behind them. Live and taking payments.',
-      title: 'Trovarcis: email software for the web and Windows',
-      intro:
-        'Trovarcis helps people send email that arrives. It checks the domain, the list and the message first, then sends through accounts the user already has. It is our own product, so we designed it, built it and run it.',
-      facts: [
-        { label: 'Type', value: 'Our own product' },
-        { label: 'Since', value: 'March 2026' },
-        { label: 'Platforms', value: 'Web, Windows, Chrome' },
-        { label: 'Languages', value: 'English and French' },
-      ],
-      problem: [
-        'Most bulk email services charge every month and keep a copy of your list. When mail lands in spam, they rarely tell you why.',
-        'We wanted the opposite: pay once, keep your list on your own computer, and see the reason behind every failed message.',
-      ],
-      built: [
-        { title: 'Six web tools', text: 'A domain checker for SPF, DKIM, DMARC and blocklists, a DNS record generator, an SMTP tester, an email verifier, a phone number verifier and a spam score for drafts.' },
-        { title: 'Trovarcis Sender', text: 'A Windows app that sends campaigns through Gmail, Outlook, Amazon SES or any SMTP server, keeps each account inside its own limits and continues where it stopped.' },
-        { title: 'A Chrome extension', text: 'Checks the domain of the open tab in one click, with only three permissions.' },
-        { title: 'Reports people can use', text: 'Every failed message shows the reason the receiving server gave, and the report exports to a spreadsheet.' },
-      ],
-      care: {
-        title: 'The parts that had to be right',
-        items: [
-          'Credits are counted in whole cents and taken before the work starts, so a balance can never go below zero. A check that costs us nothing to run gives its credit back.',
-          'The app checks its licence offline after the first activation. The server and the app run the same set of licence tests, so one cannot change without the other.',
-          'One-click unsubscribe is built in, and a do-not-send list is checked before every message.',
-          'The message score comes from an LLM API with a fixed answer format, and the total is checked against its own parts so the result always adds up.',
-        ],
-      },
-      related: ['remvo', 'locappoint'],
-      service: 'email-security',
-    },
-  },
-  {
     id: 'locappoint',
     name: 'LocAppoint',
     url: 'https://locappoint.com',
@@ -77,6 +25,7 @@ export const projects = [
     outcomes: [
       'Clients book on the web, in the Android app or on WhatsApp',
       'One booking engine, so no channel can double-book',
+      'Payments go straight to the business, in two countries',
     ],
     techStack: ['React 19', 'PostgreSQL', 'Supabase', 'Android', 'WhatsApp'],
     screenshot: '/projects/locappoint_home.webp',
@@ -115,108 +64,6 @@ export const projects = [
       },
       related: ['toolvine', 'trovarcis'],
       service: 'custom-booking-system',
-    },
-  },
-  {
-    id: 'remvo',
-    name: 'Remvo',
-    url: 'https://remvo.app',
-    category: 'Tool for eBay sellers',
-    status: 'live',
-    tagline: 'Stop typing eBay listings by hand.',
-    description:
-      'A product link or barcode goes in and a finished eBay listing comes out in about 20 seconds.',
-    outcomes: [
-      'A finished listing in about 20 seconds, for $0.30',
-      'Up to 500 products at a time, on seven eBay sites',
-    ],
-    techStack: ['React 19', 'Node.js', 'PostgreSQL', 'eBay APIs', 'LLM API'],
-    screenshot: '/projects/remvo_home.webp',
-    page: {
-      metaTitle: 'Remvo: eBay listing tool | The Brick Dev Studios',
-      metaDescription:
-        'How we built Remvo, a pay-per-use tool that turns a barcode or product link into a finished eBay listing in about 20 seconds, one at a time or 500 at once.',
-      title: 'Remvo: a finished eBay listing in about 20 seconds',
-      intro:
-        'Remvo takes a barcode, a product link or a spreadsheet and returns the title, category, item details, parcel size, description and a price based on live eBay listings. The seller checks it and publishes it.',
-      facts: [
-        { label: 'Type', value: 'Our own product' },
-        { label: 'Since', value: 'March 2026' },
-        { label: 'eBay sites', value: 'Seven' },
-        { label: 'Price', value: '$0.30 a listing, no subscription' },
-      ],
-      problem: [
-        'Writing one good eBay listing by hand means finding the category, filling in a dozen item details, measuring the parcel and checking what others charge. For a seller with a pallet of stock, that is days of typing.',
-        'A tool that guesses is worse than no tool, because the seller pays for the mistake in returns. The facts had to come from real sources.',
-      ],
-      built: [
-        { title: 'The listing engine', text: 'Six steps, shown to the seller as they happen. The category and the allowed values come from eBay. The writing comes last.' },
-        { title: 'Prices from real listings', text: 'The suggested price is worked out from live listings of the same product. The language model never chooses it.' },
-        { title: 'Bulk listing', text: 'Up to 500 products from a spreadsheet. Each line is checked first, and the seller gets a drafts file to upload to eBay.' },
-        { title: 'Fee calculators', text: 'Calculators for eBay in the US and the UK, checked against eBay\u2019s own examples to the penny.' },
-      ],
-      care: {
-        title: 'The parts that had to be right',
-        items: [
-          'Credits are taken in one step with the job. If a listing fails, they go back to where they came from, exactly once.',
-          'What eBay requires and Remvo could not find is shown as missing. It is never invented.',
-          '469 automated tests. Many are named after a real listing that once came out wrong, so the same mistake cannot return.',
-          'Remvo never asks for the seller\u2019s eBay login.',
-        ],
-      },
-      related: ['cart-and-keep', 'trovarcis'],
-    },
-  },
-  {
-    id: 'toolvine',
-    name: 'Toolvine Mentors',
-    url: 'https://toolvinementors.com',
-    category: 'Nonprofit platform',
-    status: 'live',
-    tagline: 'Raising Godly mentors and leaders.',
-    description:
-      'A mentoring platform and public website for a Nigerian nonprofit, built with partner consultancy BA CourtHouse.',
-    outcomes: [
-      'Mentors, mentees and administrators in one place',
-      'Private notes stay private, by rules in the database',
-    ],
-    techStack: ['React 18', 'PostgreSQL', 'Supabase', 'Docker'],
-    screenshot: '/projects/toolvine_home.webp',
-    page: {
-      metaTitle: 'Toolvine: mentoring platform for a nonprofit | The Brick Dev Studios',
-      metaDescription:
-        'How we built the Toolvine mentoring platform for a Nigerian nonprofit: pairings, meetings, private notes, a resource library and a public website. Live since August 2026.',
-      title: 'Toolvine: a mentoring programme that runs on one platform',
-      intro:
-        'Toolvine Mentors and Leaders Initiative is a Christian mentoring nonprofit in Ibadan, Nigeria. We designed and built its platform and its public website, working with the consultancy BA CourtHouse. It went live in August 2026.',
-      facts: [
-        { label: 'Client', value: 'Nonprofit, Ibadan, Nigeria' },
-        { label: 'Partner', value: 'BA CourtHouse' },
-        { label: 'Live since', value: 'August 2026' },
-        { label: 'Work', value: 'Design, platform, website, hosting' },
-      ],
-      problem: [
-        'The programme pairs mentors with mentees and follows them over time. That needs a record of who meets whom, what was agreed and what comes next.',
-        'Mentoring also depends on trust. What a mentor writes about a mentee must not reach the mentee, or anybody else, by accident.',
-      ],
-      built: [
-        { title: 'Pairings and meetings', text: 'Matching by the team, meeting requests that can be accepted or declined with a reason, notes, and action items that ask what was done.' },
-        { title: 'Three roles', text: 'Administrator, mentor and mentee. One person can hold more than one role and still land in the right place.' },
-        { title: 'A resource library', text: 'Files, links and videos in six chapters, each marked public or members only.' },
-        { title: 'Reminders with manners', text: 'Automatic emails with quiet hours, a limit for each person and one press to stop them.' },
-        { title: 'The public website', text: 'Eleven public pages, with a home page that always shows the next real gathering, so an old date never stays up.' },
-      ],
-      care: {
-        title: 'The parts that had to be right',
-        items: [
-          'Who may read what is decided in the database, with 64 access rules, so a mistake on a screen cannot expose a private note.',
-          'Every change to the database was tried on a separate copy before it reached the live one.',
-          'Built to the WCAG 2.1 AA accessibility standard: contrast measured, keyboard use checked and tested with three screen readers.',
-          'Plain code with no heavy framework, so a nonprofit without its own engineers can hand it to the next person.',
-        ],
-      },
-      related: ['locappoint', 'brickdev-portal'],
-      service: 'custom-client-portal',
     },
   },
   {
@@ -368,6 +215,58 @@ export const projects = [
     },
   },
   {
+    id: 'toolvine',
+    name: 'Toolvine Mentors',
+    url: 'https://toolvinementors.com',
+    category: 'Nonprofit platform',
+    status: 'live',
+    tagline: 'Raising Godly mentors and leaders.',
+    description:
+      'A mentoring platform and public website for a Nigerian nonprofit, built with partner consultancy BA CourtHouse.',
+    outcomes: [
+      'Mentors, mentees and administrators in one place',
+      'Private notes stay private, by rules in the database',
+    ],
+    techStack: ['React 18', 'PostgreSQL', 'Supabase', 'Docker'],
+    screenshot: '/projects/toolvine_home.webp',
+    page: {
+      metaTitle: 'Toolvine: mentoring platform for a nonprofit | The Brick Dev Studios',
+      metaDescription:
+        'How we built the Toolvine mentoring platform for a Nigerian nonprofit: pairings, meetings, private notes, a resource library and a public website. Live since August 2026.',
+      title: 'Toolvine: a mentoring programme that runs on one platform',
+      intro:
+        'Toolvine Mentors and Leaders Initiative is a Christian mentoring nonprofit in Ibadan, Nigeria. We designed and built its platform and its public website, working with the consultancy BA CourtHouse. It went live in August 2026.',
+      facts: [
+        { label: 'Client', value: 'Nonprofit, Ibadan, Nigeria' },
+        { label: 'Partner', value: 'BA CourtHouse' },
+        { label: 'Live since', value: 'August 2026' },
+        { label: 'Work', value: 'Design, platform, website, hosting' },
+      ],
+      problem: [
+        'The programme pairs mentors with mentees and follows them over time. That needs a record of who meets whom, what was agreed and what comes next.',
+        'Mentoring also depends on trust. What a mentor writes about a mentee must not reach the mentee, or anybody else, by accident.',
+      ],
+      built: [
+        { title: 'Pairings and meetings', text: 'Matching by the team, meeting requests that can be accepted or declined with a reason, notes, and action items that ask what was done.' },
+        { title: 'Three roles', text: 'Administrator, mentor and mentee. One person can hold more than one role and still land in the right place.' },
+        { title: 'A resource library', text: 'Files, links and videos in six chapters, each marked public or members only.' },
+        { title: 'Reminders with manners', text: 'Automatic emails with quiet hours, a limit for each person and one press to stop them.' },
+        { title: 'The public website', text: 'Eleven public pages, with a home page that always shows the next real gathering, so an old date never stays up.' },
+      ],
+      care: {
+        title: 'The parts that had to be right',
+        items: [
+          'Who may read what is decided in the database, with 64 access rules, so a mistake on a screen cannot expose a private note.',
+          'Every change to the database was tried on a separate copy before it reached the live one.',
+          'Built to the WCAG 2.1 AA accessibility standard: contrast measured, keyboard use checked and tested with three screen readers.',
+          'Plain code with no heavy framework, so a nonprofit without its own engineers can hand it to the next person.',
+        ],
+      },
+      related: ['locappoint', 'brickdev-portal'],
+      service: 'custom-client-portal',
+    },
+  },
+  {
     id: 'brickdev-portal',
     name: 'Business Management System',
     url: null,
@@ -415,6 +314,108 @@ export const projects = [
       },
       related: ['cart-and-keep', 'opsyn-tech'],
       service: 'custom-client-portal',
+    },
+  },
+  {
+    id: 'trovarcis',
+    name: 'Trovarcis',
+    url: 'https://trovarci.sh',
+    category: 'Email software',
+    status: 'live',
+    tagline: 'Email tools on the web, on Windows and in Chrome.',
+    description:
+      'Our own product. Six web tools that check domains, addresses and messages before you send, and Trovarcis Sender, a Windows app that sends bulk email through accounts you already have.',
+    outcomes: [
+      'Six web tools, a Windows app and a Chrome extension',
+      'Live and taking payments by card and crypto',
+      'Lists and email passwords stay on the user\u2019s computer',
+    ],
+    techStack: ['React Router 7', 'Node.js', 'PostgreSQL', 'Electron', 'Chrome extension'],
+    screenshot: '/projects/trovarcis_home.webp',
+    page: {
+      metaTitle: 'Trovarcis: email software for web and Windows | The Brick Dev Studios',
+      metaDescription:
+        'How we built Trovarcis: six email checking tools, a Windows bulk email app and a Chrome extension, with one credit system behind them. Live and taking payments.',
+      title: 'Trovarcis: email software for the web and Windows',
+      intro:
+        'Trovarcis helps people send email that arrives. It checks the domain, the list and the message first, then sends through accounts the user already has. It is our own product, so we designed it, built it and run it.',
+      facts: [
+        { label: 'Type', value: 'Our own product' },
+        { label: 'Since', value: 'March 2026' },
+        { label: 'Platforms', value: 'Web, Windows, Chrome' },
+        { label: 'Languages', value: 'English and French' },
+      ],
+      problem: [
+        'Most bulk email services charge every month and keep a copy of your list. When mail lands in spam, they rarely tell you why.',
+        'We wanted the opposite: pay once, keep your list on your own computer, and see the reason behind every failed message.',
+      ],
+      built: [
+        { title: 'Six web tools', text: 'A domain checker for SPF, DKIM, DMARC and blocklists, a DNS record generator, an SMTP tester, an email verifier, a phone number verifier and a spam score for drafts.' },
+        { title: 'Trovarcis Sender', text: 'A Windows app that sends campaigns through Gmail, Outlook, Amazon SES or any SMTP server, keeps each account inside its own limits and continues where it stopped.' },
+        { title: 'A Chrome extension', text: 'Checks the domain of the open tab in one click, with only three permissions.' },
+        { title: 'Reports people can use', text: 'Every failed message shows the reason the receiving server gave, and the report exports to a spreadsheet.' },
+      ],
+      care: {
+        title: 'The parts that had to be right',
+        items: [
+          'Credits are counted in whole cents and taken before the work starts, so a balance can never go below zero. A check that costs us nothing to run gives its credit back.',
+          'The app checks its licence offline after the first activation. The server and the app run the same set of licence tests, so one cannot change without the other.',
+          'One-click unsubscribe is built in, and a do-not-send list is checked before every message.',
+          'The message score comes from an LLM API with a fixed answer format, and the total is checked against its own parts so the result always adds up.',
+        ],
+      },
+      related: ['remvo', 'locappoint'],
+      service: 'email-security',
+    },
+  },
+  {
+    id: 'remvo',
+    name: 'Remvo',
+    url: 'https://remvo.app',
+    category: 'Tool for eBay sellers',
+    status: 'live',
+    tagline: 'Stop typing eBay listings by hand.',
+    description:
+      'A product link or barcode goes in and a finished eBay listing comes out in about 20 seconds.',
+    outcomes: [
+      'A finished listing in about 20 seconds, for $0.30',
+      'Up to 500 products at a time, on seven eBay sites',
+    ],
+    techStack: ['React 19', 'Node.js', 'PostgreSQL', 'eBay APIs', 'LLM API'],
+    screenshot: '/projects/remvo_home.webp',
+    page: {
+      metaTitle: 'Remvo: eBay listing tool | The Brick Dev Studios',
+      metaDescription:
+        'How we built Remvo, a pay-per-use tool that turns a barcode or product link into a finished eBay listing in about 20 seconds, one at a time or 500 at once.',
+      title: 'Remvo: a finished eBay listing in about 20 seconds',
+      intro:
+        'Remvo takes a barcode, a product link or a spreadsheet and returns the title, category, item details, parcel size, description and a price based on live eBay listings. The seller checks it and publishes it.',
+      facts: [
+        { label: 'Type', value: 'Our own product' },
+        { label: 'Since', value: 'March 2026' },
+        { label: 'eBay sites', value: 'Seven' },
+        { label: 'Price', value: '$0.30 a listing, no subscription' },
+      ],
+      problem: [
+        'Writing one good eBay listing by hand means finding the category, filling in a dozen item details, measuring the parcel and checking what others charge. For a seller with a pallet of stock, that is days of typing.',
+        'A tool that guesses is worse than no tool, because the seller pays for the mistake in returns. The facts had to come from real sources.',
+      ],
+      built: [
+        { title: 'The listing engine', text: 'Six steps, shown to the seller as they happen. The category and the allowed values come from eBay. The writing comes last.' },
+        { title: 'Prices from real listings', text: 'The suggested price is worked out from live listings of the same product. The language model never chooses it.' },
+        { title: 'Bulk listing', text: 'Up to 500 products from a spreadsheet. Each line is checked first, and the seller gets a drafts file to upload to eBay.' },
+        { title: 'Fee calculators', text: 'Calculators for eBay in the US and the UK, checked against eBay\u2019s own examples to the penny.' },
+      ],
+      care: {
+        title: 'The parts that had to be right',
+        items: [
+          'Credits are taken in one step with the job. If a listing fails, they go back to where they came from, exactly once.',
+          'What eBay requires and Remvo could not find is shown as missing. It is never invented.',
+          '469 automated tests. Many are named after a real listing that once came out wrong, so the same mistake cannot return.',
+          'Remvo never asks for the seller\u2019s eBay login.',
+        ],
+      },
+      related: ['cart-and-keep', 'trovarcis'],
     },
   },
   {

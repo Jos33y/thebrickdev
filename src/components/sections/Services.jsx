@@ -1,127 +1,30 @@
 /**
  * Services - What We Build section
- * True Bento Brick layout with varied card sizes
+ * First the three systems with their own page, then everything else we build,
+ * then the smaller setup jobs. Service pages come from src/data/services.js.
  */
 
-import {
-  PortalIcon,
-  WebsiteIcon,
-  EcommerceIcon,
-  WebAppIcon,
-  MobileAppIcon,
-  ApiIcon,
-  MvpIcon,
-  FinTechIcon,
-  BlockchainIcon,
-  MaintenanceIcon
-} from '../common/ServiceIcons';
 import { Link } from 'react-router-dom';
+import { ArrowRightIcon } from '../common';
+import { EcommerceIcon, PortalIcon, WebAppIcon } from '../common/ServiceIcons';
 import { buildServices, setupServices, servicePath } from '../../data/services';
 
-const services = [
-  {
-    id: 'portal',
-    number: '01',
-    icon: PortalIcon,
-    title: 'Business Management Portals',
-    description: 'Custom dashboards that track your clients, appointments, inventory, sales, and finances. Built around how your business actually works, not the other way around.',
-    features: ['Daily Use', 'Real-time Reports', 'Staff Access'],
-    size: 'full'
-  },
-  {
-    id: 'websites',
-    number: '02',
-    icon: WebsiteIcon,
-    title: 'Websites That Convert',
-    description: 'Landing pages, business sites, and portfolios designed to turn visitors into customers. Fast, responsive, and built to rank.',
-    features: ['SEO Optimized', 'Mobile-First', 'Fast Loading'],
-    size: 'large'
-  },
-  {
-    id: 'ecommerce',
-    number: '03',
-    icon: EcommerceIcon,
-    title: 'E-commerce That Sells',
-    description: 'Online stores with seamless checkout and inventory management.',
-    size: 'small'
-  },
-  {
-    id: 'webapps',
-    number: '04',
-    icon: WebAppIcon,
-    title: 'Web Apps That Scale',
-    description: 'Custom dashboards, booking systems, and internal tools.',
-    size: 'small'
-  },
-  {
-    id: 'mobile',
-    number: '05',
-    icon: MobileAppIcon,
-    title: 'Mobile Apps',
-    description: 'Native and cross-platform apps for iOS and Android. From concept to App Store, we handle the entire journey.',
-    features: ['iOS & Android', 'Cross-Platform', 'App Store Ready'],
-    size: 'large'
-  },
-  {
-    id: 'api',
-    number: '06',
-    icon: ApiIcon,
-    title: 'API & Backend',
-    description: 'Robust server architecture, database design, and API development. The invisible foundation that powers everything.',
-    features: ['REST & GraphQL', 'Database Design', 'Cloud Deploy'],
-    size: 'large'
-  },
-  {
-    id: 'mvp',
-    number: '07',
-    icon: MvpIcon,
-    title: 'MVP Development',
-    description: 'Launch fast, learn faster. Get your product to market quickly.',
-    size: 'small'
-  },
-  {
-    id: 'fintech',
-    number: '08',
-    icon: FinTechIcon,
-    title: 'FinTech & Trading',
-    description: 'Exchanges, trading platforms, wallets, and payment systems.',
-    size: 'small'
-  },
-  {
-    id: 'blockchain',
-    number: '09',
-    icon: BlockchainIcon,
-    title: 'Blockchain & Web3',
-    description: 'Smart contracts, dApps, and DeFi integrations. Bringing your business to the decentralized web with security first.',
-    features: ['Smart Contracts', 'DeFi Ready', 'Wallet Integration'],
-    size: 'large'
-  },
-  {
-    id: 'maintenance',
-    number: '10',
-    icon: MaintenanceIcon,
-    title: 'Maintenance & Support',
-    description: 'Your project doesn\'t end at launch. Ongoing updates, security patches, performance monitoring, and dedicated support to keep everything running smooth.',
-    size: 'full'
-  }
+const buildIcons = {
+  'custom-booking-system': WebAppIcon,
+  'custom-client-portal': PortalIcon,
+  'custom-ecommerce-website': EcommerceIcon,
+};
+
+const alsoBuilt = [
+  { title: 'Business websites', text: 'Fast pages that explain what you do and bring you enquiries.' },
+  { title: 'Mobile and desktop apps', text: 'Android, Windows and Chrome, joined to the same account as your website.' },
+  { title: 'Payments and fintech', text: 'Checkout, wallets, payouts and records that agree to the last cent.' },
+  { title: 'APIs and integrations', text: 'Your systems connected, so nobody copies between them by hand.' },
+  { title: 'First versions of new products', text: 'The smallest version that real customers can use and pay for.' },
+  { title: 'Blockchain and Web3', text: 'Smart contracts and wallets, where a project truly needs them.' },
 ];
 
-const ServiceLinks = ({ title, text, items }) => (
-  <div className="setup-services">
-    <h3>{title}</h3>
-    <p>{text}</p>
-    <ul>
-      {items.map((service) => (
-        <li key={service.slug}>
-          <Link to={servicePath(service.slug)}>
-            <strong>{service.name}</strong>
-            <span>{service.card}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
+const formatPrice = (price) => `$${price.toLocaleString('en-US')}`;
 
 const Services = () => {
   return (
@@ -130,54 +33,64 @@ const Services = () => {
         {/* Section Header */}
         <div className="section-header">
           <span className="section-label">What We Build</span>
-          <h2 className="section-title">Everything you need to launch and grow</h2>
+          <h2 className="section-title">Systems made for the way you work</h2>
           <p className="section-description">
-            From first idea to ongoing support. We handle the technical so you can focus on your business.
+            For businesses that have outgrown spreadsheets and ready-made tools.
           </p>
         </div>
 
-        {/* Bento Brick Grid */}
-        <div className="services-bento">
-          {services.map((service) => (
-            <article
-              key={service.id}
-              className={`service-brick service-brick--${service.id}`}
-              data-size={service.size}
-            >
-              <div className="service-brick__header">
-                <span className="service-brick__number">{service.number}</span>
-                <div className="service-brick__icon">
-                  <service.icon size={service.size === 'full' ? 32 : service.size === 'large' ? 32 : 28} />
-                </div>
-              </div>
-              
-              <div className="service-brick__content">
-                <h3 className="service-brick__title">{service.title}</h3>
-                <p className="service-brick__description">{service.description}</p>
-                
-                {service.features && (
-                  <div className="service-brick__features">
-                    {service.features.map((feature, i) => (
-                      <span key={i} className="service-brick__feature">{feature}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
+        {/* The three systems with their own page */}
+        <div className="build-grid">
+          {buildServices.map((service) => {
+            const Icon = buildIcons[service.slug];
+            return (
+              <Link key={service.slug} to={servicePath(service.slug)} className="service-brick build-card">
+                <span className="service-brick__icon">
+                  <Icon size={28} />
+                </span>
+                <h3 className="service-brick__title">{service.name}</h3>
+                <p className="build-card__text">{service.card}</p>
+                <span className="build-card__foot">
+                  <span>From {formatPrice(service.price)}</span>
+                  <ArrowRightIcon size={18} />
+                </span>
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Services with their own page */}
-        <ServiceLinks
-          title="The systems we build"
-          text="What each one costs, how long it takes and the work behind it."
-          items={buildServices}
-        />
-        <ServiceLinks
-          title="Set up and secured for you"
-          text="The jobs most owners do not want to do themselves. We do them and hand you the keys."
-          items={setupServices}
-        />
+        {/* Everything else */}
+        <div className="also-built">
+          <h3>We also build</h3>
+          <dl>
+            {alsoBuilt.map((item) => (
+              <div key={item.title}>
+                <dt>{item.title}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>
+            Every project comes with support after launch, and we can look after the system for as long
+            as you need.
+          </p>
+        </div>
+
+        {/* Setup jobs with their own page */}
+        <div className="setup-services">
+          <h3>Set up and secured for you</h3>
+          <p>The jobs most owners do not want to do themselves. We do them and hand you the keys.</p>
+          <ul>
+            {setupServices.map((service) => (
+              <li key={service.slug}>
+                <Link to={servicePath(service.slug)}>
+                  <strong>{service.name}</strong>
+                  <span>{service.card}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

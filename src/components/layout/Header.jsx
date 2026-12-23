@@ -2,18 +2,21 @@
  * Header - Main navigation header
  * Fixed position with blur backdrop
  *
- * Nav supports two link types:
+ * Nav supports three link types:
  *   - kind: 'scroll' - hash-based smooth scroll to section on home page
  *   - kind: 'route'  - react-router Link to a real page (About, etc.)
+ *   - kind: 'services' - menu with the service pages (a section link on mobile)
  *
  * When user is on a non-home page and clicks a scroll link, the header
  * performs a full navigation to '/' + hash so the browser natively
  * scrolls to the anchor on home. Not SPA-smooth in that case, but reliable.
  */
 
-import { useState, useEffect } from 'react';
+import { Fragment, useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { BrickMark, MenuIcon, CloseIcon } from '../common';
+import ServicesMenu from './ServicesMenu';
+import { services, servicePath } from '../../data/services';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -50,12 +53,11 @@ const Header = () => {
 
   const navLinks = [
     { href: '#work', label: 'Work', kind: 'scroll' },
-    { href: '#services', label: 'Services', kind: 'scroll' },
+    { href: '#services', label: 'Services', kind: 'services' },
     { href: '#pricing', label: 'Pricing', kind: 'scroll' },
     { href: '/guides', label: 'Guides', kind: 'route' },
     { href: '/blog', label: 'Blog', kind: 'route' },
     { href: '/about', label: 'About', kind: 'route' },
-    { href: '#contact', label: 'Contact', kind: 'scroll' },
   ];
 
   // For scroll links: smooth-scroll if on home, else navigate home with hash
@@ -122,19 +124,23 @@ const Header = () => {
 
             {/* Desktop Navigation */}
             <nav className="header-nav" aria-label="Main navigation">
-              {navLinks.map((link) => renderNavLink(link, 'header-nav-link'))}
+              {navLinks.map((link) =>
+                link.kind === 'services' ? (
+                  <ServicesMenu key={link.href} />
+                ) : (
+                  renderNavLink(link, 'header-nav-link')
+                )
+              )}
             </nav>
 
             {/* Actions */}
             <div className="header-actions">
               <a
                 href={scrollHref('#contact')}
-                className="btn btn-primary btn-sm"
+                className="btn btn-primary btn-sm header-cta"
                 onClick={(e) => handleScrollClick(e, '#contact')}
-                style={{ display: 'none' }}
-                data-desktop-only
               >
-                Start a Project
+                Start a project
               </a>
 
               {/* Mobile Menu Button */}
@@ -157,9 +163,26 @@ const Header = () => {
         aria-label="Mobile navigation"
         aria-hidden={!isMenuOpen}
       >
-        {navLinks.map((link) =>
-          renderNavLink(link, 'mobile-nav-link', isMenuOpen ? 0 : -1)
-        )}
+        {navLinks.map((link) => (
+          <Fragment key={link.href}>
+            {renderNavLink(link, 'mobile-nav-link', isMenuOpen ? 0 : -1)}
+            {link.kind === 'services' && (
+              <ul className="mobile-nav-services">
+                {services.map((service) => (
+                  <li key={service.slug}>
+                    <Link
+                      to={servicePath(service.slug)}
+                      tabIndex={isMenuOpen ? 0 : -1}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {service.footerLabel}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Fragment>
+        ))}
 
         <div className="mobile-nav-cta">
           <a
@@ -169,7 +192,7 @@ const Header = () => {
             tabIndex={isMenuOpen ? 0 : -1}
             style={{ width: '100%' }}
           >
-            Start a Project
+            Start a project
           </a>
         </div>
       </nav>

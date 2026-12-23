@@ -43,7 +43,7 @@ const Hero = () => {
           
           {/* Tag */}
           <div className="hero-tag">
-            <span>Digital Craftsmen</span>
+            <span>Business software studio</span>
           </div>
 
           {/* Headline */}
@@ -54,7 +54,8 @@ const Hero = () => {
 
           {/* Description */}
           <p className="hero-description">
-            Custom systems that run your business. Websites that actually convert.
+            We design and build the systems businesses run on: booking platforms, client
+            portals and online stores.
           </p>
 
           {/* CTAs */}
@@ -64,7 +65,7 @@ const Hero = () => {
               className="hero-cta hero-cta-primary"
               onClick={(e) => scrollToSection(e, '#work')}
             >
-              <span>See Our Work</span>
+              <span>See our work</span>
               <ArrowRightIcon size={18} />
             </a>
             <a
@@ -72,7 +73,7 @@ const Hero = () => {
               className="hero-cta hero-cta-secondary"
               onClick={(e) => scrollToSection(e, '#contact')}
             >
-              <span>Start a Project</span>
+              <span>Start a project</span>
             </a>
           </div>
 

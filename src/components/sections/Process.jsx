@@ -14,7 +14,7 @@ const Process = () => {
           <span className="section-label">How We Work</span>
           <h2 className="section-title">From idea to launch, step by step</h2>
           <p className="section-description">
-            A clear process means no surprises. Here's how every project flows.
+            The same five steps for every project, so you always know what comes next.
           </p>
         </div>
 

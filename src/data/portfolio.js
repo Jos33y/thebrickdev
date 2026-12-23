@@ -42,7 +42,7 @@ export const pricing = [
       'Social media links',
       '30-day support'
     ],
-    cta: 'Get Started',
+    cta: 'Get started',
     highlighted: false
   },
   {
@@ -61,14 +61,14 @@ export const pricing = [
       'Reports and analytics',
       '45-day support'
     ],
-    cta: 'Get Started',
+    cta: 'Get started',
     highlighted: true
   },
   {
     id: 'scale',
     name: 'Scale',
     description: 'Complex systems, multi-feature platforms',
-    price: '$7,000+',
+    price: '$7,000',
     priceNote: 'Starting from',
     timeline: '6-10 weeks',
     includes: [
@@ -80,7 +80,7 @@ export const pricing = [
       'Third-party integrations',
       '60-day support'
     ],
-    cta: 'Get Started',
+    cta: 'Get started',
     highlighted: false
   }
 ];
@@ -94,27 +94,27 @@ export const process = [
   {
     step: 1,
     title: 'Discovery',
-    description: 'We learn about your business, goals, and what success looks like.'
+    description: 'You show us how the work is done today and what goes wrong.'
   },
   {
     step: 2,
     title: 'Proposal',
-    description: 'You get a clear scope, timeline, and investment breakdown.'
+    description: 'You get a fixed price, a date and a list of what is included, in writing.'
   },
   {
     step: 3,
     title: 'Build',
-    description: "We build with weekly updates. You're always in the loop."
+    description: 'You get an update every week and a link to try it yourself.'
   },
   {
     step: 4,
     title: 'Launch',
-    description: 'We handle deployment, training, and make sure everything works.'
+    description: 'We put it live, move your data across and train your team.'
   },
   {
     step: 5,
     title: 'Support',
-    description: '30 days included. Retainers available for ongoing work.'
+    description: '30 to 60 days are included, depending on the project. After that, a monthly plan if you want one.'
   }
 ];
 

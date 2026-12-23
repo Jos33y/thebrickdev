@@ -19,9 +19,9 @@ const Projects = () => {
         {/* Section Header */}
         <div className="section-header">
           <span className="section-label">Recent Work</span>
-          <h2 className="section-title">Projects that deliver results</h2>
+          <h2 className="section-title">Work you can open and check</h2>
           <p className="section-description">
-            Real businesses, real outcomes. Here's some of our recent work.
+            Visit the live ones, and read how each was built.
           </p>
         </div>
 

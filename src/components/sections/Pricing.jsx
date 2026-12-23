@@ -12,10 +12,10 @@ const Pricing = () => {
       <div className="container">
         {/* Section Header */}
         <div className="section-header">
-          <span className="section-label">Investment</span>
-          <h2 className="section-title">Transparent pricing, real value</h2>
+          <span className="section-label">Pricing</span>
+          <h2 className="section-title">Prices before you ask</h2>
           <p className="section-description">
-            Every project is unique, but here's where most clients land. No hidden fees, no surprises.
+            Where most projects start. You get a fixed price in writing before any work begins.
           </p>
         </div>
 
@@ -73,10 +73,11 @@ const Pricing = () => {
           <div className="pricing-footer-note-content">
             <h4 className="pricing-footer-note-title">Need something different?</h4>
             <p className="pricing-footer-note-text">
-              Simpler project? Bigger vision? FinTech or Blockchain? We work with budgets from $1,000 to $50,000+. Every project gets the same attention to detail.
+              Larger platforms are priced on their own, up to $50,000 and above. Small setup jobs, such as
+              business email, have a fixed price too.
             </p>
             <a href="#contact" className="pricing-footer-note-link">
-              Let's talk about your project
+              Tell us about your project
               <ArrowRightIcon size={16} />
             </a>
           </div>

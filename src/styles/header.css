@@ -144,6 +144,98 @@
   }
 }
 
+/* The button is in the mobile menu below this width */
+.header .header-cta {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .header .header-cta {
+    display: inline-flex;
+  }
+}
+
+/* Services menu */
+.services-menu {
+  position: relative;
+}
+
+.services-menu__button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: none;
+  border: none;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.services-menu__button svg {
+  transition: transform var(--transition-fast);
+}
+
+.services-menu.is-open .services-menu__button {
+  color: var(--text-primary);
+}
+
+.services-menu.is-open .services-menu__button svg {
+  transform: rotate(180deg);
+}
+
+/* The padding keeps the menu open while the mouse moves down to it */
+.services-menu__panel {
+  position: absolute;
+  top: 100%;
+  left: calc(var(--space-6) * -1);
+  padding-top: var(--space-4);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--transition-fast), visibility var(--transition-fast);
+}
+
+.services-menu.is-open .services-menu__panel {
+  visibility: visible;
+  opacity: 1;
+}
+
+.services-menu__box {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--space-10);
+  padding: var(--space-6);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.services-menu__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.services-menu__box ul,
+.mobile-nav-services {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.services-menu__box a {
+  display: block;
+  padding: var(--space-2) 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.services-menu__box a:hover {
+  color: var(--color-primary);
+}
+
 /* Mobile Navigation */
 .mobile-nav {
   position: fixed;
@@ -156,6 +248,7 @@
   display: flex;
   flex-direction: column;
   z-index: calc(var(--z-header) - 1);
+  overflow-y: auto;
   transform: translateX(100%);
   transition: transform 0.3s var(--ease-out);
 }
@@ -176,6 +269,18 @@
 
 .mobile-nav-link:hover {
   color: var(--text-primary);
+}
+
+.mobile-nav-services {
+  padding: var(--space-2) 0 var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-nav-services a {
+  display: block;
+  padding: var(--space-3) 0;
+  color: var(--text-secondary);
+  text-decoration: none;
 }
 
 .mobile-nav-cta {
