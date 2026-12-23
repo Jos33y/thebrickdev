@@ -48,9 +48,15 @@ ${body}
 </body>
 </html>`;
 
+const SMALL_WORDS = new Set(['a', 'an', 'and', 'at', 'by', 'for', 'from', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
+
+/** good-morning-jesus--h2v6 -> Good Morning Jesus. Names of people and places keep their capital. */
 export function titleOf(name) {
-  const words = name.split('--')[0].replaceAll('-', ' ');
-  return words.charAt(0).toUpperCase() + words.slice(1);
+  return name
+    .split('--')[0]
+    .split('-')
+    .map((word, index) => (index > 0 && SMALL_WORDS.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)))
+    .join(' ');
 }
 
 export function watchPage({ name, src, cover, size }) {
