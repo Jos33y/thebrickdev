@@ -125,6 +125,7 @@ export const guides = [
     metaTitle: 'Excel to Web App: Converter, No-Code Tool or Custom Build?',
     description:
       'Three ways to turn an Excel spreadsheet into a web app, which one fits a calculator, a shared list or a process, and what to clean up before you start.',
+    service: 'custom-client-portal',
     project: 'brickdev-portal',
   },
   {
@@ -180,6 +181,7 @@ export const guides = [
     metaTitle: 'How to Stop Double Bookings in Your Business: 5 Rules',
     description:
       'Why double bookings happen, five rules that prevent them without new software, and how to test a booking tool before you trust it.',
+    service: 'custom-booking-system',
     project: 'locappoint',
   },
   {
@@ -276,6 +278,7 @@ export const guides = [
     metaTitle: 'Has Your Business Outgrown Spreadsheets? Seven Signs',
     description:
       'Seven signs that spreadsheets are costing you money, when a ready-made app is enough, and when a system built for you makes sense.',
+    service: 'custom-client-portal',
     project: 'brickdev-portal',
   },
   {
@@ -288,6 +291,7 @@ export const guides = [
     metaTitle: 'Booking App Development Cost: From a $20 Tool to Custom',
     description:
       'What a booking app or appointment system costs, when a ready-made tool is enough, what pushes the price up, and what to ask before you hire a developer.',
+    service: 'custom-booking-system',
     project: 'locappoint',
   },
   {
@@ -356,6 +360,7 @@ export const guides = [
     metaTitle: 'Custom Software vs Off the Shelf: How to Decide',
     description:
       'A developer on when to buy software and when to build it: the signs, the real three-year cost, the risks of each, and the middle way.',
+    service: 'custom-client-portal',
     project: 'toolvine',
   },
   {
@@ -367,6 +372,7 @@ export const guides = [
     metaTitle: 'Shopify vs Custom Website: Costs and How to Choose',
     description:
       'What Shopify really costs with apps and payment fees, what a custom store costs, who should stay, and what to protect if you move.',
+    service: 'custom-ecommerce-website',
     project: 'hairbytimablaq',
   },
   {
@@ -389,6 +395,7 @@ export const guides = [
     metaTitle: 'Customer Portal Cost: Do You Really Need One?',
     description:
       'Count the questions customers ask first. Three ways to get a customer portal, what moves the price, and what to put in the first version.',
+    service: 'custom-client-portal',
     project: 'toolvine',
   },
 ];

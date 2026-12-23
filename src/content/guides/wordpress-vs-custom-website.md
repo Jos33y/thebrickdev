@@ -27,7 +27,7 @@ It works on the first day. Then two of them disagree after an update, and nobody
 
 **WordPress** is cheaper to start. After that you pay in small amounts: hosting, paid plugins, updates and repairs. Skipping the updates is not a way to save, because old plugins are a common way for sites to be broken into.
 
-**Custom** costs more to start. Ours begins at $3,500 for booking systems, stores and portals. Later there are fewer licences, but you need a developer when you want a new feature.
+**Custom** costs more to start. Ours begins at $3,500 for [booking systems](/services/custom-booking-system), [stores](/services/custom-ecommerce-website) and [portals](/services/custom-client-portal). Later there are fewer licences, but you need a developer when you want a new feature.
 
 Add up three years, not the first invoice. We have written about [the cost of a website](/blog/small-business-website-cost) and [what maintenance costs each month](/blog/website-maintenance-cost).
 

@@ -1,6 +1,6 @@
 A customer portal is a private part of your website. Your customer logs in and sees their own things: invoices, documents, orders, the state of a job. The good ones save you a phone call. The bad ones are a login page that nobody opens twice.
 
-Our portals start from $3,500, and larger ones with several roles start from $7,000. Whether you need one is a different question, so let me begin there.
+[Our portals](/services/custom-client-portal) start from $3,500, and larger ones with several roles start from $7,000. Whether you need one is a different question, so let me begin there.
 
 ## Count the questions first
 

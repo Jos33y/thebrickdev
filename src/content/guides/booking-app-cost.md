@@ -5,7 +5,7 @@ We built a booking platform ourselves, so this is what we have seen from the ins
 ## The short answer
 
 - **A ready-made tool:** often free to about $30 a month for one person.
-- **A booking system on your own website:** ours start from $3,500.
+- **A booking system on your own website:** [ours start from $3,500](/services/custom-booking-system).
 - **A larger system, with several locations, staff rules or a mobile app:** ours start from $7,000, and agencies often quote $20,000 or more.
 - **A marketplace with many businesses on it:** much more, because you are building a company and not a feature.
 

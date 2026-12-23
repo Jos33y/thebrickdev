@@ -36,7 +36,7 @@ Choose this if:
 - customers will use it too, under your name, as in [a customer portal](/blog/customer-portal-cost)
 - you already tried a tool and your team went back to Excel
 
-Our own prices for this kind of system [start from $3,500](/#pricing). It takes weeks, not a day, so it only makes sense when the problem costs you more than that. [What a website or system costs](/blog/small-business-website-cost) explains what moves the price.
+Our own prices for this kind of system [start from $3,500](/services/custom-client-portal). It takes weeks, not a day, so it only makes sense when the problem costs you more than that. [What a website or system costs](/blog/small-business-website-cost) explains what moves the price.
 
 ## Work out what the spreadsheet costs you now
 

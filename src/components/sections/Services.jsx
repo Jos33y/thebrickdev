@@ -16,7 +16,7 @@ import {
   MaintenanceIcon
 } from '../common/ServiceIcons';
 import { Link } from 'react-router-dom';
-import { services as setupServices, servicePath } from '../../data/services';
+import { buildServices, setupServices, servicePath } from '../../data/services';
 
 const services = [
   {
@@ -106,6 +106,23 @@ const services = [
   }
 ];
 
+const ServiceLinks = ({ title, text, items }) => (
+  <div className="setup-services">
+    <h3>{title}</h3>
+    <p>{text}</p>
+    <ul>
+      {items.map((service) => (
+        <li key={service.slug}>
+          <Link to={servicePath(service.slug)}>
+            <strong>{service.name}</strong>
+            <span>{service.card}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
 const Services = () => {
   return (
     <section className="section section-alt" id="services">
@@ -151,20 +168,16 @@ const Services = () => {
         </div>
 
         {/* Services with their own page */}
-        <div className="setup-services">
-          <h3>Set up and secured for you</h3>
-          <p>The jobs most owners do not want to do themselves. We do them and hand you the keys.</p>
-          <ul>
-            {setupServices.map((service) => (
-              <li key={service.slug}>
-                <Link to={servicePath(service.slug)}>
-                  <strong>{service.name}</strong>
-                  <span>{service.card}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ServiceLinks
+          title="The systems we build"
+          text="What each one costs, how long it takes and the work behind it."
+          items={buildServices}
+        />
+        <ServiceLinks
+          title="Set up and secured for you"
+          text="The jobs most owners do not want to do themselves. We do them and hand you the keys."
+          items={setupServices}
+        />
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ import { ArrowRightIcon } from '../components/common';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { whatsappLink, mailLink } from '../lib/contactLinks';
 import { serviceBySlug, servicePath } from '../data/services';
-import { projectPath } from '../data/projects';
+import { projectById, projectPath } from '../data/projects';
 import { releasedGuides } from '../data/guides';
 
 const ServicePage = ({ service, now }) => {
@@ -140,6 +140,11 @@ const ServicePage = ({ service, now }) => {
                     <Link to={projectPath(service.proof.project)}>{service.proof.linkText}</Link>
                   </p>
                 )}
+                {service.proof.more?.map((id) => (
+                  <p key={id}>
+                    <Link to={projectPath(id)}>See the {projectById[id].name} project</Link>
+                  </p>
+                ))}
               </div>
             </div>
             <div>
@@ -157,13 +162,13 @@ const ServicePage = ({ service, now }) => {
         </section>
 
         <GuideLinks
-          title="Do it yourself: our guides"
+          title={service.group === 'build' ? 'Read before you decide' : 'Do it yourself: our guides'}
           items={releasedGuides(now).filter((guide) => guide.service === service.slug)}
         />
 
         {/* Related services */}
         <section className="container related-links" aria-labelledby="related-title">
-          <h2 id="related-title">Often done together</h2>
+          <h2 id="related-title">{service.group === 'build' ? 'We also build' : 'Often done together'}</h2>
           <ul>
             {related.map((slug) => (
               <li key={slug}>

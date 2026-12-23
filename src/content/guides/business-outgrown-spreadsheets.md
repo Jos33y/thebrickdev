@@ -65,6 +65,6 @@ Any good developer can work from that. If the first thing they send you is a pri
 
 ## What does it cost?
 
-It depends on how much it has to do. Our own prices for management systems start from $3,500, and we explain what moves a price up or down in [what a website really costs](/blog/small-business-website-cost).
+It depends on how much it has to do. Our own prices for [management systems](/services/custom-client-portal) start from $3,500, and we explain what moves a price up or down in [what a website really costs](/blog/small-business-website-cost).
 
 If you recognised your business in that list, [tell us which sign hurts the most](/#contact). If a ready-made tool would solve it, we will tell you that instead.

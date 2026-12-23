@@ -12,7 +12,7 @@ Then there are apps. Reviews, bundles, subscriptions, a better filter. Each is a
 
 ## What a custom store costs
 
-Ours start from $3,500, and take four to six weeks. After that you pay for hosting, payment fees and some care, but no monthly fee for each feature.
+[Ours](/services/custom-ecommerce-website) start from $3,500, and take four to six weeks. After that you pay for hosting, payment fees and some care, but no monthly fee for each feature.
 
 It also means that you, or somebody you pay, looks after it. Shopify never goes down because you forgot an update. A custom store can, if nobody watches it. See [what maintenance costs](/blog/website-maintenance-cost).
 

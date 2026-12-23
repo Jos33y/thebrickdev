@@ -7,11 +7,197 @@
  * To hide a page: add hidden: true to its entry. It then has no route, no card,
  * no footer link and no sitemap entry. Remove the line to bring it back.
  *
+ * group: 'build' puts a page with the larger projects. The others are setup jobs.
+ * price is the lowest published price in US dollars. It must match the pricing
+ * section on the home page (src/data/portfolio.js).
+ *
  * Rules for this copy: known facts only, no prices until they are confirmed,
  * no promises about rankings, plain words.
  */
 
 const allServices = [
+  {
+    slug: 'custom-booking-system',
+    group: 'build',
+    name: 'Custom booking systems',
+    footerLabel: 'Booking systems',
+    card: 'One diary for every way a customer books, with your own rules for people, rooms, prices and payments.',
+    metaTitle: 'Custom Booking System Development | The Brick Dev Studios',
+    metaDescription:
+      'Custom booking systems from $3,500, built around your rules: staff, rooms, prices, deposits and reminders. No double bookings, no fee per booking.',
+    title: 'A booking system that follows your rules',
+    intro:
+      'Ready-made booking tools are good until a booking needs a person, a room and a machine to be free together, or a price that depends on the answers. We build the system for businesses that have reached that point. Your customers book on your own website, and every booking lands in one diary.',
+    price: 3500,
+    panel: {
+      title: 'Before you ask',
+      rows: [
+        { label: 'Price', value: 'From $3,500. You get a fixed price in writing before work starts' },
+        { label: 'Time', value: '4 to 6 weeks for most systems' },
+        { label: 'After launch', value: '45 days of support included' },
+        { label: 'Fee per booking', value: 'None from us. Your payment provider charges its normal fee' },
+      ],
+    },
+    includesTitle: 'What we can build into it',
+    includes: [
+      { title: 'One diary', text: 'The website, the phone and the front desk all write to the same place. When two people press the button for the same hour, one gets it and the other is told at once.' },
+      { title: 'Your real rules', text: 'Length of each service, time to clean or travel, who can do what, which rooms and machines are needed, opening hours and holidays.' },
+      { title: 'Prices that depend on something', text: 'Different prices by day, by person, by size or by the answers a customer gives, worked out by the system and not in somebody\u2019s head.' },
+      { title: 'Deposits and payments', text: 'Card payments go to your own account. You decide what is paid now, what is paid later and what happens when somebody cancels.' },
+      { title: 'Confirmations and reminders', text: 'Messages when a booking is made, changed or close. Your customers can move or cancel a booking without calling, inside the limits you set.' },
+      { title: 'Your side of it', text: 'A calendar for you and your team that works on a phone, with different access for the owner, the front desk and each member of staff.' },
+    ],
+    note: {
+      title: 'When you do not need us',
+      paragraphs: [
+        'If you take simple appointments, with one person, one length and one price, a ready-made tool for about $20 a month will serve you well. We will tell you so.',
+        'A custom system makes sense when the tool makes you say no to customers, when staff keep a second diary beside it, or when the fee on every booking has become a real cost.',
+      ],
+    },
+    steps: [
+      { title: 'You describe a normal day', text: 'Services, how long each takes, who does it and what must be free at the same time. One page is enough.' },
+      { title: 'You get a fixed price', text: 'With a list of what is included and what is not, and what it will cost to run each month.' },
+      { title: 'You try it early', text: 'We send a link you can open on your own phone while we build. You try to break the diary before your customers do.' },
+      { title: 'We go live together', text: 'We move your coming bookings across, show your team how it works and stay close for the first 45 days.' },
+    ],
+    proof: {
+      text: 'We built LocAppoint, a booking platform for barbers, salons, therapists and other local services in Portugal and Nigeria. People book on the web, in the Android app or by WhatsApp, and one booking engine stops any of them from taking the same hour twice. Every release is checked by 57 browser test suites.',
+      project: 'locappoint',
+      linkText: 'See how LocAppoint was built',
+    },
+    faqs: [
+      { q: 'How much does a custom booking system cost?', a: 'Ours start from $3,500. Several locations, a mobile app or links to other software move the price up, and larger systems start from $7,000. You get a fixed price in writing first.' },
+      { q: 'Can it work with the website I already have?', a: 'Usually, yes. We can add the booking pages to your present site and keep the rest as it is.' },
+      { q: 'Can you move the bookings and customers from my old tool?', a: 'Yes, if the tool lets you export them. We test the move on a copy first.' },
+      { q: 'Do I own the system?', a: 'Yes. When the final invoice is paid, the custom work is yours. The domain, the payment account and the logins are in your name from the start.' },
+      { q: 'You are in Lagos. How do we work together?', a: 'By call, email and WhatsApp, with a link you can open to see progress. Lagos is one hour ahead of London in winter and six ahead of New York, so there is time every working day to talk.' },
+    ],
+    related: ['custom-client-portal', 'custom-ecommerce-website'],
+    message: 'Hello, I would like to talk about a booking system for my business.',
+    cta: { title: 'Tell us how your bookings work today', text: 'Send your services, how long each takes and what goes wrong. We will tell you if you need a $20 tool or your own system.' },
+  },
+  {
+    slug: 'custom-client-portal',
+    group: 'build',
+    name: 'Client portals and business systems',
+    footerLabel: 'Client portals',
+    card: 'One place for customers, jobs, invoices and payments, with a private login for your team and your clients.',
+    metaTitle: 'Custom Client Portal Development | The Brick Dev Studios',
+    metaDescription:
+      'Custom client portals and business systems from $3,500. Customers, jobs, invoices and payments in one place. Each person sees only what they should.',
+    title: 'Your whole business in one place, not in five spreadsheets',
+    intro:
+      'We build private systems for businesses that have outgrown spreadsheets and message threads. Your team sees customers, jobs, invoices and payments in one place. Your clients log in to see their own, and stop calling to ask.',
+    price: 3500,
+    panel: {
+      title: 'Before you ask',
+      rows: [
+        { label: 'Price', value: 'From $3,500, or from $7,000 with several roles and links to other software' },
+        { label: 'Time', value: '4 to 6 weeks, or 6 to 10 for a larger system' },
+        { label: 'After launch', value: '45 to 60 days of support included' },
+        { label: 'Fee per user', value: 'None from us. Add your whole team' },
+      ],
+    },
+    includesTitle: 'What we can build into it',
+    includes: [
+      { title: 'Customers and jobs', text: 'Who they are, what they asked for, what was agreed and what happens next, so that anybody on the team can answer the phone.' },
+      { title: 'Invoices and payments', text: 'Create an invoice, send it and see when it is paid. A client can open and pay one from a private link, with no account.' },
+      { title: 'A login for your clients', text: 'They see their own documents, invoices and progress, and nothing that belongs to anybody else.' },
+      { title: 'Different access for each role', text: 'Owner, manager, staff and client. The rules are kept in the database, so a private note stays private even if a screen has a mistake.' },
+      { title: 'Numbers you can trust', text: 'What came in, what is owed and what is late, taken from the records themselves and not typed in at the end of the month.' },
+      { title: 'Your old spreadsheets', text: 'We clean them, import them and check the totals with you before anybody depends on the new system.' },
+    ],
+    note: {
+      title: 'When you do not need us',
+      paragraphs: [
+        'Accounting, payroll and simple customer lists are already solved by good ready-made software. Buy those. Many of them also have a client login that is switched off, so look there first.',
+        'Build when the way you work is the reason people choose you, and no tool lets you work that way.',
+      ],
+    },
+    steps: [
+      { title: 'Show us the spreadsheet', text: 'With private details removed. It tells us more about your business than a long meeting.' },
+      { title: 'We agree the first version', text: 'The two or three things that cost you the most time, with a fixed price in writing.' },
+      { title: 'You use it early', text: 'Your team tries it with real work while we build, and we change what gets in their way.' },
+      { title: 'We move you across', text: 'Old records in, team trained, logins handed over. The spreadsheet stays as a backup until you trust the new one.' },
+    ],
+    proof: {
+      text: 'We run our own studio on a system we built: prospects, clients, invoices in four currencies and payments. For Toolvine, a mentoring nonprofit, we built a platform where 64 access rules in the database decide who may read what. For Cart & Keep, a UK shop, we built the private portal where the owner manages products and orders.',
+      project: 'brickdev-portal',
+      linkText: 'See the system we run on',
+      more: ['toolvine', 'cart-and-keep'],
+    },
+    faqs: [
+      { q: 'How much does a custom client portal cost?', a: 'Ours start from $3,500. The number of roles, online payments and links to other software move the price. Systems with several roles usually start from $7,000.' },
+      { q: 'Can it connect to the software we already use?', a: 'Often, yes, if that software allows it. Tell us the names and we check before we give you a price.' },
+      { q: 'Is our data safe?', a: 'Each person can read only what their role allows, and the database enforces that. The connection is encrypted and backups are part of the plan we agree with you.' },
+      { q: 'What does it cost after launch?', a: 'Hosting and any care plan you choose. You see the monthly figure before you agree to anything, and there is no fee from us for each user.' },
+      { q: 'Do we own it?', a: 'Yes. When the final invoice is paid, the custom work belongs to you, and you can take it to another developer.' },
+    ],
+    related: ['custom-booking-system', 'custom-ecommerce-website'],
+    message: 'Hello, I would like to talk about a portal or a management system for my business.',
+    cta: { title: 'What does your team copy by hand every day?', text: 'Tell us that one thing. We will say if a ready-made tool can do it or if it is worth building.' },
+  },
+  {
+    slug: 'custom-ecommerce-website',
+    group: 'build',
+    name: 'Custom online stores',
+    footerLabel: 'Online stores',
+    card: 'Your own store and the admin behind it, for sellers who have outgrown Shopify or need one system for everything.',
+    metaTitle: 'Custom Ecommerce Website Development | The Brick Dev Studios',
+    metaDescription:
+      'Custom ecommerce websites from $3,500: your own store, checkout and admin, in several currencies if you need them. No monthly fee for every feature.',
+    title: 'An online store built around the way you sell',
+    intro:
+      'We build online stores for brands and sellers whose products, prices or stock do not fit a template. You get the shop your customers see and the admin you run it from, on one set of records.',
+    price: 3500,
+    panel: {
+      title: 'Before you ask',
+      rows: [
+        { label: 'Price', value: 'From $3,500. You get a fixed price in writing before work starts' },
+        { label: 'Time', value: '4 to 6 weeks for most stores' },
+        { label: 'After launch', value: '45 days of support included' },
+        { label: 'Fee per sale', value: 'None from us. Your payment provider charges its normal fee' },
+      ],
+    },
+    includesTitle: 'What we can build into it',
+    includes: [
+      { title: 'The store', text: 'Categories, search, sizes and colours with their own stock, saved items and a checkout that works without an account.' },
+      { title: 'Several currencies', text: 'Customers choose their currency and see every price in it, with the payment methods that people use in their country.' },
+      { title: 'The admin', text: 'Products, orders, discounts and staff access. The owner of BlackTribe works from an iPhone, so we design it for a phone first.' },
+      { title: 'Safe payments', text: 'Every price is worked out again on the server, and an order is confirmed once, even when the payment provider sends the same notice several times.' },
+      { title: 'Orders people can follow', text: 'Confirmation, tracking and delivery messages, sent from your own domain so that they arrive.' },
+      { title: 'Being found', text: 'Pages that search engines can read in full, with product details in the format Google asks for.' },
+    ],
+    note: {
+      title: 'When you should stay on Shopify',
+      paragraphs: [
+        'If you have not sold online before, or you sell normal products at one price, use Shopify. It is faster to start and somebody else looks after it.',
+        'Your own store makes sense when apps and extra payment fees cost more than a developer would, when prices follow rules, or when the shop, the stock and the back office must be one system.',
+      ],
+    },
+    steps: [
+      { title: 'You show us what you sell', text: 'The products, where they sell today, how you deliver and what annoys you about the present setup.' },
+      { title: 'You get a fixed price', text: 'With a list of what is in the first version, and the monthly running cost.' },
+      { title: 'You see it early', text: 'We start with one product page and the checkout, because that is where the money is made.' },
+      { title: 'We move you safely', text: 'Products and customers come across, and old links point to the new pages, so you do not lose the visitors you have.' },
+    ],
+    proof: {
+      text: 'HairByTimaBlaq sells to five countries in several currencies, with pickup at its store in The Gambia. BlackTribe Fashion has a store, a till for walk-in customers and its own magazine, all run by the owner. Cart & Keep sells in the UK on its own website and on eBay.',
+      project: 'hairbytimablaq',
+      linkText: 'See the HairByTimaBlaq store',
+      more: ['blacktribe-fashion', 'cart-and-keep'],
+    },
+    faqs: [
+      { q: 'How much does a custom ecommerce website cost?', a: 'Ours start from $3,500. The number of product options, currencies and links to other systems move the price. Larger stores start from $7,000.' },
+      { q: 'Can you move my store from Shopify or WooCommerce?', a: 'Yes. Products, customers and order history can come across. Passwords cannot, so customers set a new one or sign in with a code sent by email.' },
+      { q: 'Which payment providers can you connect?', a: 'We have worked with Stripe and Paystack. If you use another one, tell us and we check it before we give you a price.' },
+      { q: 'Can I add products myself?', a: 'Yes. You add products, change prices, run discounts and handle orders without us.' },
+      { q: 'Who looks after it once it is live?', a: 'We can, on a care plan, or your own developer can. The code and the accounts are yours either way.' },
+    ],
+    related: ['custom-client-portal', 'custom-booking-system'],
+    message: 'Hello, I would like to talk about an online store.',
+    cta: { title: 'What does your present store not let you do?', text: 'Send us the link and that one sentence. If the answer is to stay where you are, we will say so.' },
+  },
   {
     slug: 'domain-and-business-email',
     name: 'Domain and business email setup',
@@ -367,6 +553,9 @@ const allServices = [
 ];
 
 export const services = allServices.filter((service) => !service.hidden);
+
+export const buildServices = services.filter((service) => service.group === 'build');
+export const setupServices = services.filter((service) => service.group !== 'build');
 
 export const serviceBySlug = Object.fromEntries(services.map((service) => [service.slug, service]));
 

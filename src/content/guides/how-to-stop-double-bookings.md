@@ -61,4 +61,4 @@ It will, once in a while. Decide now what you will do, so that nobody has to thi
 - Offer the other customer the next free time and something small for the trouble.
 - Write down how it happened. If you see the same reason twice, fix the cause.
 
-If you have outgrown the ready-made tools, read [custom or off the shelf](/blog/custom-software-vs-off-the-shelf), then tell us [what has to be free at the same time](/#contact). That one answer tells us most of what we need to know.
+If you have outgrown the ready-made tools, see [the booking systems we build](/services/custom-booking-system) or read [custom or off the shelf](/blog/custom-software-vs-off-the-shelf), then tell us [what has to be free at the same time](/#contact). That one answer tells us most of what we need to know.

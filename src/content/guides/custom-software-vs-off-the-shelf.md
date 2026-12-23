@@ -28,7 +28,7 @@ We have built each of these: [LocAppoint](/projects/locappoint) for bookings, [C
 
 **Buying:** the monthly fee, times the number of people, times three years. Add the hours that you lose on the parts it does not do.
 
-**Building:** the project, the hosting and some care every year. Our systems start from $3,500, and larger ones from $7,000. Add your own time, because you will have to explain how your business works.
+**Building:** the project, the hosting and some care every year. [Our systems](/services/custom-client-portal) start from $3,500, and larger ones from $7,000. Add your own time, because you will have to explain how your business works.
 
 A small example. Ten people at $40 a month is $4,800 a year, or $14,400 over three years. If the tool fits, that is a fair price for something that works today. If your team still loses an hour a day around it, it is not.
 

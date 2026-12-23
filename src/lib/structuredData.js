@@ -32,7 +32,17 @@ export function serviceSchema(service, path) {
     description: service.metaDescription,
     url: `${SITE_URL}${path}`,
     provider: { '@id': STUDIO_ID },
-    areaServed: ['Nigeria', 'United States', 'Canada', 'Germany', 'Netherlands'].map((name) => ({
+    ...(service.price && {
+      offers: {
+        '@type': 'Offer',
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          minPrice: service.price,
+          priceCurrency: 'USD',
+        },
+      },
+    }),
+    areaServed: ['Nigeria', 'United States', 'United Kingdom', 'Canada', 'Germany', 'Netherlands'].map((name) => ({
       '@type': 'Country',
       name,
     })),

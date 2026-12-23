@@ -114,6 +114,7 @@ export const projects = [
         ],
       },
       related: ['toolvine', 'trovarcis'],
+      service: 'custom-booking-system',
     },
   },
   {
@@ -215,7 +216,7 @@ export const projects = [
         ],
       },
       related: ['locappoint', 'brickdev-portal'],
-      service: 'domain-and-business-email',
+      service: 'custom-client-portal',
     },
   },
   {
@@ -264,6 +265,7 @@ export const projects = [
         ],
       },
       related: ['remvo', 'blacktribe-fashion'],
+      service: 'custom-ecommerce-website',
     },
   },
   {
@@ -314,7 +316,7 @@ export const projects = [
         ],
       },
       related: ['hairbytimablaq', 'cart-and-keep'],
-      service: 'google-business-profile',
+      service: 'custom-ecommerce-website',
     },
   },
   {
@@ -362,6 +364,7 @@ export const projects = [
         ],
       },
       related: ['blacktribe-fashion', 'cart-and-keep'],
+      service: 'custom-ecommerce-website',
     },
   },
   {
@@ -411,6 +414,7 @@ export const projects = [
         ],
       },
       related: ['cart-and-keep', 'opsyn-tech'],
+      service: 'custom-client-portal',
     },
   },
   {
