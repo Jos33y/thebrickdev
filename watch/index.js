@@ -27,11 +27,21 @@ import { missingPage, watchPage } from './page.js';
 const VIDEO_BASE_URL = process.env.VIDEO_BASE_URL || 'https://videos.thebrickdev.com';
 const VALID_NAME = /^[a-z0-9]+(?:-{1,2}[a-z0-9]+)*$/;
 const MAX_NAME = 100;
-const CACHE_MS = 5 * 60 * 1000;
+const CACHE_MS = 60 * 1000;
 
 const known = new Map();
 
 const fileUrl = (name, extension) => `${VIDEO_BASE_URL}/${name}.${extension}`;
+
+/**
+ * Cloudflare keeps a copy of each address for hours. The file's own fingerprint
+ * goes at the end of the address, so a replaced file shows at once.
+ */
+const versionedUrl = (name, extension, head) => {
+  const version = head?.headers.get('etag')?.replace(/[^a-z0-9]/gi, '').slice(0, 12);
+  return version ? `${fileUrl(name, extension)}?v=${version}` : fileUrl(name, extension);
+};
+
 const isValid = (name) => name.length <= MAX_NAME && VALID_NAME.test(name);
 
 /** null only when storage clearly says "not there". If it cannot be reached, the visitor's browser tries. */
@@ -47,8 +57,8 @@ async function lookUp(name) {
 
   const video = {
     name,
-    src: fileUrl(name, 'mp4'),
-    cover: cover?.ok ? fileUrl(name, 'jpg') : '',
+    src: versionedUrl(name, 'mp4', file),
+    cover: cover?.ok ? versionedUrl(name, 'jpg', cover) : '',
     size: file?.ok ? Number(file.headers.get('content-length')) : 0,
   };
   if (file?.ok) {
@@ -72,19 +82,20 @@ export function setUpWatch(app) {
   app.get('/watch/:name/download', async (req, res) => {
     const name = req.params.name.toLowerCase();
     hideFromSearch(res);
-    if (!isValid(name)) return res.status(404).send(missingPage());
+    const video = isValid(name) ? await lookUp(name) : null;
+    if (!video) return res.status(404).send(missingPage());
 
     const stop = new AbortController();
     res.on('close', () => stop.abort());
 
     try {
-      const file = await fetch(fileUrl(name, 'mp4'), {
+      const file = await fetch(video.src, {
         method: req.method,
         headers: req.headers.range ? { Range: req.headers.range } : {},
         signal: stop.signal,
       });
       if (file.status === 404) return res.status(404).send(missingPage());
-      if (!file.ok) return res.redirect(302, fileUrl(name, 'mp4'));
+      if (!file.ok) return res.redirect(302, video.src);
 
       res.status(file.status).set({
         'Content-Type': 'video/mp4',
@@ -98,7 +109,7 @@ export function setUpWatch(app) {
     } catch (error) {
       if (stop.signal.aborted) return undefined; // The visitor cancelled
       console.error('Video download failed:', error.message);
-      return res.headersSent ? res.destroy() : res.redirect(302, fileUrl(name, 'mp4'));
+      return res.headersSent ? res.destroy() : res.redirect(302, video.src);
     }
   });
 }
