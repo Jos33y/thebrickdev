@@ -4,6 +4,7 @@
  */
 
 import { CheckIcon, ClockIcon, ArrowRightIcon } from '../common';
+import { Link } from 'react-router-dom';
 import { paymentStages, pricing } from '../../data/portfolio';
 
 const Pricing = () => {
@@ -88,8 +89,10 @@ const Pricing = () => {
           <div className="pricing-footer-note-content">
             <h4 className="pricing-footer-note-title">Need something different?</h4>
             <p className="pricing-footer-note-text">
-              Larger platforms are priced on their own, up to $50,000 and above. Small jobs have
-              small prices: email security starts from $149.
+              Larger platforms are priced on their own, up to $50,000 and above. New
+              businesses can start with the{' '}
+              <Link to="/services/small-business-branding-package">launch package at $1,200</Link>, and email
+              security starts from $149.
             </p>
             <a href="#contact" className="pricing-footer-note-link">
               Book a free call

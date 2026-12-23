@@ -6,13 +6,14 @@
 
 import { Link } from 'react-router-dom';
 import { ArrowRightIcon } from '../common';
-import { EcommerceIcon, PortalIcon, WebAppIcon } from '../common/ServiceIcons';
+import { EcommerceIcon, MvpIcon, PortalIcon, WebAppIcon } from '../common/ServiceIcons';
 import { buildServices, setupServices, servicePath } from '../../data/services';
 
 const buildIcons = {
   'custom-booking-system': WebAppIcon,
   'custom-client-portal': PortalIcon,
   'custom-ecommerce-website': EcommerceIcon,
+  'small-business-branding-package': MvpIcon,
 };
 
 const alsoBuilt = [
@@ -39,19 +40,25 @@ const Services = () => {
           </p>
         </div>
 
-        {/* The three systems with their own page */}
+        {/* The systems and the launch package, each with its own page */}
         <div className="build-grid">
           {buildServices.map((service) => {
             const Icon = buildIcons[service.slug];
             return (
-              <Link key={service.slug} to={servicePath(service.slug)} className="service-brick build-card">
+              <Link key={service.slug} to={servicePath(service.slug)} className={`service-brick ${service.wide ? 'service-brick--wide' : ''}`}>
                 <span className="service-brick__icon">
                   <Icon size={28} />
                 </span>
-                <h3 className="service-brick__title">{service.name}</h3>
-                <p className="build-card__text">{service.card}</p>
+                <div className="build-card__body">
+                  {service.wide && <p className="build-card__label">Starting a new business?</p>}
+                  <h3 className="service-brick__title">{service.name}</h3>
+                  <p className="build-card__text">{service.card}</p>
+                </div>
                 <span className="build-card__foot">
-                  <span>From {formatPrice(service.price)}</span>
+                  <span>
+                    {service.fixedPrice ? '' : 'From '}
+                    {formatPrice(service.price)}
+                  </span>
                   <ArrowRightIcon size={18} />
                 </span>
               </Link>

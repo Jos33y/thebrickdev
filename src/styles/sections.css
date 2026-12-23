@@ -65,6 +65,43 @@
   line-height: var(--leading-tight);
 }
 
+.build-card__body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.build-card__label {
+  font-weight: var(--font-semibold);
+  color: var(--color-primary);
+}
+
+/* The launch package takes the full row under the three systems */
+@media (min-width: 900px) {
+  .service-brick--wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .service-brick--wide .service-brick__icon {
+    flex-shrink: 0;
+  }
+
+  .service-brick--wide .build-card__body {
+    flex: 1;
+    max-width: 70ch;
+  }
+
+  .service-brick--wide .build-card__foot {
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    gap: var(--space-4);
+    font-size: var(--text-xl);
+  }
+}
+
 .build-card__text {
   color: var(--text-secondary);
   line-height: var(--leading-relaxed);
@@ -665,6 +702,13 @@
   color: var(--text-secondary);
   line-height: var(--leading-relaxed);
   margin-bottom: var(--space-5);
+}
+
+.pricing-footer-note-text a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: 3px;
 }
 
 .pricing-footer-note-link {

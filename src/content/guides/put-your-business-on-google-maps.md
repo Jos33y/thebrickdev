@@ -59,4 +59,4 @@ Reviewing can take [up to five business days](https://support.google.com/busines
 
 If you already have a website and it does not appear in the normal results, that is a separate problem. Here is [how to find out why](/guides/website-not-showing-on-google).
 
-We [set up Google Business Profiles](/services/google-business-profile) for businesses that do not have the time, and the profile stays in your own account. You still have to film the video, because Google needs to see you, but we will give you the exact list of what to show. [Tell us about your business](/#contact).
+We [set up Google Business Profiles](/services/google-business-profile) for businesses that do not have the time, and the profile stays in your own account. You still have to film the video, because Google needs to see you, but we will give you the exact list of what to show. It is also part of our [launch package for new businesses](/services/small-business-branding-package). [Tell us about your business](/#contact).

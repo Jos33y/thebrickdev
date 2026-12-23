@@ -60,4 +60,4 @@ Your website form, shop, invoices and booking tool still send the old way. Updat
 
 If you send quotes, yes. A customer who is deciding between two people will look at the address. It also means that the contacts and the history belong to the business and not to one phone.
 
-If you would like it ready without touching a DNS setting, see [domain and business email setup](/services/domain-and-business-email), or [tell us the name you want](/#contact).
+If you would like it ready without touching a DNS setting, see [domain and business email setup](/services/domain-and-business-email). If you are only starting, our [branding package](/services/small-business-branding-package) includes it. Or [tell us the name you want](/#contact).

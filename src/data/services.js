@@ -8,6 +8,9 @@
  * no footer link and no sitemap entry. Remove the line to bring it back.
  *
  * group: 'build' puts a page with the larger projects. The others are setup jobs.
+ * wide: true gives the page a full-width card on the home page.
+ * reads: extra guides and posts to list on the page.
+ * fixedPrice: true shows the price without "From".
  * price is the lowest published price in US dollars. It must match the pricing
  * section on the home page (src/data/portfolio.js).
  *
@@ -200,6 +203,74 @@ const allServices = [
     related: ['custom-client-portal', 'custom-booking-system'],
     message: 'Hello, I would like to talk about an online store.',
     cta: { title: 'What does your present store not let you do?', text: 'Send us the link and that one sentence. If the answer is to stay where you are, we will say so.' },
+  },
+  {
+    slug: 'small-business-branding-package',
+    group: 'build',
+    wide: true,
+    name: 'Business launch package',
+    footerLabel: 'Business launch package',
+    card: 'Logo, brand guide, business cards, domain, email, Google profile and a one-page website. Everything a new business needs, from one studio at one price.',
+    metaTitle: 'Small Business Branding Package With Website | The Brick Dev Studios',
+    metaDescription:
+      'A branding package for new businesses at $1,200: logo, brand guide, business cards, business email, Google profile and a one-page website.',
+    title: 'Open your business looking like it has been here for years',
+    intro:
+      'A branding package for new small businesses. You have the idea, and we do the rest: the logo, the cards, the email address, the Google profile and a website that explains it all. One price, and everything matches.',
+    price: 1200,
+    fixedPrice: true,
+    panel: {
+      title: 'Before you ask',
+      rows: [
+        { label: 'Price', value: '$1,200 for everything on this page' },
+        { label: 'Time', value: '2 to 3 weeks from the day we have your details' },
+        { label: 'How you pay', value: '40% to start, 30% when you can try it, 30% when it goes live' },
+        { label: 'After launch', value: '30 days of support included' },
+      ],
+    },
+    includesTitle: 'What is in the package',
+    includes: [
+      { title: 'Your logo', text: 'Drawn for you, with versions for light and dark backgrounds, for print and for a small profile picture. You get the original files.' },
+      { title: 'A short brand guide', text: 'Your colours, your fonts and how to use the logo, on a few pages that a printer or a new member of staff can follow.' },
+      { title: 'Things you hand to people', text: 'Business card, letterhead, invoice and social media designs, ready to print or post.' },
+      { title: 'Your name online', text: 'A domain in your own name and email at your own address, protected so that strangers cannot send email as you.' },
+      { title: 'Your place on Google', text: 'A Google Business Profile with the right details and photos, if you meet customers in person. We prepare you for the verification video.' },
+      { title: 'A one-page website', text: 'What you do, what it costs or starts from, where you are, photos and one clear button. Quick to open on a phone.' },
+    ],
+    note: {
+      title: 'What is not in it',
+      paragraphs: [
+        'The domain and the mailbox are paid directly to the companies that provide them, so the accounts belong to you. Printing is also separate. We tell you those costs before you start.',
+        'If you need more pages, a store or a booking system, we can start here and add it later. Nothing has to be done twice.',
+      ],
+    },
+    steps: [
+      { title: 'We talk for 20 minutes', text: 'What you sell, who buys it, and which businesses you like the look of. The call is free.' },
+      { title: 'You choose a direction', text: 'You see the logo and colours first. Two rounds of changes are included, and nothing else starts until you are happy.' },
+      { title: 'We build the rest', text: 'Cards, email, profile and website, all from the design you approved. You open the website on your own phone before it goes live.' },
+      { title: 'You open for business', text: 'We hand over the files, the accounts and the logins, and stay close for the first 30 days.' },
+    ],
+    proof: {
+      text: 'For BlackTribe Fashion, a Lagos clothing brand, we wrote the brand guide, set the style for its product photos, designed a printed flyer and produced two issues of its own magazine. We also built its store and set up its Google profile, so the brand looks the same in every place that a customer meets it.',
+      project: 'blacktribe-fashion',
+      linkText: 'See the BlackTribe project',
+    },
+    faqs: [
+      { q: 'I already have a logo. Can I still use the package?', a: 'Yes. We build the guide, the cards and the website around the logo you have. Tell us on the call and we adjust the price.' },
+      { q: 'Do I own the logo?', a: 'Yes. When the final invoice is paid, the logo and the original files are yours, and you can use them anywhere.' },
+      { q: 'Do you check if another business uses my name?', a: 'We check that the domain is free and look for obvious clashes. We are not trademark lawyers, so for full protection speak to one before you print.' },
+      { q: 'My business is only online. What about the Google profile?', a: 'Google only accepts businesses that meet customers in person. If yours does not, we leave the profile out and use the time to add a second page to your website.' },
+      { q: 'Can you print the cards for me?', a: 'We give you files that any printer can use. Printing near you is usually faster and cheaper than sending cards across the world.' },
+    ],
+    reads: [
+      'do-you-need-a-website-if-you-have-social-media',
+      'business-email-with-your-own-domain',
+      'put-your-business-on-google-maps',
+      'small-business-website-cost',
+    ],
+    related: ['domain-and-business-email', 'google-business-profile'],
+    message: 'Hello, I am starting a business and would like to talk about the launch package.',
+    cta: { title: 'What are you starting?', text: 'Tell us the name and what you sell. If you have no name yet, tell us that too.' },
   },
   {
     slug: 'domain-and-business-email',

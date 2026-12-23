@@ -28,6 +28,8 @@ You do not have to choose between nothing and a full website. Do these first, in
 2. **Your own domain and [business email](/guides/business-email-with-your-own-domain).** This costs little, and it changes how your quotes look.
 3. **One good page.** What you do, what it costs or starts from, where you are, photos, and one button to contact you.
 
+If you would like all three done together, with a logo and business cards, that is our [launch package for new businesses](/services/small-business-branding-package).
+
 Many small businesses can stop there for a year or two.
 
 ## Signs that you are ready for a proper website

@@ -20,6 +20,7 @@ Published price guides give very wide ranges. One from 2026 puts a small busines
 
 We publish our starting prices, and we work in US dollars:
 
+- **$1,200:** [a launch package](/services/small-business-branding-package) for a new business, with a logo, email and a one-page website.
 - **From $1,500:** business websites, landing pages and portfolios.
 - **From $3,500:** [booking systems](/services/custom-booking-system), [online stores](/services/custom-ecommerce-website) and [management portals](/services/custom-client-portal).
 - **From $7,000:** larger systems with several features and user roles.

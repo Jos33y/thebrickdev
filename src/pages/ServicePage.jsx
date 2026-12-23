@@ -164,7 +164,9 @@ const ServicePage = ({ service, now }) => {
 
         <GuideLinks
           title={service.group === 'build' ? 'Read before you decide' : 'Do it yourself: our guides'}
-          items={releasedGuides(now).filter((guide) => guide.service === service.slug)}
+          items={releasedGuides(now).filter(
+            (guide) => guide.service === service.slug || service.reads?.includes(guide.slug)
+          )}
         />
 
         {/* Related services */}
