@@ -373,6 +373,19 @@
   }
 }
 
+.cta-call {
+  max-width: 52ch;
+  margin: var(--space-6) auto 0;
+  color: var(--text-secondary);
+}
+
+.cta-call a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: 3px;
+}
+
 .cta-divider {
   color: var(--text-muted);
   font-size: var(--text-sm);

@@ -86,6 +86,14 @@ export const pricing = [
 ];
 
 
+/** How a project is paid. The shares must add up to 100 and fit the refund policy. */
+export const paymentStages = [
+  { share: 40, title: 'To start', text: 'This reserves the time and starts the work.' },
+  { share: 30, title: 'When you can try it', text: 'You have the link and you are using it yourself.' },
+  { share: 30, title: 'When it goes live', text: 'It works, and the logins are in your hands.' },
+];
+
+
 // ==========================================================================
 // PROCESS
 // ==========================================================================

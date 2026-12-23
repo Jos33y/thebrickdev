@@ -900,6 +900,11 @@ section[id] {
   color: var(--text-primary);
 }
 
+.content-hero__price {
+  margin-top: var(--space-6);
+  font-weight: var(--font-semibold);
+}
+
 /* Links to guides on the home page */
 .guide-links__all {
   margin-top: var(--space-6);
@@ -910,4 +915,11 @@ section[id] {
   text-decoration: underline;
   text-decoration-color: var(--color-primary);
   text-underline-offset: 3px;
+}
+
+.setup-services li em {
+  margin-top: auto;
+  font-style: normal;
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
 }

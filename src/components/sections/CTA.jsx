@@ -5,14 +5,14 @@
 
 import { ArrowRightIcon, MailIcon } from '../common';
 import { contact } from '../../data/portfolio';
-import { whatsappLink, mailLink } from '../../lib/contactLinks';
+import { freeCall, whatsappLink, mailLink } from '../../lib/contactLinks';
 
 const CTA = ({
   title = 'What should your business stop doing by hand?',
   description = 'Tell us in a few lines. We reply with what we would build, what it costs and how long it takes.',
-  message = "Hi, I'm interested in discussing a project with The Brick Dev.",
+  message = freeCall.message,
   subject,
-  action = 'Start a project',
+  action = 'Book a free call',
 }) => {
   return (
     <section className="cta-section" id="contact">
@@ -46,6 +46,17 @@ const CTA = ({
                 {contact.email}
               </a>
             </div>
+
+            <p className="cta-call">
+              {message === freeCall.message ? (
+                `The first call is free: ${freeCall.minutes} minutes, no obligation. You leave knowing if it is worth building and roughly what it costs.`
+              ) : (
+                <>
+                  Prefer to talk first?{' '}
+                  <a href={whatsappLink(freeCall.message)}>Book a free {freeCall.minutes}-minute call</a>.
+                </>
+              )}
+            </p>
           </div>
 
           {/* Bottom Brick Border */}

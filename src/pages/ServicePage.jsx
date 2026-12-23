@@ -49,6 +49,7 @@ const ServicePage = ({ service, now }) => {
                   Send an email
                 </a>
               </div>
+              {service.priceNote && <p className="content-hero__price">{service.priceNote}</p>}
             </div>
 
             <aside className="fact-panel" aria-labelledby="panel-title">

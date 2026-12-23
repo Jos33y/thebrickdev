@@ -34,6 +34,7 @@ const allServices = [
       rows: [
         { label: 'Price', value: 'From $3,500. You get a fixed price in writing before work starts' },
         { label: 'Time', value: '4 to 6 weeks for most systems' },
+        { label: 'How you pay', value: '40% to start, 30% when you can try it, 30% when it goes live' },
         { label: 'After launch', value: '45 days of support included' },
         { label: 'Fee per booking', value: 'None from us. Your payment provider charges its normal fee' },
       ],
@@ -94,6 +95,7 @@ const allServices = [
       rows: [
         { label: 'Price', value: 'From $3,500, or from $7,000 with several roles and links to other software' },
         { label: 'Time', value: '4 to 6 weeks, or 6 to 10 for a larger system' },
+        { label: 'How you pay', value: '40% to start, 30% when you can try it, 30% when it goes live' },
         { label: 'After launch', value: '45 to 60 days of support included' },
         { label: 'Fee per user', value: 'None from us. Add your whole team' },
       ],
@@ -155,6 +157,7 @@ const allServices = [
       rows: [
         { label: 'Price', value: 'From $3,500. You get a fixed price in writing before work starts' },
         { label: 'Time', value: '4 to 6 weeks for most stores' },
+        { label: 'How you pay', value: '40% to start, 30% when you can try it, 30% when it goes live' },
         { label: 'After launch', value: '45 days of support included' },
         { label: 'Fee per sale', value: 'None from us. Your payment provider charges its normal fee' },
       ],
@@ -369,6 +372,8 @@ const allServices = [
     title: 'Stop strangers from sending email in your name',
     intro:
       'Without three small records on your domain, anyone can send an email that looks like it came from you: a false invoice, a donation request, a message from the director. We set the records up, watch the reports and turn on the blocking.',
+    price: 149,
+    priceNote: 'From $149 for one domain. You get the exact price before any work starts.',
     panel: {
       title: 'What a protected domain publishes',
       mono: true,
@@ -437,6 +442,10 @@ const allServices = [
       linkText: 'See the Trovarcis project',
     },
     faqs: [
+      {
+        q: 'How much does it cost?',
+        a: 'From $149 for one domain. More domains, or many services that send email for you, move the price up. We read your public records first and send a fixed price, and that costs nothing.',
+      },
       {
         q: 'Will this change how my team uses email?',
         a: 'No. Nobody has to learn anything or change an app. The work happens in your domain settings.',

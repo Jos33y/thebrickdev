@@ -577,6 +577,56 @@
 }
 
 /* Footer Note */
+.pay-stages {
+  margin-top: var(--space-12);
+}
+
+.pay-stages h3 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-2);
+}
+
+.pay-stages > p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.pay-stages ol {
+  display: grid;
+  gap: var(--space-6);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The columns have the same widths as the payments: 40, 30, 30 */
+@media (min-width: 768px) {
+  .pay-stages ol {
+    grid-template-columns: 4fr 3fr 3fr;
+  }
+}
+
+.pay-stages li {
+  padding-top: var(--space-4);
+  border-top: 4px solid var(--color-primary);
+}
+
+.pay-stages li strong {
+  display: block;
+  font-size: var(--text-3xl);
+  line-height: 1.1;
+}
+
+.pay-stages li span {
+  display: block;
+  margin: var(--space-2) 0 var(--space-1);
+  font-weight: var(--font-semibold);
+}
+
+.pay-stages li p {
+  color: var(--text-secondary);
+}
+
 .pricing-footer-note {
   margin-top: var(--space-12);
   padding: var(--space-8);

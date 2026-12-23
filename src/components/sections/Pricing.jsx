@@ -4,7 +4,7 @@
  */
 
 import { CheckIcon, ClockIcon, ArrowRightIcon } from '../common';
-import { pricing } from '../../data/portfolio';
+import { paymentStages, pricing } from '../../data/portfolio';
 
 const Pricing = () => {
   return (
@@ -68,16 +68,31 @@ const Pricing = () => {
           ))}
         </div>
 
+        {/* How a project is paid */}
+        <div className="pay-stages">
+          <h3>You pay in three stages</h3>
+          <p>The second and third payments wait until you can see the work. On a $3,500 project, you start with $1,400.</p>
+          <ol>
+            {paymentStages.map((stage) => (
+              <li key={stage.title}>
+                <strong>{stage.share}%</strong>
+                <span>{stage.title}</span>
+                <p>{stage.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
         {/* Footer Note */}
         <div className="pricing-footer-note">
           <div className="pricing-footer-note-content">
             <h4 className="pricing-footer-note-title">Need something different?</h4>
             <p className="pricing-footer-note-text">
-              Larger platforms are priced on their own, up to $50,000 and above. Small setup jobs, such as
-              business email, have a fixed price too.
+              Larger platforms are priced on their own, up to $50,000 and above. Small jobs have
+              small prices: email security starts from $149.
             </p>
             <a href="#contact" className="pricing-footer-note-link">
-              Tell us about your project
+              Book a free call
               <ArrowRightIcon size={16} />
             </a>
           </div>

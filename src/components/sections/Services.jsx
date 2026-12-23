@@ -86,6 +86,7 @@ const Services = () => {
                 <Link to={servicePath(service.slug)}>
                   <strong>{service.name}</strong>
                   <span>{service.card}</span>
+                  {service.price && <em>From {formatPrice(service.price)}</em>}
                 </Link>
               </li>
             ))}

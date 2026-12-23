@@ -73,7 +73,7 @@ const Hero = () => {
               className="hero-cta hero-cta-secondary"
               onClick={(e) => scrollToSection(e, '#contact')}
             >
-              <span>Start a project</span>
+              <span>Book a free call</span>
             </a>
           </div>
 

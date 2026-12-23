@@ -140,7 +140,7 @@ const Header = () => {
                 className="btn btn-primary btn-sm header-cta"
                 onClick={(e) => handleScrollClick(e, '#contact')}
               >
-                Start a project
+                Book a free call
               </a>
 
               {/* Mobile Menu Button */}
@@ -192,7 +192,7 @@ const Header = () => {
             tabIndex={isMenuOpen ? 0 : -1}
             style={{ width: '100%' }}
           >
-            Start a project
+            Book a free call
           </a>
         </div>
       </nav>
