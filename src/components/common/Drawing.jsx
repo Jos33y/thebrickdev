@@ -407,6 +407,113 @@ const drawings = {
     </>
   ),
 
+  // ── Service pages ──
+  'custom-booking-system': (
+    <>
+      <Browser x={30} y={24} w={58} h={40} />
+      <Box x={46} y={74} w={26} h={36} />
+      <Line d="M54 102h10M36 122h46a6 6 0 0 1 6 6v14a6 6 0 0 1 -6 6h-28l-10 9v-9h-8a6 6 0 0 1 -6 -6v-14a6 6 0 0 1 6 -6z" />
+      <Line d="M96 44h8c12 0 8 48 20 48h10M80 92h44M96 135h8c12 0 8 -43 20 -43" />
+      <Box x={142} y={36} w={148} h={112} />
+      <Line d="M142 58h148M179 58v90M216 58v90M253 58v90M142 88h148M142 118h148" />
+      <Line d="M170 29v14M262 29v14" strong />
+      <Brick x={220} y={62} w={29} h={22} dark />
+      <Brick x={183} y={92} w={29} h={22} />
+      <Brick x={257} y={92} w={29} h={22} dark />
+      <Brick x={146} y={122} w={29} h={22} dark />
+    </>
+  ),
+  'custom-client-portal': (
+    <>
+      <Browser x={28} y={30} w={168} h={120} />
+      <Line d="M66 46v104M38 62h18M38 76h18M38 90h18" />
+      <Brick x={78} y={60} w={104} h={14} dark />
+      <Brick x={78} y={82} w={104} h={14} />
+      <Brick x={78} y={104} w={72} h={14} dark />
+      <Brick x={78} y={126} w={88} h={14} dark />
+      <Line d="M204 89h20" />
+      <Box x={232} y={42} w={60} h={96} r={9} />
+      <Line d="M254 52h16" strong />
+      <Line d="M242 68h40M242 108h40M242 120h26" />
+      <Brick x={242} y={82} w={40} h={14} />
+    </>
+  ),
+  'custom-ecommerce-website': (
+    <>
+      <Browser x={28} y={30} w={164} h={120} />
+      {[0, 1].map((row) =>
+        [0, 1, 2].map((column) => (
+          <g key={`${row}-${column}`}>
+            <Box x={40 + column * 50} y={56 + row * 44} w={40} h={36} r={4} />
+            <Brick x={48 + column * 50} y={68 + row * 44} w={24} h={12} dark={row !== 0 || column !== 1} />
+          </g>
+        ))
+      )}
+      <Line d="M200 90h18" />
+      <Line d="M226 74l10 -16h46l10 16M259 58v16" />
+      <Box x={226} y={74} w={66} h={56} />
+      <Brick x={239} y={94} w={40} h={16} />
+    </>
+  ),
+  'small-business-branding-package': (
+    <>
+      <Box x={30} y={34} w={84} h={52} />
+      <Brick x={42} y={46} w={28} h={12} />
+      <Line d="M42 70h48" />
+      <Mail x={30} y={98} w={84} h={52} />
+      <Brick x={78} y={130} w={28} h={12} />
+      <Browser x={126} y={34} w={110} h={76} />
+      <Brick x={138} y={60} w={56} h={18} />
+      <Line d="M138 88h86M138 98h60" />
+      <Box x={126} y={122} w={110} h={28} />
+      <Brick x={136} y={130} w={28} h={12} />
+      <Line d="M174 136h50" />
+      <Box x={248} y={34} w={44} h={116} r={8} />
+      <Brick x={256} y={60} w={28} h={12} />
+      <Line d="M256 84h28M256 94h28M256 104h18" />
+      <Line d="M263 43h14" strong />
+    </>
+  ),
+  'domain-and-business-email': (
+    <>
+      <Box x={36} y={30} w={248} h={40} r={20} />
+      <Line d="M58 50h30M222 50h38" />
+      <Brick x={98} y={40} w={112} h={20} />
+      <Line d="M160 70v18" />
+      <Mail x={100} y={88} w={120} h={66} />
+      <Brick x={154} y={130} w={56} h={16} />
+    </>
+  ),
+  'google-business-profile': (
+    <>
+      <Box x={30} y={24} w={140} h={132} />
+      <Line d="M30 126l140 -20M50 123l-6 -99M150 109l8 -85M80 119l-8 37M134 111l8 45" />
+      <Pin x={104} y={112} />
+      <Brick x={88} y={55} w={32} h={14} />
+      <Box x={188} y={36} w={102} h={108} />
+      <Line d="M200 54h52" strong />
+      <Line d="M200 70h72M200 82h54M200 94h64" />
+      <Brick x={200} y={114} w={40} h={16} />
+      <Brick x={246} y={114} w={32} h={16} dark />
+    </>
+  ),
+  'email-security': (
+    <>
+      <Mail x={28} y={32} w={74} h={50} />
+      <Brick x={64} y={62} w={30} h={12} />
+      <Mail x={28} y={98} w={74} h={50} missing />
+      <Line d="M108 57h14M198 90h16" />
+      <Line d="M108 123h14" missing />
+      <Box x={128} y={30} w={64} h={120} />
+      <Line d="M160 58h20M160 90h20M160 122h20" />
+      <Tick x={138} y={58} />
+      <Tick x={138} y={90} />
+      <Tick x={138} y={122} />
+      <Mail x={220} y={65} w={74} h={50} />
+      <Brick x={256} y={95} w={30} h={12} />
+    </>
+  ),
+
   // ── Page not found ──
   'not-found': (
     <>

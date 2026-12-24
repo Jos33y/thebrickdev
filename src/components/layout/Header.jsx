@@ -24,6 +24,8 @@ const Header = () => {
   const [isPastHero, setIsPastHero] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
+  // These pages open with their own orange button, so the one in the header waits
+  const hasOwnButton = isHome || location.pathname.startsWith('/services/');
 
   // Handle scroll effect
   useEffect(() => {
@@ -140,7 +142,7 @@ const Header = () => {
             <div className="header-actions">
               <a
                 href={scrollHref('#contact')}
-                className={`btn btn-sm header-cta ${isHome && !isPastHero ? 'btn-secondary' : 'btn-primary'}`}
+                className={`btn btn-sm header-cta ${hasOwnButton && !isPastHero ? 'btn-secondary' : 'btn-primary'}`}
                 onClick={(e) => handleScrollClick(e, '#contact')}
               >
                 Book a free call

@@ -17,7 +17,7 @@ const COURSES = [
   [[2, 3, 'dark'], [5, 5, 'remvo'], [10, 2, 'dark']],
   [[0, 3, 'dark'], [3, 5, 'cart-and-keep'], [8, 4, 'dark']],
   [[0, 5, 'locappoint'], [5, 4, 'dark'], [9, 3, 'orange']],
-  [[0, 3, 'dark'], [3, 4, 'dark'], [7, 5, 'blacktribe-fashion']],
+  [[0, 3, 'dark'], [3, 5, 'blacktribe-fashion'], [8, 4, 'dark']],
 ];
 
 const Hero = () => {

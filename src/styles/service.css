@@ -1,0 +1,320 @@
+/**
+ * ==========================================================================
+ * SERVICE PAGES
+ * ==========================================================================
+ * The steps (.process-course) and link rows (.setup-list) come from home.css,
+ * the article rows from articles.css, the rest from pages.css.
+ */
+
+.service-page .content-hero__title {
+  letter-spacing: -0.035em;
+}
+
+.service-page .content-hero__actions .btn {
+  padding-inline: var(--space-6);
+}
+
+.service-page .content-hero__actions .btn-secondary {
+  border-color: rgba(245, 240, 235, 0.3);
+}
+
+@media (max-width: 479px) {
+  .service-page .content-hero__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .service-page .content-hero__title {
+    font-size: 3.5rem;
+    line-height: 1.05;
+  }
+}
+
+/* Title and text are one item in a split: no double space on a phone */
+@media (max-width: 1023px) {
+  .service-page .content-split {
+    gap: 0;
+  }
+}
+
+/* ----------------------------------------
+   FACTS: one open row under the intro
+   ---------------------------------------- */
+
+.fact-row {
+  margin-top: var(--space-12);
+}
+
+.fact-row h2 {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-xl);
+}
+
+.fact-row dl {
+  border-bottom: 1px solid var(--border-color-strong);
+}
+
+.fact-row dl > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border-color-strong);
+}
+
+.fact-row dt {
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+}
+
+.fact-row dd {
+  margin: 0;
+  text-wrap: pretty;
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.fact-row dd strong {
+  display: block;
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.fact-row .is-mono dd {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 900px) {
+  .fact-row dl {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--border-color-strong);
+  }
+
+  .fact-row dl > div {
+    display: block;
+    padding: var(--space-5) var(--space-5);
+    border-top: 0;
+    border-left: 1px solid var(--border-color-strong);
+  }
+
+  .fact-row dl > div:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .fact-row dt {
+    margin-bottom: var(--space-2);
+  }
+
+  .fact-row dl > div:has(strong) dt {
+    color: var(--text-secondary);
+  }
+}
+
+/* ----------------------------------------
+   PROOF
+   ---------------------------------------- */
+
+.service-proof {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.service-proof figure {
+  margin: 0;
+}
+
+.service-proof figure a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border-color-strong);
+  border-radius: var(--radius-lg);
+}
+
+.service-proof figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  transition: transform var(--transition-slow);
+}
+
+.service-proof figure a:hover img {
+  transform: scale(1.02);
+}
+
+.service-proof figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.service-proof .content-section__title {
+  margin-bottom: var(--space-4);
+}
+
+.service-proof .text-link {
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .service-proof {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-12);
+    align-items: center;
+  }
+}
+
+.service-proof__more {
+  margin-top: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.service-proof__more li {
+  border-top: 1px solid var(--border-color-strong);
+}
+
+.service-proof__more a {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3) 0;
+}
+
+.service-proof__more a:hover {
+  color: var(--text-primary);
+}
+
+.service-proof__more img {
+  width: 5rem;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 0 1px var(--border-color-strong);
+}
+
+.service-proof__more span {
+  flex: 1;
+  line-height: var(--leading-snug);
+  color: var(--text-secondary);
+}
+
+.service-proof__more strong {
+  display: block;
+  color: var(--text-primary);
+}
+
+.service-proof__more a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.service-proof__more svg {
+  flex: none;
+  color: var(--color-primary-light);
+  transition: transform var(--transition-fast);
+}
+
+.service-proof__more a:hover svg {
+  transform: translateX(3px);
+}
+
+/* ----------------------------------------
+   PARTS: what is included
+   ---------------------------------------- */
+
+.part-grid {
+  display: grid;
+  gap: var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.part-grid li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.part-grid h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+}
+
+@media (min-width: 640px) {
+  .part-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-12) var(--space-10);
+  }
+
+  .part-grid li {
+    display: block;
+  }
+
+  /* The line of the icon starts where the text starts */
+  .part-grid .brick-icon {
+    display: block;
+    margin: 0 0 var(--space-4) -4px;
+  }
+
+  .part-grid h3 {
+    font-size: var(--text-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .part-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ----------------------------------------
+   READS AND RELATED SERVICES
+   ---------------------------------------- */
+
+/* Straight after the questions, on the same background */
+.service-end {
+  padding-top: 0;
+}
+
+.service-reads {
+  margin-bottom: var(--space-16);
+}
+
+.service-related__title {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 900px) {
+  .service-reads .article-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-12);
+  }
+
+  .setup-list--pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-12);
+  }
+
+  .setup-list--pair li {
+    border-bottom: 1px solid var(--border-color-strong);
+  }
+}

@@ -99,52 +99,6 @@ section[id] {
 }
 
 /* ----------------------------------------
-   FACT PANEL
-   ---------------------------------------- */
-
-.fact-panel {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-}
-
-.fact-panel__title {
-  font-size: var(--text-base);
-  font-weight: var(--font-semibold);
-  padding: var(--space-4) var(--space-5);
-  background-color: var(--color-secondary);
-}
-
-.fact-panel__rows > div {
-  display: grid;
-  grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--border-color);
-}
-
-.fact-panel__rows dt {
-  font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  color: var(--text-primary);
-  line-height: var(--leading-normal);
-}
-
-.fact-panel__rows dd {
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  line-height: var(--leading-normal);
-}
-
-.fact-panel__rows.is-mono dd {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  overflow-wrap: anywhere;
-}
-
-/* ----------------------------------------
    WRITTEN PERMISSION NOTE
    ---------------------------------------- */
 
@@ -293,49 +247,6 @@ section[id] {
   color: var(--color-primary-light);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-/* Steps */
-.step-list {
-  list-style: none;
-  padding: 0;
-  counter-reset: step;
-  display: grid;
-  gap: var(--space-8);
-}
-
-@media (min-width: 640px) {
-  .step-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .step-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.step-list li {
-  counter-increment: step;
-  border-top: 1px solid var(--border-color-strong);
-  padding-top: var(--space-5);
-}
-
-.step-list li::before {
-  content: counter(step);
-  display: block;
-  font-size: var(--text-2xl);
-  font-weight: var(--font-bold);
-  line-height: 1;
-  color: var(--color-primary-light);
-  margin-bottom: var(--space-4);
-}
-
-.step-list h3 {
-  font-size: var(--text-lg);
-  font-weight: var(--font-semibold);
-  margin-bottom: var(--space-2);
 }
 
 /* Questions */

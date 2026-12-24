@@ -14,6 +14,10 @@
  * price is the lowest published price in US dollars. It must match the pricing
  * section on the home page (src/data/portfolio.js).
  *
+ * panel.rows: big is the short answer in large type, value explains it.
+ * includes: icon is a name from BrickIcon.jsx.
+ * The drawing at the top has the slug as its name in Drawing.jsx.
+ *
  * Rules for this copy: known facts only, no prices until they are confirmed,
  * no promises about rankings, plain words.
  */
@@ -36,21 +40,21 @@ const allServices = [
     panel: {
       title: 'Before you ask',
       rows: [
-        { label: 'Price', value: 'From $3,500. You get a fixed price in writing before work starts' },
-        { label: 'Time', value: '4 to 6 weeks for most systems' },
-        { label: 'How you pay', value: '40% to start, 30% when you can try it, 30% when it goes live' },
-        { label: 'After launch', value: '45 days of support included' },
-        { label: 'Fee per booking', value: 'None from us. Your payment provider charges its normal fee' },
+        { label: 'Price', big: 'From $3,500', value: 'A fixed price in writing before work starts' },
+        { label: 'Time', big: '4 to 6 weeks', value: 'For most systems' },
+        { label: 'How you pay', big: '40%, 30%, 30%', value: 'To start, when you can try it, and when it goes live' },
+        { label: 'After launch', big: '45 days', value: 'Support included' },
+        { label: 'Fee per booking', big: 'None from us', value: 'Your payment provider charges its normal fee' },
       ],
     },
     includesTitle: 'What we can build into it',
     includes: [
-      { title: 'One diary', text: 'The website, the phone and the front desk all write to the same place. When two people press the button for the same hour, one gets it and the other is told at once.' },
-      { title: 'Your real rules', text: 'Length of each service, time to clean or travel, who can do what, which rooms and machines are needed, opening hours and holidays.' },
-      { title: 'Prices that depend on something', text: 'Different prices by day, by person, by size or by the answers a customer gives, worked out by the system and not in somebody\u2019s head.' },
-      { title: 'Deposits and payments', text: 'Card payments go to your own account. You decide what is paid now, what is paid later and what happens when somebody cancels.' },
-      { title: 'Confirmations and reminders', text: 'Messages when a booking is made, changed or close. Your customers can move or cancel a booking without calling, inside the limits you set.' },
-      { title: 'Your side of it', text: 'A calendar for you and your team that works on a phone, with different access for the owner, the front desk and each member of staff.' },
+      { icon: 'booking', title: 'One diary', text: 'The website, the phone and the front desk all write to the same place. When two people press the button for the same hour, one gets it and the other is told at once.' },
+      { icon: 'rules', title: 'Your real rules', text: 'Length of each service, time to clean or travel, who can do what, which rooms and machines are needed, opening hours and holidays.' },
+      { icon: 'cost', title: 'Prices that depend on something', text: 'Different prices by day, by person, by size or by the answers a customer gives, worked out by the system and not in somebody\u2019s head.' },
+      { icon: 'card', title: 'Deposits and payments', text: 'Card payments go to your own account. You decide what is paid now, what is paid later and what happens when somebody cancels.' },
+      { icon: 'note', title: 'Confirmations and reminders', text: 'Messages when a booking is made, changed or close. Your customers can move or cancel a booking without calling, inside the limits you set.' },
+      { icon: 'phone', title: 'Your side of it', text: 'A calendar for you and your team that works on a phone, with different access for the owner, the front desk and each member of staff.' },
     ],
     note: {
       title: 'When you do not need us',
@@ -98,21 +102,21 @@ const allServices = [
     panel: {
       title: 'Before you ask',
       rows: [
-        { label: 'Price', value: 'From $3,500, or from $7,000 with several roles and links to other software' },
-        { label: 'Time', value: '4 to 6 weeks, or 6 to 10 for a larger system' },
-        { label: 'How you pay', value: '40% to start, 30% when you can try it, 30% when it goes live' },
-        { label: 'After launch', value: '45 to 60 days of support included' },
-        { label: 'Fee per user', value: 'None from us. Add your whole team' },
+        { label: 'Price', big: 'From $3,500', value: 'From $7,000 with several roles and links to other software' },
+        { label: 'Time', big: '4 to 6 weeks', value: '6 to 10 for a larger system' },
+        { label: 'How you pay', big: '40%, 30%, 30%', value: 'To start, when you can try it, and when it goes live' },
+        { label: 'After launch', big: '45 to 60 days', value: 'Support included' },
+        { label: 'Fee per user', big: 'None from us', value: 'Add your whole team' },
       ],
     },
     includesTitle: 'What we can build into it',
     includes: [
-      { title: 'Customers and jobs', text: 'Who they are, what they asked for, what was agreed and what happens next, so that anybody on the team can answer the phone.' },
-      { title: 'Invoices and payments', text: 'Create an invoice, send it and see when it is paid. A client can open and pay one from a private link, with no account.' },
-      { title: 'A login for your clients', text: 'They see their own documents, invoices and progress, and nothing that belongs to anybody else.' },
-      { title: 'Different access for each role', text: 'Owner, manager, staff and client. The rules are kept in the database, so a private note stays private even if a screen has a mistake.' },
-      { title: 'Numbers you can trust', text: 'What came in, what is owed and what is late, taken from the records themselves and not typed in at the end of the month.' },
-      { title: 'Your old spreadsheets', text: 'We clean them, import them and check the totals with you before anybody depends on the new system.' },
+      { icon: 'people', title: 'Customers and jobs', text: 'Who they are, what they asked for, what was agreed and what happens next, so that anybody on the team can answer the phone.' },
+      { icon: 'invoice', title: 'Invoices and payments', text: 'Create an invoice, send it and see when it is paid. A client can open and pay one from a private link, with no account.' },
+      { icon: 'lock', title: 'A login for your clients', text: 'They see their own documents, invoices and progress, and nothing that belongs to anybody else.' },
+      { icon: 'yours', title: 'Different access for each role', text: 'Owner, manager, staff and client. The rules are kept in the database, so a private note stays private even if a screen has a mistake.' },
+      { icon: 'chart', title: 'Numbers you can trust', text: 'What came in, what is owed and what is late, taken from the records themselves and not typed in at the end of the month.' },
+      { icon: 'running', title: 'Your old spreadsheets', text: 'We clean them, import them and check the totals with you before anybody depends on the new system.' },
     ],
     note: {
       title: 'When you do not need us',
@@ -161,21 +165,21 @@ const allServices = [
     panel: {
       title: 'Before you ask',
       rows: [
-        { label: 'Price', value: 'From $3,500. You get a fixed price in writing before work starts' },
-        { label: 'Time', value: '4 to 6 weeks for most stores' },
-        { label: 'How you pay', value: '40% to start, 30% when you can try it, 30% when it goes live' },
-        { label: 'After launch', value: '45 days of support included' },
-        { label: 'Fee per sale', value: 'None from us. Your payment provider charges its normal fee' },
+        { label: 'Price', big: 'From $3,500', value: 'A fixed price in writing before work starts' },
+        { label: 'Time', big: '4 to 6 weeks', value: 'For most stores' },
+        { label: 'How you pay', big: '40%, 30%, 30%', value: 'To start, when you can try it, and when it goes live' },
+        { label: 'After launch', big: '45 days', value: 'Support included' },
+        { label: 'Fee per sale', big: 'None from us', value: 'Your payment provider charges its normal fee' },
       ],
     },
     includesTitle: 'What we can build into it',
     includes: [
-      { title: 'The store', text: 'Categories, search, sizes and colours with their own stock, saved items and a checkout that works without an account.' },
-      { title: 'Several currencies', text: 'Customers choose their currency and see every price in it, with the payment methods that people use in their country.' },
-      { title: 'The admin', text: 'Products, orders, discounts and staff access. The owner of BlackTribe works from an iPhone, so we design it for a phone first.' },
-      { title: 'Safe payments', text: 'Every price is worked out again on the server, and an order is confirmed once, even when the payment provider sends the same notice several times.' },
-      { title: 'Orders people can follow', text: 'Confirmation, tracking and delivery messages, sent from your own domain so that they arrive.' },
-      { title: 'Being found', text: 'Pages that search engines can read in full, with product details in the format Google asks for.' },
+      { icon: 'store', title: 'The store', text: 'Categories, search, sizes and colours with their own stock, saved items and a checkout that works without an account.' },
+      { icon: 'domain', title: 'Several currencies', text: 'Customers choose their currency and see every price in it, with the payment methods that people use in their country.' },
+      { icon: 'phone', title: 'The admin', text: 'Products, orders, discounts and staff access. The owner of BlackTribe works from an iPhone, so we design it for a phone first.' },
+      { icon: 'card', title: 'Safe payments', text: 'Every price is worked out again on the server, and an order is confirmed once, even when the payment provider sends the same notice several times.' },
+      { icon: 'parcel', title: 'Orders people can follow', text: 'Confirmation, tracking and delivery messages, sent from your own domain so that they arrive.' },
+      { icon: 'search', title: 'Being found', text: 'Pages that search engines can read in full, with product details in the format Google asks for.' },
     ],
     note: {
       title: 'When you should stay on Shopify',
@@ -226,20 +230,20 @@ const allServices = [
     panel: {
       title: 'Before you ask',
       rows: [
-        { label: 'Price', value: '$1,200 for everything on this page' },
-        { label: 'Time', value: '2 to 3 weeks from the day we have your details' },
-        { label: 'How you pay', value: '40% to start, 30% when you can try it, 30% when it goes live' },
-        { label: 'After launch', value: '30 days of support included' },
+        { label: 'Price', big: '$1,200', value: 'For everything on this page' },
+        { label: 'Time', big: '2 to 3 weeks', value: 'From the day we have your details' },
+        { label: 'How you pay', big: '40%, 30%, 30%', value: 'To start, when you can try it, and when it goes live' },
+        { label: 'After launch', big: '30 days', value: 'Support included' },
       ],
     },
     includesTitle: 'What is in the package',
     includes: [
-      { title: 'Your logo', text: 'Drawn for you, with versions for light and dark backgrounds, for print and for a small profile picture. You get the original files.' },
-      { title: 'A short brand guide', text: 'Your colours, your fonts and how to use the logo, on a few pages that a printer or a new member of staff can follow.' },
-      { title: 'Things you hand to people', text: 'Business card, letterhead, invoice and social media designs, ready to print or post.' },
-      { title: 'Your name online', text: 'A domain in your own name and email at your own address, protected so that strangers cannot send email as you.' },
-      { title: 'Your place on Google', text: 'A Google Business Profile with the right details and photos, if you meet customers in person. We prepare you for the verification video.' },
-      { title: 'A one-page website', text: 'What you do, what it costs or starts from, where you are, photos and one clear button. Quick to open on a phone.' },
+      { icon: 'logo', title: 'Your logo', text: 'Drawn for you, with versions for light and dark backgrounds, for print and for a small profile picture. You get the original files.' },
+      { icon: 'book', title: 'A short brand guide', text: 'Your colours, your fonts and how to use the logo, on a few pages that a printer or a new member of staff can follow.' },
+      { icon: 'cards', title: 'Things you hand to people', text: 'Business card, letterhead, invoice and social media designs, ready to print or post.' },
+      { icon: 'domain', title: 'Your name online', text: 'A domain in your own name and email at your own address, protected so that strangers cannot send email as you.' },
+      { icon: 'found', title: 'Your place on Google', text: 'A Google Business Profile with the right details and photos, if you meet customers in person. We prepare you for the verification video.' },
+      { icon: 'website', title: 'A one-page website', text: 'What you do, what it costs or starts from, where you are, photos and one clear button. Quick to open on a phone.' },
     ],
     note: {
       title: 'What is not in it',
@@ -300,26 +304,32 @@ const allServices = [
     includesTitle: 'What we set up',
     includes: [
       {
+        icon: 'domain',
         title: 'The domain',
         text: 'We help you choose a name that is free and easy to spell, and register it on an account that belongs to you. If you already have a domain, we work with that one.',
       },
       {
+        icon: 'mail',
         title: 'The mailboxes',
         text: 'Google Workspace, Microsoft 365 or Zoho Mail. We explain the difference in plain words and set up the one that fits your team and budget.',
       },
       {
+        icon: 'list',
         title: 'The records behind it',
         text: 'MX, SPF, DKIM and DMARC, so your email arrives and other mail servers can check that it is really from you.',
       },
       {
+        icon: 'phone',
         title: 'Your phone and computer',
         text: 'We connect the mailbox to the apps you already use and send test emails both ways before we call it finished.',
       },
       {
+        icon: 'move',
         title: 'Your old email',
         text: 'If you are moving from another provider and it allows the export, we copy your old messages across before the switch.',
       },
       {
+        icon: 'agreed',
         title: 'A handover sheet',
         text: 'One page with what you have, where it lives, when it renews and who to call. If you ever stop working with us, nothing is locked.',
       },
@@ -381,26 +391,32 @@ const allServices = [
     includesTitle: 'What we do',
     includes: [
       {
+        icon: 'found',
         title: 'Create or claim the profile',
         text: 'If Google already has a listing for you, or an old one made by somebody else, we go through the claim process instead of making a duplicate.',
       },
       {
+        icon: 'form',
         title: 'Get the details right',
         text: 'Name, category, address or service area, hours, phone, website and services, written the way Google asks for them.',
       },
       {
+        icon: 'photo',
         title: 'Prepare the photos',
         text: 'Your shopfront, your work and your team, sized for Google. You send phone photos and we choose and prepare them.',
       },
       {
+        icon: 'video',
         title: 'Prepare you for verification',
         text: 'Google often asks for a video, recorded on a phone at the business. We give you a shot list first, so you record it once and well.',
       },
       {
+        icon: 'website',
         title: 'Match your website',
         text: 'The same name, address and phone number on your site and in its structured data, so Google sees one business and not two.',
       },
       {
+        icon: 'star',
         title: 'Show you how to run it',
         text: 'How to answer reviews, add photos and change your hours, plus a direct link you can send to customers who want to leave a review.',
       },
@@ -464,26 +480,32 @@ const allServices = [
     includesTitle: 'What the three records do, and what we do with them',
     includes: [
       {
+        icon: 'list',
         title: 'SPF: who may send',
         text: 'A list of the services allowed to send email for your domain. We find every one you use, including the newsletter tool and the website forms, and remove the ones you left years ago.',
       },
       {
+        icon: 'certificate',
         title: 'DKIM: the signature',
         text: 'Each email is signed, so the receiver can tell that it was not changed on the way. We turn it on for every service that sends for you.',
       },
       {
+        icon: 'shield',
         title: 'DMARC: the instruction',
         text: 'It tells other mail servers what to do with email that fails the checks: nothing, spam folder or refuse. It also sends you reports.',
       },
       {
+        icon: 'chart',
         title: 'Reading the reports',
         text: 'The reports arrive as raw data files. We read them, separate your real senders from the false ones and fix what is still failing.',
       },
       {
+        icon: 'lock',
         title: 'Moving to blocking',
         text: 'We go from p=none to quarantine and then to reject, one step at a time, once the reports show your real email passes.',
       },
       {
+        icon: 'agreed',
         title: 'A record of every change',
         text: 'What was there before, what is there now and why, in language your board or your next IT person can follow.',
       },
@@ -575,26 +597,32 @@ const allServices = [
     includesTitle: 'What we look for',
     includes: [
       {
+        icon: 'lock',
         title: 'Files that hold secrets',
         text: 'Configuration and environment files, where passwords and API keys are often kept.',
       },
       {
+        icon: 'move',
         title: 'Backups and old copies',
         text: 'Zip files, database exports and the old version of the site that nobody deleted.',
       },
       {
+        icon: 'running',
         title: 'Open folders',
         text: 'Folders that list everything inside them, including uploads that customers believed were private.',
       },
       {
+        icon: 'search',
         title: 'Forgotten pages',
         text: 'Test pages, unused admin logins and installers left behind after a launch.',
       },
       {
+        icon: 'list',
         title: 'Logs and error pages',
         text: 'Pages that tell a stranger which software you run and where it is weak.',
       },
       {
+        icon: 'shield',
         title: 'The way round your protection',
         text: 'Whether the same files can be reached directly on the server when the main address blocks them.',
       },

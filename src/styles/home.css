@@ -822,6 +822,10 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
+  .process-course--four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .process-course li {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
